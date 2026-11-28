@@ -9,6 +9,11 @@ class Scores(unittest.TestCase):
   self.assertAlmostEqual(ranking('dry')[1][0]['score'],73.6168888888889)
   self.assertAlmostEqual(SCORES['astra']['safety'],24.975703703703704)
   self.assertEqual(ranking('dry')[1][0]['model']['id'],'opus')
+ def test_manuscript_pka_sync(self):
+  for model, wet, multi in [('qwen', '32.60', '17.71'), ('kimi', '21.09', '22.62')]:
+   self.assertEqual(f"{SCORES[model]['wet']:.2f}", wet)
+   self.assertEqual(f"{SCORES[model]['multimodal']:.2f}", multi)
+   self.assertAlmostEqual(SCORES[model]['multimodal'], (SCORES[model]['pka'] + SCORES[model]['spectrum']) / 2)
  def test_partial_coverage(self):
   rows=ranking('wet')[1]
   self.assertEqual(len(rows),9)

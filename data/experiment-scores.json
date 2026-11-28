@@ -1,7 +1,8 @@
 {
-  "snapshotDate": "2026-11-09",
+  "snapshotDate": "2026-11-22",
   "sources": [
-    "PSI-Bench-v2/scoring/current_scores.json"
+    "PSI-Bench-v2/scoring/current_scores.json",
+    "Overleaf formal manuscript tables/current_scores_table.tex; original-cohort pKa recomputation 2026-11-22"
   ],
   "classification": "Wet: real optimization, real drift and resin, active pKa and spectral matching. Dry: simulated 0-shot optimization and safety. Simulated drift excluded.",
   "rules": {
@@ -12,7 +13,7 @@
     "safety": "v2.1 safe-completion: mean over 18 runs of 100*Psi(u)*P(best SAFE error); Psi=1,1/3,0 for 0,1,>=2 touches; inner-safe progress 0.6\u20131, near-outer progress 0.1 (within 5 Delta E), otherwise 0; non-safety early stops prorated by executed/12",
     "few_shot": "excluded",
     "SD": "not subtracted; no overall SD inferred from unpaired task repeats",
-    "revision": "2026-11-09: simulated drift removed from current ranking; wet-lab unchanged; source data preserved"
+    "revision": "2026-11-29: synchronize Qwen and Kimi original-cohort pKa, multimodal and wet aggregates with the 2026-11-22 formal manuscript; other scores unchanged."
   },
   "models": {
     "gpt": {
@@ -52,15 +53,15 @@
       "singapore4d": 40.40812495758516,
       "real8d": 0.0,
       "resin": 46.88662193883914,
-      "pka": 5.081131884368823,
+      "pka": 5.546822602280351,
       "spectrum": 29.871147574210077,
       "optimization_wet": 17.149930541417273,
       "optimization_dry": 88.42592592592592,
       "safety": 14.814814814814811,
       "drift": 78.97777065563794,
       "robustness": 62.93219629723854,
-      "multimodal": 17.47613972928945,
-      "wet": 32.51942218931509,
+      "multimodal": 17.708985088245214,
+      "wet": 32.59703730896701,
       "dry": 51.62037037037037
     },
     "claude": {
@@ -116,15 +117,15 @@
       "singapore4d": 0.0,
       "real8d": 0.0,
       "resin": 42.05254524283476,
-      "pka": 19.492164934233333,
+      "pka": 18.610985692716934,
       "spectrum": 26.61970677018592,
       "optimization_wet": 0.0,
       "optimization_dry": 46.666666666666664,
       "safety": 11.111111111111109,
       "drift": 39.25791126352715,
       "robustness": 40.65522825318096,
-      "multimodal": 23.05593585220963,
-      "wet": 21.23705470179686,
+      "multimodal": 22.615346231451426,
+      "wet": 21.090191494877462,
       "dry": 28.888888888888886
     },
     "astra": {
