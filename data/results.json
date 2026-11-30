@@ -6,7 +6,7 @@
     0,
     100
   ],
-  "physicalExperiments": 4079,
+  "physicalExperiments": 4303,
   "evaluatedLabSites": 2,
   "notes": "Separate wet-lab and dry-lab rankings with equal category weights. Safety uses retrospective evaluator v2.1; original prompts and executions are unchanged. Incomplete coverage is In progress. Simulated drift and few-shot controls excluded.",
   "models": [

@@ -85,8 +85,8 @@ def home():
     {network_hero()}
     <div class="wrap research-stream">
       <div class="stats">
-        <div class="stat"><strong><span data-count="4079" data-count-digits="1" aria-hidden="true">4,079</span><span class="sr-only">4,079</span></strong><span class="stat-label">Physical experiments</span></div>
-        <div class="stat"><strong><span data-count="46626" data-count-digits="1" aria-hidden="true">46,626</span><span class="sr-only">46,626</span></strong><span class="stat-label">Agent runtime (min)</span></div>
+        <div class="stat"><strong><span data-count="4303" data-count-digits="1" aria-hidden="true">4,303</span><span class="sr-only">4,303</span></strong><span class="stat-label">Physical experiments</span></div>
+        <div class="stat"><strong><span data-count="49033" data-count-digits="1" aria-hidden="true">49,033</span><span class="sr-only">49,033</span></strong><span class="stat-label">Agent runtime (min)</span></div>
         <div class="stat"><strong><span data-count="12" data-count-digits="2" aria-hidden="true">12</span><span class="sr-only">12</span></strong><span class="stat-label">Laboratories</span></div>
       </div>
       {team()}
