@@ -57,7 +57,7 @@ if (entrance) {
   if (catalogueFrame) {
     let observer;
     let pendingAnchor = location.hash;
-    const catalogueAnchors = new Set(['#featured-case', '#task-library', '#task-colour', '#task-constraints', '#task-robustness', '#task-spectral', '#task-solid', '#task-quantum-dot', '#task-buchwald-hartwig']);
+    const catalogueAnchors = new Set(['#featured-case', '#task-library', '#task-colour', '#task-constraints', '#task-robustness', '#task-spectral', '#task-solid', '#task-quantum-dot', '#task-buchwald-hartwig', '#task-zinc-electrolyte']);
     const scrollToCatalogueAnchor = () => {
       if (!catalogueAnchors.has(pendingAnchor)) return;
       const target = catalogueFrame.contentDocument?.getElementById(pendingAnchor.slice(1));

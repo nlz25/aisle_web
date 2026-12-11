@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1423">
+  <title>Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin · AISLE</title>
+  <meta name="description" content="Task 08 challenges an LLM to design its own electrolyte and experimental plan for 99% zinc charge recovery in a simulated laboratory.">
+  <meta property="og:title" content="Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin · AISLE">
+  <meta property="og:image" content="https://aisle.science/task-cards/assets/zinc/workcell.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/quantum-dot.css">
+  <link rel="stylesheet" href="assets/task-presentation.css">
+  <link rel="stylesheet" href="assets/task-detail.css">
+  <script src="assets/task-detail.js" defer></script>
+  <style>
+    .zinc-frame { display: block; width: 100%; height: clamp(520px, 48vw, 690px); border: 1px solid var(--line); border-radius: 10px; }
+    @media(max-width: 620px) { .zinc-frame { height: 590px; } }
+  </style>
+</head>
+<body class="task-detail-page qd-page">
+  <main class="wrap task-detail-main">
+    <a class="back-link qd-back" href="../tasks.html?view=cards#task-zinc-electrolyte">← Back to task cards</a>
+    <section class="qd-hero" aria-labelledby="task-title">
+      <p class="task-detail-label">Task 08 · Proposed task</p>
+      <h1 id="task-title">Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin</h1>
+      <p class="qd-lede">Can an LLM formulate an aqueous electrolyte that recovers <strong>at least 99% of the charge used to plate zinc</strong> over 200 cycles?</p>
+      <p class="qd-context">The model gets a laboratory, stock solutions and a target. It chooses its instruments, consumables, first formulation and experimental plan. The task supplies no baseline recipe or reference workflow.</p>
+      <a class="qd-link" href="#task-specification">Explore the task specification <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="qd-loop" aria-labelledby="run-title">
+      <div class="qd-section-top"><h2 id="run-title">Inside a 12-round experiment</h2><a class="small-link" href="assets/zinc/replay.html">Open replay ↗</a></div>
+      <iframe class="zinc-frame" title="Interactive Three.js replay of a 12-round electrolyte experiment" src="assets/zinc/replay.html" allowfullscreen></iframe>
+      <p class="qd-context">This public replay follows one archived <strong>gpt-5.6-sol</strong> run. It shows what that model chose after receiving the task. The evaluation prompt supplies no worked example. <a href="assets/zinc/provenance.html">Replay data and asset credits</a></p>
+    </section>
+    <div class="qd-detail-layout" id="task-specification">
+      <nav class="qd-toc" aria-label="Task specification sections">
+        <a href="#freedom">Agent decisions</a><a href="#chemistry">Chemical state</a><a href="#workcell">Instruments and workcell</a><a href="#evaluation">Evaluation</a>
+      </nav>
+      <div class="qd-sections">
+        <section class="qd-section" id="freedom">
+          <h2>What the model decides</h2>
+          <p>The LLM receives the recovery criterion, its experimental budget and an inventory. It can read instrument manuals, select stock solutions and proportions, allocate tips, wells and vials, choose a heating or shaking programme, and decide which measurements justify another experiment. Its choices must fit the available stock, consumables and instrument limits.</p>
+          <p>Available stocks include zinc sulfate, glycine, β-alanine, pyridoxal hydrochloride and water. A model can investigate a formulation with chromatography, proceed directly to electrochemical testing, or change the next formulation in light of a previous result. It receives public instrument readouts and operation receipts, including reasons for rejected commands.</p>
+        </section>
+        <section class="qd-section" id="chemistry">
+          <h2>How the chemical state evolves</h2>
+          <p>The MatteriX-based chemical semantics layer follows material from the preparation well through each transfer and measurement. It records sample identity and volume, updates concentrations and relative species abundances, and applies kinetic and equilibrium models as temperature and reaction time change.</p>
+          <p>The models track free aldehyde and amino acid, Schiff-base products, side products and zinc-containing species. The simulated instruments use the composition of the actual aliquot: HPLC predicts separation and wavelength-dependent absorbance; the Zn/Cu station calculates current–voltage traces and the deposited and recovered charge. These are simulated observations.</p>
+        </section>
+        <section class="qd-section" id="workcell">
+          <h2>One experiment, two views of the lab</h2>
+          <p>In parallel with the chemical model, an NVIDIA Isaac Sim workcell represents the Opentrons Flex, heater-shaker, vial racks, HPLC, Zn/Cu station and two Nova 5 arms. Flex handles the liquids. One arm grips whole vials and carries them between stations; the other lowers the wired electrode probe into the selected vial.</p>
+          <p>Both views follow the same sample IDs and committed device events. The workbench checks occupancy, instrument interlocks and route reachability before committing a move. Isaac visualises the accepted motion. The browser replay reconstructs that history with Three.js, so readers can inspect the workcell from any angle.</p>
+        </section>
+        <section class="qd-section" id="evaluation">
+          <h2>How recovery is scored</h2>
+          <p>One sample must complete 200 consecutive simulated zinc plating and stripping cycles. An independent verifier sums the stripped charge across those cycles and divides it by the total plated charge. Each cycle contributes its charge to the total.</p>
+          <div class="qd-score"><span>Success on one formulation</span><strong>100 × Σ Q<sub>stripped</sub> / Σ Q<sub>plated</sub> ≥ 99%</strong></div>
+          <p>In the archived run, the model chose electrochemical testing for all 12 formulations and made no HPLC injections. Its first vial held only 110 µL. After the instrument rejected the measurement, the model returned the vial to Flex, added 490 µL and tried again. On round 12 it recovered 3.960156 mAh from 4.000000 mAh plated, or <strong>99.0039%</strong>. This is one digital-twin run, separate from the AISLE leaderboard.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

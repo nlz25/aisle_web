@@ -2,6 +2,20 @@
   // Each task defines its own relationships and anchors to the corresponding evidence.
   // Node entries are [label, x%, y%, chapter or anchor, description, rationale, optional protocol anchor].
   const graphs = {
+    'zinc-electrolyte': {
+      heading: 'Can an agent recover 99% of the charge used to plate zinc?',
+      image: 'zinc/workcell.webp',
+      illustration: 'The Flex liquid handler, vial gripper, electrode arm and instruments in the digital workcell.',
+      source: 'Proposed task · Simulated Zn/Cu cycling · Explore the archived 12-round run on the task page.',
+      nodes: [
+        ['99% recovery', 50, 42, 'evaluation', 'Recover at least 99% of the plated charge across 200 cycles on one sample.', 'Use the same electrical criterion for every tested formulation.'],
+        ['Select stocks', 25, 12, 'freedom', 'Choose stock solutions, proportions and consumables from the available inventory.', 'The model designs its own starting formulation.'],
+        ['Prepare', 75, 23, 'chemistry', 'Use Flex to dispense and mix. Choose whether to heat or shake the sample.', 'Composition and reaction time affect which species reach the measurement vial.'],
+        ['Characterise', 24, 66, 'workcell', 'Send the vial to HPLC or place it in the Zn/Cu rack for cycling.', 'The model chooses which observations will inform its next experiment.'],
+        ['Revise', 74, 78, 'freedom', 'Read the instrument results and choose the next action or formulation.', 'The search strategy and order of experiments belong to the evaluated model.'],
+      ],
+      edges: [[0,1],[1,2],[2,3],[3,4],[4,1,'feedback'],[3,0]],
+    },
     colour: {
       heading: 'Can the agent match a target colour using experimental feedback?',
       video: 'colour-matching.mp4?v=neutral-workflow-3', duration: 36,

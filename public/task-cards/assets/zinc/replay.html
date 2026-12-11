@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>12-round zinc electrolyte replay · AISLE Task 08</title>
+  <link rel="stylesheet" href="replay.css">
+</head>
+<body>
+<main id="viewer" aria-label="Zinc electrolyte laboratory replay">
+  <header><div><h1>Zinc electrolyte workcell</h1><span>gpt-5.6-sol · 12 rounds</span></div><button id="expand" type="button">Full screen</button></header>
+  <section class="stage" id="stage" aria-label="Three-dimensional workcell. Drag to orbit and scroll to zoom.">
+    <img id="poster" src="workcell.webp" alt="The Flex liquid handler, two Nova arms, HPLC and electrochemical station on one laboratory bench.">
+    <nav aria-label="Camera views">
+      <button data-view="overview" aria-pressed="true">Full lab</button><button data-view="flex" aria-pressed="false">Flex</button><button data-view="gripper" aria-pressed="false">Gripper</button><button data-view="electrode" aria-pressed="false">Electrodes</button>
+    </nav>
+    <p id="render-status" role="status">Loading the workcell…</p>
+  </section>
+  <section class="transport" aria-label="Replay controls">
+    <div class="info"><strong id="caption">Archived device events</strong><span id="result"></span></div>
+    <div class="toolbar"><button id="play" disabled>Play</button><input id="seek" type="range" min="0" max="339" step=".005" value="0" aria-label="Device event timeline" disabled><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
+    <div class="details"><label>Round <select id="round" aria-label="Go to round" disabled></select></label><span id="clock">Event 1 of 339</span><label><input type="checkbox" id="auto"> Follow action</label></div>
+  </section>
+</main>
+<noscript>Enable JavaScript to orbit the workcell and play the recorded events.</noscript>
+<script type="module" src="replay.js"></script>
+</body>
+</html>

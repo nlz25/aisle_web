@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Replay data and asset credits · Task 08</title><link rel="stylesheet" href="replay.css"></head>
+<body style="padding:clamp(16px,4vw,48px);max-width:82ch;height:auto">
+<a href="../../zinc-electrolyte.html">← Task 08</a>
+<h1>Replay data and asset credits</h1>
+<h2>Recorded run</h2>
+<p>The ChemDT Experiment 4 archive identifies this layout-3 run as <code>ratio-7fcbc8db1ae54ade97a2bb025ca67592</code>, model <code>gpt-5.6-sol</code>, seed 7. It contains 139 tool decisions, 339 committed device events, 12 formulations and 2,400 completed Zn/Cu cycles. Six decisions were rejected. The verifier recorded 99.00390086196059% cumulative recovery for S012.</p>
+<p>The run predates the current MatteriX integration. Replaying its decision sequence through the current chemical semantics reproduced the final public observations and charge recovery. The exported <a href="run.json">event data</a> contain event order, simulated timestamps, relevant instrument parameters and the per-sample verifier results. Paths and joint angles were reconstructed using the layout-3 workcell geometry. Intermediate displayed positions are interpolated. Each event occupies the same length of playback time; the lab clock shows the simulated experimental time.</p>
+<h2>Workcell assets</h2>
+<p>The compressed mesh batches and the preview image were generated from the ChemDT layout-3 USD scene. The standalone viewer uses the catalogue's existing <a href="../LICENSE-three.txt">Three.js runtime (MIT)</a>.</p>
+<ul>
+<li>Opentrons Flex housing, rails and pipette geometry adapt CHEM-175 from <a href="https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/basic40_batch02/t5_automation/opentrons_flex">ChemLab-Assets 1.5.0</a> by Zirui Song, Jiadong Zhang, Jiahao Zhang, Xiaosong Ma, Xiaojun Chang and Xiuying Chen. The workcell aligns and articulates these parts and the viewer triangulates them for display. These assets and their rendered adaptations are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</li>
+<li>Nova 5 arm meshes adapt the <a href="https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9">Dobot ROS 2 SDK</a>. See the <a href="LICENSE-Dobot.txt">Dobot MIT notice</a>.</li>
+<li>Deck and labware geometry use Opentrons shared definitions. See the <a href="LICENSE-Opentrons.txt">Opentrons licence</a>.</li>
+</ul>
+</body>
+</html>

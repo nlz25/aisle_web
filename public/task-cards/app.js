@@ -10,7 +10,8 @@ const taskEntries = [
  {"id":"spectral","title":"Multimodal spectral reasoning","description":"Use spectral observations to guide formulations or infer chemical properties.","tags":["Spectral matching", "pKa inference"],"media":"INTERACTIVE 3D","href":"spectral-inference.html","poster":"spectral-inference-reviewed.webp","caseTitle":"Infer a hidden chemical transition.","videoTitle":"Spectral pKa inference","caption":"Synthetic spectra · Conditional inference","note":"The video illustrates four queries to a fixed synthetic spectral library within an eight-action budget. The pKa estimate and 95% interval are conditional on known spectral bases and noise, not measured performance on an unknown indicator. The separate interactive scene depicts sample preparation. Model icons are examples evaluated separately.","scene":"assets/interactive/spectral/src/index.html?render","duration":40,"stages":[{"label":"Overview","time":0},{"label":"Select pH","time":2.3},{"label":"Prepare","time":4.1},{"label":"Spectrum","time":8},{"label":"Compare","time":24.4},{"label":"Infer pKa","time":36}]},
  {id:'solid',title:'Solid electrolyte prediction',description:'Predict ionic conductivity, XRD pattern group and product grade from historical experimental records.',tags:["Materials benchmark", "3D evaluation"],media:"INTERACTIVE 3D",href:'solid-electrolyte.html',video:'solid-electrolyte.mp4?v=arrows-1'},
  {id:'quantum-dot',cardId:'task-quantum-dot',title:'Quantum Dot Formulation Optimisation',description:'Use measured spectra and a limited query budget to find the strongest fluorescence at 600 nm.',tags:["Experimental optimisation", "48 formulations"],media:"PROPOSED TASK · WORKFLOW VIDEO",href:'quantum-dot.html',poster:'quantum-dot-workflow-card.webp?v=labels-1'},
- {id:'buchwald-hartwig',cardId:'task-buchwald-hartwig',title:'Buchwald–Hartwig Reaction Optimisation',description:'Choose reaction conditions and use measured yield feedback to find a successful C–N coupling within four experiments.',tags:["Experimental optimisation", "4 experiments"],media:"PROPOSED TASK · WORKFLOW VIDEO",href:'buchwald-hartwig.html',poster:'buchwald-hartwig-workflow-card.webp'}
+ {id:'buchwald-hartwig',cardId:'task-buchwald-hartwig',title:'Buchwald–Hartwig Reaction Optimisation',description:'Choose reaction conditions and use measured yield feedback to find a successful C–N coupling within four experiments.',tags:["Experimental optimisation", "4 experiments"],media:"PROPOSED TASK · WORKFLOW VIDEO",href:'buchwald-hartwig.html',poster:'buchwald-hartwig-workflow-card.webp'},
+ {id:'zinc-electrolyte',title:'Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin',description:'Choose stocks, consumables and instruments to formulate an aqueous electrolyte that recovers at least 99% of the charge used to plate zinc.',tags:['Electrochemistry','Digital twin'],media:'INTERACTIVE 3D REPLAY',href:'zinc-electrolyte.html',poster:'zinc/workcell.webp'}
 ];
 // Catalogue facts describe the task protocol, rather than parameters in its film.
 const catalogueFacts = {
@@ -21,6 +22,7 @@ const catalogueFacts = {
  solid: { collection: 'materials', status: 'Materials benchmark', environment: 'Historical experimental records', label: 'Outputs', value: 'Conductivity, XRD group, grade' },
  'quantum-dot': { collection: 'proposed', status: 'Proposed task', environment: 'Measured-data replay', label: 'Target', value: 'Fluorescence at 600 nm' },
  'buchwald-hartwig': { collection: 'proposed', status: 'Proposed task', environment: 'Measured-data replay', label: 'Budget', value: '4 experimental queries' },
+ 'zinc-electrolyte': { collection: 'proposed', status: 'Proposed task', environment: 'Simulated laboratory', label: 'Target', value: '≥99% charge recovery over 200 cycles' },
 };
 taskEntries.forEach((task, index) => Object.assign(task, catalogueFacts[task.id], { number: String(index + 1).padStart(2, '0') }));
 const defaultFeature = taskEntries.find(task => task.id === 'solid');
@@ -93,7 +95,7 @@ const catalog = `<main class="wrap catalogue-main">
    </div>
    <section id="visual-panel" aria-labelledby="visual-tab" hidden><div class="card-grid">${renderCards()}</div></section>
    <section id="list-panel" aria-labelledby="list-tab" hidden>${renderTaskList()}</section>
-   <div class="catalog-empty" id="task-empty" hidden><h3>No tasks found</h3><p>Try a different keyword or browse all seven tasks.</p><button type="button" id="clear-task-search">Clear search</button></div>
+   <div class="catalog-empty" id="task-empty" hidden><h3>No tasks found</h3><p>Try a different keyword or browse all tasks.</p><button type="button" id="clear-task-search">Clear search</button></div>
    <p class="catalog-footnote">Proposed tasks are workflow proposals and are not included in AISLE benchmark scores.</p>
    </div>
  </section>

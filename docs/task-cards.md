@@ -1,6 +1,8 @@
 # Task catalogue
 
-The Tasks page embeds the catalogue in `public/task-cards/`. It contains seven task detail pages, workflow maps with video chapters, and the supplementary interactive scenes used by Tasks 02–04. Card/list browsing, search, and deep links work in the embedded and standalone catalogue.
+The Tasks page embeds the catalogue in `public/task-cards/`. It contains eight task detail pages, workflow maps, and interactive scenes. Card/list browsing, search, and deep links work in the embedded and standalone catalogue.
+
+Task 08 adds the zinc-ion electrolyte digital twin. Its browser replay reads the public device events from one 12-round run and renders the layout-3 workcell with the Three.js runtime already bundled for Task 04. The [asset and run notes](../public/task-cards/assets/zinc/provenance.html) document the source, time compression, and geometry credits. The catalogue opens the task overview without loading the 3D scene.
 
 The interface is imported from the [published AISLE Tasks page](https://yangsen-hub-dot.github.io/AISLE/tasks.html), source commit `ddc2e305e2a49bbff712457a348cb482213e5346`. Asset provenance is recorded in `public/task-cards/SOURCE.json`. The seven workflow videos are unchanged. The removed Task01 poster and the catalogue's lower-left Protocols link remain removed; optional cover previews no longer block catalogue startup.
 
