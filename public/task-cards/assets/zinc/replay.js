@@ -16,6 +16,8 @@ let camera, renderer, scene, yaw, pitch, distance, activeView;
 let run, nodes, frames, roundStarts, selected = -1, cursor = 0, playing = false;
 let lastTime = 0, scheduled = false;
 const liquids = new Map();
+let rackTips, tipPositions, displayedTips;
+const deckSurfaces = new Map();
 const leads = [];
 let lastElectrodePose = '';
 const vector = a => new THREE.Vector3(...a);
@@ -27,7 +29,7 @@ async function fetchAsset(name) {
   return response;
 }
 async function readGeometry() {
-  const bytes = new Uint8Array(await (await fetchAsset('workcell.json.gz')).arrayBuffer());
+  const bytes = new Uint8Array(await (await fetchAsset('workcell.json.gz?v=2')).arrayBuffer());
   // Some static hosts apply Content-Encoding to .gz files; fetch then returns decoded JSON.
   if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes));
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -72,12 +74,22 @@ function buildScene(data) {
     color: new THREE.Color(...m.color), metalness: m.metal * .45, roughness: Math.max(.26, m.rough),
     opacity: m.alpha, transparent: m.alpha < 1, depthWrite: m.alpha >= 1, side: THREE.DoubleSide
   }));
-  for (const [group, material, wide, vertices, indices] of data.meshes) {
-    const mesh = new THREE.BufferGeometry();
+  for (const [group, material, wide, vertices, indices, normals] of data.meshes) {
+    let mesh = new THREE.BufferGeometry();
     mesh.setAttribute('position', new THREE.BufferAttribute(typedArray(vertices, Float32Array), 3));
     mesh.setIndex(new THREE.BufferAttribute(typedArray(indices, wide ? Uint32Array : Uint16Array), 1));
-    mesh.computeVertexNormals();
+    // Keep the top of each shallow liquid slab flat at its edges.
+    if (data.groups[group].name in data.deckSurfaces) mesh = mesh.toNonIndexed();
+    if (normals) mesh.setAttribute('normal', new THREE.BufferAttribute(typedArray(normals, Float32Array), 3));
+    else mesh.computeVertexNormals();
     groups[group].add(new THREE.Mesh(mesh, materials[material]));
+  }
+  const tip = nodes.get('flexTip').children[0];
+  tipPositions = Object.entries(data.tipSites).map(([id, xyz]) => [id, new THREE.Matrix4().makeTranslation(...xyz)]);
+  rackTips = new THREE.InstancedMesh(tip.geometry, tip.material, tipPositions.length);
+  scene.add(rackTips);
+  for (const [site, surface] of Object.entries(data.deckSurfaces)) {
+    deckSurfaces.set(site, {node: nodes.get(site), ...surface});
   }
   const water = new THREE.MeshStandardMaterial({color:0x529fbd, roughness:.28});
   const fill = new THREE.CylinderGeometry(6.9,6.9,1,24).rotateX(Math.PI / 2);
@@ -169,7 +181,7 @@ function initialVials() {
 }
 function prepareEvents() {
   const home = initialVials();
-  let state = {sites:home, amounts:{}, attached:false, tips:[], wells:[], flex:run.home.flex, ...run.homeJoints, recovery:null};
+  let state = {sites:home, amounts:{}, deck:run.initialDeckVolumes, attached:false, tips:[], wells:[], flex:run.home.flex, ...run.homeJoints, recovery:null};
   frames = [];
   roundStarts = [0];
   for (const [index, e] of run.events.entries()) {
@@ -188,6 +200,13 @@ function prepareEvents() {
     }
     frames.push(frame);
     state = {...state};
+    if (e.deckTransfers) {
+      state.deck = {...state.deck};
+      frame.deckChanges = e.deckTransfers.map(({point, site, delta_uL}) => {
+        state.deck[site] += delta_uL;
+        return {at: lengths[point], site, volume: state.deck[site]};
+      });
+    }
     if (e.joints) state[e.arm] = e.joints.at(-1).slice(1);
     if (e.arm === 'flex') state.flex = e.points.at(-1).slice();
     if (e.action === 'pick_tip') {
@@ -243,10 +262,21 @@ function positionVial(id, point) {
 function restore(state) {
   moveFlex(state.flex,state.attached);
   for (const arm of ['gripper','electrode']) setJoints(arm,state[arm]);
+  if (displayedTips !== state.tips) {
+    const used = new Set(state.tips);
+    let count = 0;
+    for (const [id, matrix] of tipPositions) {
+      if (!used.has(id)) rackTips.setMatrixAt(count++, matrix);
+    }
+    rackTips.count = count;
+    rackTips.instanceMatrix.needsUpdate = true;
+    rackTips.computeBoundingSphere();
+    displayedTips = state.tips;
+  }
   for (const [name, mesh] of nodes) {
-    if (name.startsWith('T1:') || name.startsWith('T2:')) mesh.visible = !state.tips.includes(name);
     if (/^P\d:/.test(name)) mesh.visible = state.wells.includes(name);
   }
+  for (const [site, volume] of Object.entries(state.deck)) setDeckVolume(site, volume);
   for (const [id,site] of Object.entries(state.sites)) {
     positionVial(id,vector(run.sites[site]));
     const mesh=liquids.get(id), height = (state.amounts[id] || 0) / (Math.PI*7.2**2);
@@ -257,6 +287,11 @@ function restore(state) {
   nodes.get('jaw-1').position.x = 0;
   nodes.get('jaw1').position.x = 0;
 }
+function setDeckVolume(site, volume) {
+  const {node, travel, capacity} = deckSurfaces.get(site);
+  node.visible = volume > 1e-6;
+  node.position.z = travel * limit(volume / capacity, 0, 1);
+}
 function segment(stops,length) {
   let i = 1;
   while (i < stops.length-1 && stops[i] < length) i++;
@@ -265,6 +300,12 @@ function segment(stops,length) {
 function animateEvent(e,f,fraction) {
   if (!f.points.length) return;
   const length = fraction * f.length;
+  // Reapply the event's starting level even when seeking backwards within a stroke.
+  for (const change of f.deckChanges || []) setDeckVolume(change.site, f.state.deck[change.site]);
+  for (const change of f.deckChanges || []) {
+    if (change.at > length) break;
+    setDeckVolume(change.site, change.volume);
+  }
   const [i,t] = segment(f.lengths,length);
   const point = f.points[i-1].clone().lerp(f.points[i],t);
   if (e.arm === 'flex') moveFlex(point.toArray(),f.state.attached);
@@ -339,7 +380,7 @@ function tick(now) {
   else {scheduled = true; requestAnimationFrame(tick);}
 }
 async function init() {
-  run = await (await fetchAsset('run.json')).json();
+  run = await (await fetchAsset('run.json?v=2')).json();
   prepareEvents();
   roundStarts.forEach((_, i) => element('round').add(new Option(String(i+1) + ' of ' + roundStarts.length, String(i+1))));
   seek.max = run.events.length;
