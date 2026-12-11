@@ -42,7 +42,7 @@ function buildScene(data) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.tabIndex = 0;
-  renderer.domElement.setAttribute('aria-label', '3D lab. Arrow keys rotate. Plus and minus zoom.');
+  renderer.domElement.setAttribute('aria-label', '3D lab. Left-drag to rotate, right-drag to pan, or scroll to zoom. Arrow keys rotate. Plus and minus zoom.');
   stage.prepend(renderer.domElement);
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0xe1e8ec);
@@ -121,23 +121,36 @@ function draw() {
 }
 function enableOrbit() {
   const canvas = renderer.domElement;
-  let previous;
+  const axis = new THREE.Vector3();
+  let drag = null;
   function rotate(dx,dy) {
     yaw -= dx * .007;
     pitch = limit(pitch + dy * .006, .025, 1.53);
     draw();
   }
   function zoom(factor) { distance = limit(distance * factor, 140, 6500); draw(); }
+  function pan(dx, dy) {
+    const depth = camera.position.distanceTo(focus);
+    const unitsPerPixel = 2 * depth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / canvas.clientHeight;
+    focus.addScaledVector(axis.setFromMatrixColumn(camera.matrixWorld, 0), -dx * unitsPerPixel);
+    focus.addScaledVector(axis.setFromMatrixColumn(camera.matrixWorld, 1), dy * unitsPerPixel);
+    draw();
+  }
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('pointerdown', e => {
+    if (drag || !e.isPrimary) return;
     canvas.setPointerCapture(e.pointerId);
-    previous = [e.clientX, e.clientY];
+    drag = {id: e.pointerId, move: e.button === 2 ? pan : rotate, x: e.clientX, y: e.clientY};
   });
   canvas.addEventListener('pointermove', e => {
-    if (!previous) return;
-    rotate(e.clientX - previous[0], e.clientY - previous[1]);
-    previous = [e.clientX, e.clientY];
+    if (drag?.id !== e.pointerId) return;
+    drag.move(e.clientX - drag.x, e.clientY - drag.y);
+    drag.x = e.clientX;
+    drag.y = e.clientY;
   });
-  canvas.addEventListener('lostpointercapture', () => {previous = null;});
+  canvas.addEventListener('lostpointercapture', e => {
+    if (drag?.id === e.pointerId) drag = null;
+  });
   canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(limit(e.deltaY, -160, 160) * .0015)); }, {passive:false});
   canvas.addEventListener('keydown', e => {
     const arrows = {ArrowLeft:[-8,0], ArrowRight:[8,0], ArrowUp:[0,8], ArrowDown:[0,-8]};
