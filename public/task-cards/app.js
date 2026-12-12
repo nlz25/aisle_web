@@ -81,6 +81,14 @@ const catalog = `<main class="wrap catalogue-main">
  <section class="catalog-intro" aria-labelledby="catalog-title">
    <div><h1 id="catalog-title" class="catalog-title">Scientific Tasks</h1><p>Explore how AI agents plan experiments, interpret observations, and revise decisions.</p></div>
  </section>
+ <details class="platform-replay">
+   <summary>3D lab replay</summary>
+   <div class="replay-info">
+     <span>Explore recorded and simulated runs across six tasks. Drag to rotate and scroll to zoom.</span>
+     <a href="replay/aisle-embed.html?lang=en" target="_blank" rel="noopener">Open in new tab ↗</a>
+   </div>
+   <iframe title="AISLE 3D lab replay" allowfullscreen></iframe>
+ </details>
  ${taskFeatureMarkup()}
  <section class="catalog-section" id="task-library" aria-labelledby="all-card-title">
    <h2 id="all-card-title">Explore tasks</h2>
@@ -134,6 +142,12 @@ if (isVideoTask) {
  if(note){const details=document.createElement('details');details.className='interactive-source';const summary=document.createElement('summary');summary.textContent='About this illustration';const p=document.createElement('p');p.textContent=note;details.append(summary,p);document.querySelector('main').append(details);}
 }
 if(document.body.dataset.page==='catalog'){
+ const replay=document.querySelector('.platform-replay');
+ replay.addEventListener('toggle',()=>{
+   const frame=replay.querySelector('iframe');
+   if(replay.open) frame.src=replay.querySelector('a').href;
+   else frame.removeAttribute('src');
+ });
  const modes={cards:document.getElementById('visual-tab'),list:document.getElementById('list-tab')};
  const results=document.getElementById('task-results');
  const search=document.getElementById('task-search');
