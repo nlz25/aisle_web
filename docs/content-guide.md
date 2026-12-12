@@ -65,3 +65,7 @@ posters, films and license files are preserved directly rather than recreated
 by that script. Retired font licenses remain with their originals.
 
 The entrance title remains a single line with a straight apostrophe. Branding stays at the left edge and navigation at the right. Category colors in `src/sitegen/components/results.py` and `src/scripts/research.js` must agree; bar lengths must always represent the underlying scores.
+
+## Visual references
+
+Borrowed patterns are recorded in `.stitch/DESIGN.md` under References. Per-site extractions live in `design/references/`. BenchFlow is the primary visual reference. Self-Building Labs supplies the laboratory exhibit. GDPx supplies leaderboard structure. Science's Last Exam supplies night editorial patterns. The teardown repository is a desired 3D capability, not a captured design system. The typography and editing rules above still describe the pages as they ship.
