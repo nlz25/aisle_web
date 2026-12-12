@@ -81,7 +81,7 @@ const catalog = `<main class="wrap catalogue-main">
  <section class="catalog-intro" aria-labelledby="catalog-title">
    <div><h1 id="catalog-title" class="catalog-title">Scientific Tasks</h1><p>Explore how AI agents plan experiments, interpret observations, and revise decisions.</p></div>
  </section>
- <details class="platform-replay">
+ <details class="platform-replay" open>
    <summary>3D lab replay</summary>
    <div class="replay-info">
      <span>Explore recorded and simulated runs across six tasks. Drag to rotate and scroll to zoom.</span>
