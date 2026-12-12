@@ -27,11 +27,14 @@ const catalogueFacts = {
  'zinc-electrolyte': { collection: 'proposed', status: 'Proposed task', environment: 'Simulated laboratory', label: 'Target', value: '≥99% charge recovery over 200 cycles' },
 };
 taskEntries.forEach((task, index) => Object.assign(task, catalogueFacts[task.id], { number: String(index + 1).padStart(2, '0') }));
-const defaultFeature = taskEntries.find(task => task.id === 'solid');
+// Filter after numbering so archived task links and detail pages stay intact.
+const visibleTaskIds = new Set(['zinc-electrolyte', 'lab-replay']);
+const catalogueTasks = taskEntries.filter(task => visibleTaskIds.has(task.id));
+const defaultFeature = catalogueTasks[0];
 const header = '<header class="header wrap"><a class="brand" href="../index.html" aria-label="AISLE home"><img class="brand-logo" src="../assets/brand/aisle-logo-white.svg" alt="AISLE logo" width="1226" height="222"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a class="active" href="../tasks.html#task-cards" aria-current="page">Tasks</a><a href="../leaderboard.html">Leaderboard</a></nav></header>';
 const footer = '';
 function taskFeatureMarkup() {
- const options = taskEntries.map(task => `<option value="${task.id}" data-href="${task.href}" data-number="${task.number}"${task === defaultFeature ? ' selected' : ''}>${task.title}</option>`).join('');
+ const options = catalogueTasks.map(task => `<option value="${task.id}" data-href="${task.href}" data-number="${task.number}"${task === defaultFeature ? ' selected' : ''}>${task.title}</option>`).join('');
  return `<section class="task-map-feature" id="featured-case" aria-labelledby="featured-title">
    <div class="section-heading">
      <p class="catalog-eyebrow">Featured case <span aria-hidden="true">·</span> <span data-feature-number>Task ${defaultFeature.number}</span></p>
@@ -57,7 +60,7 @@ function renderCardArt(task) {
 }
 
 function renderCards() {
- return taskEntries.map(task => `<article class="task-card" id="task-${task.id}" data-task-entry="${task.id}" data-collection="${task.collection}" aria-labelledby="title-${task.id}">
+ return catalogueTasks.map(task => `<article class="task-card" id="task-${task.id}" data-task-entry="${task.id}" data-collection="${task.collection}" aria-labelledby="title-${task.id}">
    <div class="card-art">${renderCardArt(task)}<span class="card-number">TASK ${task.number}</span></div>
    <div class="card-content">
      <div class="card-status-row"><span class="task-status">${task.status}</span><span class="card-previewing" hidden>In preview</span></div>
@@ -71,7 +74,7 @@ function renderCards() {
 }
 
 function renderTaskList() {
- return `<div class="task-list">${taskEntries.map(task => `<a class="list-row" href="${task.href}" data-task-entry="${task.id}" data-collection="${task.collection}">
+ return `<div class="task-list">${catalogueTasks.map(task => `<a class="list-row" href="${task.href}" data-task-entry="${task.id}" data-collection="${task.collection}">
    <span class="list-number" aria-hidden="true">${task.number}</span>
    <div class="list-main"><span class="task-status">${task.status}</span><strong>${task.title}</strong><p>${task.description}</p><span class="list-environment">${task.environment}</span></div>
    <span class="list-fact"><small>${task.label}</small>${task.value}</span>
@@ -93,7 +96,7 @@ const catalog = `<main class="wrap catalogue-main">
    <div id="task-results" hidden>
    <div class="catalog-toolbar">
      <label class="task-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="task-search" type="search" placeholder="Search tasks…" aria-label="Search tasks" autocomplete="off" maxlength="160"></label>
-     <span id="task-result-count" role="status" aria-atomic="true">${taskEntries.length} tasks</span>
+     <span id="task-result-count" role="status" aria-atomic="true">${catalogueTasks.length} tasks</span>
    </div>
    <section id="visual-panel" aria-labelledby="visual-tab" hidden><div class="card-grid">${renderCards()}</div></section>
    <section id="list-panel" aria-labelledby="list-tab" hidden>${renderTaskList()}</section>
@@ -161,13 +164,13 @@ if(document.body.dataset.page==='catalog'){
  let stateWindow=window;
  if(embedded){try{if(window.parent.location.origin===location.origin)stateWindow=window.parent;}catch{}}
  const initial=new URL(stateWindow.location.href).searchParams;
- const featureFrom=params=>taskEntries.find(task=>task.id===params.get('task'))?.id??defaultFeature.id;
+ const featureFrom=params=>catalogueTasks.find(task=>task.id===params.get('task'))?.id??defaultFeature.id;
  let selected=featureFrom(initial);
  let view='';
  chooser.value=selected;
  search.value=(initial.get('q')||'').slice(0,160);
  const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[–—-]/g,' ');
- const searchable=new Map(taskEntries.map(task=>[task.id,normalize([task.title,task.description,...task.tags,task.status,task.environment,task.label,task.value].join(' '))]));
+ const searchable=new Map(catalogueTasks.map(task=>[task.id,normalize([task.title,task.description,...task.tags,task.status,task.environment,task.label,task.value].join(' '))]));
  let restoringHistory=false;
  function saveState(){
   const url=new URL(stateWindow.location.href);
@@ -197,9 +200,9 @@ if(document.body.dataset.page==='catalog'){
  }
  function filterTasks(persist=true){
   const terms=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
-  const matches=new Set(taskEntries.filter(task=>terms.every(term=>searchable.get(task.id).includes(term))).map(task=>task.id));
+  const matches=new Set(catalogueTasks.filter(task=>terms.every(term=>searchable.get(task.id).includes(term))).map(task=>task.id));
   document.querySelectorAll('[data-task-entry]').forEach(entry=>entry.hidden=!matches.has(entry.dataset.taskEntry));
-  document.getElementById('task-result-count').textContent=`${matches.size} ${matches.size===1?'task':'tasks'}${matches.size===taskEntries.length?'':` of ${taskEntries.length}`}`;
+  document.getElementById('task-result-count').textContent=`${matches.size} ${matches.size===1?'task':'tasks'}${matches.size===catalogueTasks.length?'':` of ${catalogueTasks.length}`}`;
   document.getElementById('task-empty').hidden=matches.size>0;
   syncCover();
   if(persist)saveState();
@@ -216,7 +219,7 @@ if(document.body.dataset.page==='catalog'){
   if(persist)saveState();
  }
  function initialView(params){
-  if(!embedded && taskEntries.some(task=>location.hash===`#task-${task.id}`))return 'cards';
+  if(!embedded && catalogueTasks.some(task=>location.hash===`#task-${task.id}`))return 'cards';
   if(params.get('view')==='list')return 'list';
   return 'cards';
  }
