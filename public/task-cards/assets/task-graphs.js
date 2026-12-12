@@ -6,7 +6,7 @@
       heading: 'How does a model’s experiment unfold in the lab?',
       image: 'lab-replay.jpg',
       illustration: 'The AISLE workcell with a robotic arm, liquid handler and plate reader.',
-      source: '3D replay · 35 measured runs and 23 simulated runs',
+      source: '3D replay · 32 measured runs and 18 simulated runs',
       nodes: [
         ['Choose a run', 26, 18, 'replay', 'Select a task and model to load a recorded trajectory.', 'The source label identifies measured or simulated readings.'],
         ['Follow the arm', 74, 34, 'replay', 'Switch cameras to follow the plate between instruments.', 'The replay reconstructs motion without controlling hardware.'],

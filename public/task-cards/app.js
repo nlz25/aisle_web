@@ -16,7 +16,7 @@ const taskEntries = [
 ];
 // Catalogue facts describe the task protocol, rather than parameters in its film.
 const catalogueFacts = {
- 'lab-replay': { collection: 'replay', status: 'Experiment replay', environment: 'Measured and simulated runs', label: 'Coverage', value: '6 tasks · 58 runs' },
+ 'lab-replay': { collection: 'replay', status: 'Experiment replay', environment: 'Measured and simulated runs', label: 'Coverage', value: '6 tasks · 50 runs' },
  colour: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Wet lab + simulation', label: 'Budget', value: '12 scored experiments' },
  constraints: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Simulation', label: 'Safe completion', value: 'ΔE₀₀ ≤ 1 · zero violations' },
  robustness: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Physical experiments', label: 'Resin target', value: '500 ± 10 μL' },

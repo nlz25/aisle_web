@@ -6,6 +6,8 @@ The catalogue currently shows only Task 08 and Task 09. Edit `visibleTaskIds` in
 
 Task 08 adds the zinc-ion electrolyte digital twin. Its browser replay reads the public device events from one 12-round run and renders the layout-3 workcell with the Three.js runtime already bundled for Task 04. The [asset and run notes](../public/task-cards/assets/zinc/provenance.html) document the source, time compression, and geometry credits. The catalogue opens the task overview without loading the 3D scene.
 
+Task 09 includes only runs for the nine models in `data/results.json` and the BO-EI and BO-LCB baselines (including their pH variants). When updating `replay/aisle-embed.html`, filter the gzip-compressed JSON in `#run` before publishing and update the counts in `app.js`, `assets/task-graphs.js` and `lab-replay.html`. Each task lists only models with a recorded trajectory.
+
 The interface is imported from the [published AISLE Tasks page](https://yangsen-hub-dot.github.io/AISLE/tasks.html), source commit `ddc2e305e2a49bbff712457a348cb482213e5346`. Asset provenance is recorded in `public/task-cards/SOURCE.json`. The seven workflow videos are unchanged. The removed Task01 poster and the catalogue's lower-left Protocols link remain removed; optional cover previews no longer block catalogue startup.
 
 The host repository keeps its existing navigation, homepage, leaderboard, and scientific protocol text, including the Dry/Wet score definitions. Existing protocol anchors remain available from the task details. Proposed tasks retain their proposed status.
