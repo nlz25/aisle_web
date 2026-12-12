@@ -2,6 +2,19 @@
   // Each task defines its own relationships and anchors to the corresponding evidence.
   // Node entries are [label, x%, y%, chapter or anchor, description, rationale, optional protocol anchor].
   const graphs = {
+    'lab-replay': {
+      heading: 'How does a model’s experiment unfold in the lab?',
+      image: 'lab-replay.jpg',
+      illustration: 'The AISLE workcell with a robotic arm, liquid handler and plate reader.',
+      source: '3D replay · 35 measured runs and 23 simulated runs',
+      nodes: [
+        ['Choose a run', 26, 18, 'replay', 'Select a task and model to load a recorded trajectory.', 'The source label identifies measured or simulated readings.'],
+        ['Follow the arm', 74, 34, 'replay', 'Switch cameras to follow the plate between instruments.', 'The replay reconstructs motion without controlling hardware.'],
+        ['Inspect a round', 28, 68, 'replay', 'Drag the timeline or select a stage to revisit a measurement.', 'Waiting times are compressed for playback.'],
+        ['Review results', 74, 82, 'results', 'Open the metric panel to inspect readings across rounds.', 'Targets and constraints can differ between runs.'],
+      ],
+      edges: [[0,1],[1,2],[2,3]],
+    },
     'zinc-electrolyte': {
       heading: 'Can an agent recover 99% of the charge used to plate zinc?',
       image: 'zinc/workcell.webp',

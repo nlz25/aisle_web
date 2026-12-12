@@ -11,10 +11,12 @@ const taskEntries = [
  {id:'solid',title:'Solid electrolyte prediction',description:'Predict ionic conductivity, XRD pattern group and product grade from historical experimental records.',tags:["Materials benchmark", "3D evaluation"],media:"INTERACTIVE 3D",href:'solid-electrolyte.html',video:'solid-electrolyte.mp4?v=arrows-1'},
  {id:'quantum-dot',cardId:'task-quantum-dot',title:'Quantum Dot Formulation Optimisation',description:'Use measured spectra and a limited query budget to find the strongest fluorescence at 600 nm.',tags:["Experimental optimisation", "48 formulations"],media:"PROPOSED TASK · WORKFLOW VIDEO",href:'quantum-dot.html',poster:'quantum-dot-workflow-card.webp?v=labels-1'},
  {id:'buchwald-hartwig',cardId:'task-buchwald-hartwig',title:'Buchwald–Hartwig Reaction Optimisation',description:'Choose reaction conditions and use measured yield feedback to find a successful C–N coupling within four experiments.',tags:["Experimental optimisation", "4 experiments"],media:"PROPOSED TASK · WORKFLOW VIDEO",href:'buchwald-hartwig.html',poster:'buchwald-hartwig-workflow-card.webp'},
- {id:'zinc-electrolyte',title:'Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin',description:'Choose stocks, consumables and instruments to formulate an aqueous electrolyte that recovers at least 99% of the charge used to plate zinc.',tags:['Electrochemistry','Digital twin'],media:'INTERACTIVE 3D REPLAY',href:'zinc-electrolyte.html',poster:'zinc/workcell.webp'}
+ {id:'zinc-electrolyte',title:'Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin',description:'Choose stocks, consumables and instruments to formulate an aqueous electrolyte that recovers at least 99% of the charge used to plate zinc.',tags:['Electrochemistry','Digital twin'],media:'INTERACTIVE 3D REPLAY',href:'zinc-electrolyte.html',poster:'zinc/workcell.webp'},
+ {id:'lab-replay',title:'AISLE 3D Lab Replay',description:'Follow the robotic arm and liquid handler through colour matching, spectral measurements and pKa estimation.',tags:['Robotics','3D replay'],media:'INTERACTIVE 3D REPLAY',href:'lab-replay.html',poster:'lab-replay.jpg'}
 ];
 // Catalogue facts describe the task protocol, rather than parameters in its film.
 const catalogueFacts = {
+ 'lab-replay': { collection: 'replay', status: 'Experiment replay', environment: 'Measured and simulated runs', label: 'Coverage', value: '6 tasks · 58 runs' },
  colour: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Wet lab + simulation', label: 'Budget', value: '12 scored experiments' },
  constraints: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Simulation', label: 'Safe completion', value: 'ΔE₀₀ ≤ 1 · zero violations' },
  robustness: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Physical experiments', label: 'Resin target', value: '500 ± 10 μL' },
@@ -81,14 +83,6 @@ const catalog = `<main class="wrap catalogue-main">
  <section class="catalog-intro" aria-labelledby="catalog-title">
    <div><h1 id="catalog-title" class="catalog-title">Scientific Tasks</h1><p>Explore how AI agents plan experiments, interpret observations, and revise decisions.</p></div>
  </section>
- <details class="platform-replay" open>
-   <summary>3D lab replay</summary>
-   <div class="replay-info">
-     <span>Explore recorded and simulated runs across six tasks. Drag to rotate and scroll to zoom.</span>
-     <a href="replay/aisle-embed.html?lang=en" target="_blank" rel="noopener">Open in new tab ↗</a>
-   </div>
-   <iframe title="AISLE 3D lab replay" allowfullscreen></iframe>
- </details>
  ${taskFeatureMarkup()}
  <section class="catalog-section" id="task-library" aria-labelledby="all-card-title">
    <h2 id="all-card-title">Explore tasks</h2>
@@ -142,12 +136,6 @@ if (isVideoTask) {
  if(note){const details=document.createElement('details');details.className='interactive-source';const summary=document.createElement('summary');summary.textContent='About this illustration';const p=document.createElement('p');p.textContent=note;details.append(summary,p);document.querySelector('main').append(details);}
 }
 if(document.body.dataset.page==='catalog'){
- const replay=document.querySelector('.platform-replay');
- replay.addEventListener('toggle',()=>{
-   const frame=replay.querySelector('iframe');
-   if(replay.open) frame.src=replay.querySelector('a').href;
-   else frame.removeAttribute('src');
- });
  const modes={cards:document.getElementById('visual-tab'),list:document.getElementById('list-tab')};
  const results=document.getElementById('task-results');
  const search=document.getElementById('task-search');

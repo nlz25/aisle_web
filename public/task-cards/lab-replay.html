@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1423">
+  <title>AISLE 3D Lab Replay · AISLE</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/quantum-dot.css">
+  <link rel="stylesheet" href="assets/task-presentation.css">
+  <link rel="stylesheet" href="assets/task-detail.css">
+  <script src="assets/task-detail.js" defer></script>
+  <style>
+    .lab-frame { display: block; width: 100%; height: clamp(560px, 54vw, 760px); border: 1px solid var(--line); border-radius: 10px; }
+  </style>
+</head>
+<body class="task-detail-page qd-page">
+  <main class="wrap task-detail-main">
+    <a class="back-link qd-back" href="../tasks.html?view=cards#task-lab-replay">← Back to task cards</a>
+    <section class="qd-hero">
+      <p class="task-detail-label">Task 09 · Experiment replay</p>
+      <h1>AISLE 3D Lab Replay</h1>
+      <p class="qd-lede">Choose a task and model to replay one of 35 measured runs or 23 simulated runs. Drag to rotate the view and scroll to zoom.</p>
+    </section>
+    <section class="qd-loop" id="replay">
+      <div class="qd-section-top"><h2>Interactive workcell</h2><a class="small-link" href="replay/aisle-embed.html?lang=en">Open replay ↗</a></div>
+      <iframe class="lab-frame" title="AISLE 3D lab replay" src="replay/aisle-embed.html?lang=en" allowfullscreen></iframe>
+      <p class="qd-context" id="results">Select the metric to inspect each round. Targets and constraints vary across runs, so scores may not be directly comparable. All motion is simulated and reader waits are shortened. <a href="replay/LICENSES.txt">Asset credits</a></p>
+    </section>
+  </main>
+</body>
+</html>
