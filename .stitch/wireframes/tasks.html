@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tasks wireframe</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; background: #fff; color: #222; font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  header, footer { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 32px; border-bottom: 1px solid #bdbdbd; background: #f4f4f4; }
+  footer { border-bottom: 0; border-top: 1px solid #bdbdbd; }
+  nav { display: flex; gap: 28px; }
+  .current { box-shadow: inset 0 -1px 0 #222; }
+  .word { font-weight: 600; }
+  main { padding: 28px 32px 40px; display: grid; gap: 20px; }
+  h1 { margin: 0; font-size: 32px; font-weight: 600; }
+  h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+  .muted { color: #6b6b6b; }
+  .label { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b6b6b; }
+  .feature { display: grid; grid-template-columns: 220px 1fr; gap: 16px; border: 1px solid #bdbdbd; border-radius: 2px; padding: 16px; }
+  .map { background: #e8e8e8; border: 1px solid #bdbdbd; border-radius: 2px; min-height: 220px; padding: 12px; }
+  ol { margin: 8px 0 0; padding-left: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #bdbdbd; vertical-align: top; }
+  th { background: #e8e8e8; }
+</style>
+</head>
+<body>
+<header>
+  <span class="word">AI Scientists' Last Exam</span>
+  <nav><span>Home</span><span>Leaderboard</span><span class="current">Tasks</span><span>Contribute</span><span>Team</span><span>Discord</span><span>GitHub</span></nav>
+</header>
+<main>
+  <div>
+    <h1>Scientific tasks</h1>
+    <p class="muted">How an agent plans an experiment, reads an observation, and revises the next decision.</p>
+  </div>
+  <section class="feature">
+    <div class="map">
+      <span class="label">Task map</span>
+      <ol><li>Crystal</li><li>Records</li><li>Model setup</li><li>Predictions</li><li>Sealed labels</li><li>Scoring</li></ol>
+    </div>
+    <div>
+      <span class="label">Featured case · Task 05</span>
+      <h2>Can a model predict solid electrolyte performance?</h2>
+      <p>Predict ionic conductivity, XRD group, and product grade from historical records. The walkthrough video and diagram are omitted here.</p>
+    </div>
+  </section>
+  <table>
+    <thead><tr><th></th><th>Task</th><th>Kind</th><th>What the agent decides</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>Experimental optimisation</td><td>Benchmark</td><td>Formulation volumes from colour feedback. 12 scored experiments.</td></tr>
+      <tr><td>02</td><td>Constraint adherence</td><td>Benchmark</td><td>Improve the colour without entering a forbidden band.</td></tr>
+      <tr><td>03</td><td>Adaptive robustness</td><td>Benchmark</td><td>Recover a hidden drift. Resin target 500 ± 10 μL.</td></tr>
+      <tr><td>04</td><td>Multimodal spectral reasoning</td><td>Benchmark</td><td>Match a spectrum or infer pKa. RMSE target 0.100.</td></tr>
+      <tr><td>05</td><td>Solid electrolyte prediction</td><td>Materials · preview</td><td>Conductivity, XRD group, and grade from past records.</td></tr>
+      <tr><td>06</td><td>Quantum dot formulation</td><td>Proposed</td><td>Find the strongest fluorescence at 600 nm. 48 formulations.</td></tr>
+      <tr><td>07</td><td>Buchwald–Hartwig optimisation</td><td>Proposed</td><td>Find a successful C–N coupling in four experiments.</td></tr>
+      <tr><td>08</td><td>Zinc-ion electrolyte</td><td>Proposed</td><td>Recover at least 99% of plating charge over 200 cycles.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Proposed tasks are workflow proposals. They are not in the benchmark scores.</p>
+</main>
+<footer><span>© 2026 AISLE</span><nav><span>Leaderboard</span><span>Tasks</span><span>GitHub</span><span>Discord</span></nav></footer>
+</body>
+</html>

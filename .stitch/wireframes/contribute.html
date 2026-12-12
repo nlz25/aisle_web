@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contribute wireframe</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; background: #fff; color: #222; font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  header, footer { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 32px; border-bottom: 1px solid #bdbdbd; background: #f4f4f4; }
+  footer { border-bottom: 0; border-top: 1px solid #bdbdbd; }
+  nav, .links { display: flex; gap: 28px; }
+  .current { box-shadow: inset 0 -1px 0 #222; }
+  .word { font-weight: 600; }
+  main { padding: 28px 32px 48px; display: grid; gap: 24px; }
+  h1 { margin: 8px 0; font-size: 32px; font-weight: 600; }
+  h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; }
+  .label { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b6b6b; }
+  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { border: 1px solid #bdbdbd; border-radius: 2px; padding: 20px; background: #fff; }
+  .btn { display: inline-block; margin-top: 16px; padding: 8px 14px; border-radius: 2px; background: #222; color: #fff; }
+  .btn.line { background: #fff; color: #222; border: 1px solid #222; }
+  p { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <span class="word">AI Scientists' Last Exam</span>
+  <nav><span>Home</span><span>Leaderboard</span><span>Tasks</span><span class="current">Contribute</span><span>Team</span><span>Discord</span><span>GitHub</span></nav>
+</header>
+<main>
+  <section>
+    <span class="label">AISLE · Contribute</span>
+    <h1>Contribute an experiment</h1>
+    <p>Share a computational task, or submit the package from a physical experiment.</p>
+    <span class="btn line">Choose a contribution path</span>
+  </section>
+  <section>
+    <h2>Choose a contribution path</h2>
+    <div class="paths">
+      <article class="card">
+        <span class="label">01 · Computational</span>
+        <h2>Dry Lab</h2>
+        <p>Create a task, put its ID in a GitHub pull request, and link that pull request in the workspace.</p>
+        <span class="btn">Start a Dry Lab task</span>
+      </article>
+      <article class="card">
+        <span class="label">02 · Physical</span>
+        <h2>Wet Lab</h2>
+        <p>Upload the experiment as one ZIP. Track review, lab availability, and notices for that task.</p>
+        <span class="btn">Start a Wet Lab task</span>
+      </article>
+    </div>
+  </section>
+  <div class="links"><span>Open your workspace</span><span>Explore existing tasks</span><span>Contact the AISLE team</span></div>
+</main>
+<footer><span>© 2026 AISLE</span><nav><span>Leaderboard</span><span>Tasks</span><span>GitHub</span><span>Discord</span></nav></footer>
+</body>
+</html>

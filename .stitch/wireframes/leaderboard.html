@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leaderboard wireframe</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; background: #fff; color: #222; font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  header, footer { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 32px; border-bottom: 1px solid #bdbdbd; background: #f4f4f4; }
+  footer { border-bottom: 0; border-top: 1px solid #bdbdbd; }
+  nav { display: flex; gap: 28px; }
+  .current { box-shadow: inset 0 -1px 0 #222; }
+  .word { font-weight: 600; }
+  main { padding: 28px 32px 40px; }
+  h1 { margin: 0 0 8px; font-size: 32px; font-weight: 600; }
+  .muted { color: #6b6b6b; }
+  .row { display: flex; gap: 24px; margin: 20px 0; }
+  .chip { padding: 6px 0; border-bottom: 1px solid transparent; }
+  .chip.on { border-bottom-color: #222; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #bdbdbd; }
+  th { background: #e8e8e8; font-weight: 600; }
+  .bar { height: 8px; width: 120px; background: #e8e8e8; border-radius: 2px; }
+  .bar span { display: block; height: 8px; background: #bdbdbd; }
+</style>
+</head>
+<body>
+<header>
+  <span class="word">AI Scientists' Last Exam</span>
+  <nav><span>Home</span><span class="current">Leaderboard</span><span>Tasks</span><span>Contribute</span><span>Team</span><span>Discord</span><span>GitHub</span></nav>
+</header>
+<main>
+  <h1>Leaderboard</h1>
+  <p class="muted">Compare evaluated models. The set of models and tasks will grow.</p>
+  <div class="row"><span class="chip on">Wet experiments</span><span class="chip">Dry experiments</span></div>
+  <div class="row"><span class="chip on">Overall</span><span class="chip">Optimization</span><span class="chip">Robustness</span><span class="chip">Multimodal</span></div>
+  <table>
+    <thead><tr><th>Rank</th><th>Model</th><th>Score</th><th>Contributions</th><th>Optimization</th><th>Robustness</th><th>Multimodal</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>GPT 5.5<br><span class="muted">OpenAI</span></td><td>41.19</td><td><div class="bar"><span style="width:42%"></span></div></td><td>16.46</td><td>73.26</td><td>33.86</td></tr>
+      <tr><td>2</td><td>Qwen 3.6 Plus<br><span class="muted">Qwen</span></td><td>32.60</td><td><div class="bar"><span style="width:33%"></span></div></td><td>17.15</td><td>62.93</td><td>17.71</td></tr>
+      <tr><td>3</td><td>Claude Sonnet 4.6<br><span class="muted">Anthropic</span></td><td>26.23</td><td><div class="bar"><span style="width:26%"></span></div></td><td>0.00</td><td>53.43</td><td>25.27</td></tr>
+      <tr><td>4</td><td>Gemini 3.1 Pro Preview<br><span class="muted">Google</span></td><td>24.27</td><td><div class="bar"><span style="width:24%"></span></div></td><td>18.98</td><td>33.41</td><td>20.42</td></tr>
+      <tr><td>—</td><td>GLM 5.1<br><span class="muted">Z.ai</span></td><td class="muted">Multimodal not supported</td><td></td><td>13.59</td><td>65.28</td><td class="muted">Not supported</td></tr>
+      <tr><td>—</td><td>Models in progress</td><td class="muted">In progress</td><td></td><td class="muted">In progress</td><td class="muted">In progress</td><td class="muted">In progress</td></tr>
+    </tbody>
+  </table>
+</main>
+<footer><span>© 2026 AISLE</span><nav><span>Leaderboard</span><span>Tasks</span><span>GitHub</span><span>Discord</span></nav></footer>
+</body>
+</html>

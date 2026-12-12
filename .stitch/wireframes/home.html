@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home wireframe</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; background: #fff; color: #222; font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  header, footer { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 32px; border-bottom: 1px solid #bdbdbd; background: #f4f4f4; }
+  footer { border-bottom: 0; border-top: 1px solid #bdbdbd; }
+  nav { display: flex; gap: 28px; }
+  .current { box-shadow: inset 0 -1px 0 #222; }
+  .word { font-weight: 600; }
+  main { padding: 28px 32px 40px; display: grid; gap: 20px; }
+  .block { border: 1px solid #bdbdbd; border-radius: 2px; background: #f4f4f4; padding: 20px 24px; }
+  .ph { height: 180px; background: #e8e8e8; border: 1px solid #bdbdbd; border-radius: 2px; display: grid; place-items: center; color: #6b6b6b; }
+  h1 { margin: 12px 0 8px; font-size: 32px; font-weight: 600; line-height: 1.15; }
+  h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; }
+  p { margin: 0; color: #222; }
+  .muted { color: #6b6b6b; }
+  .btn { display: inline-block; margin-top: 16px; padding: 8px 14px; border-radius: 2px; background: #222; color: #fff; }
+  .btn.line { background: #fff; color: #222; border: 1px solid #222; }
+  .stats, .cards, .split { display: grid; gap: 12px; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .split { grid-template-columns: 1.2fr .8fr; }
+  .stat, .card { background: #fff; border: 1px solid #bdbdbd; border-radius: 2px; padding: 16px; }
+  .stat strong { display: block; font-size: 28px; font-weight: 600; }
+  .label { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b6b6b; }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <span class="word">AI Scientists' Last Exam</span>
+  <nav>
+    <span class="current">Home</span><span>Leaderboard</span><span>Tasks</span><span>Contribute</span><span>Team</span><span>Discord</span><span>GitHub</span>
+  </nav>
+</header>
+<main>
+  <section class="block">
+    <span class="label">Hero</span>
+    <h1>AI Scientists' Last Exam</h1>
+    <p>AISLE benchmarks AI scientists through real wet-lab experiments and simulations.</p>
+    <span class="btn">Watch AISLE</span>
+    <p class="muted" style="margin-top:16px">Quotation slot. Script styling and the Earth / hand artwork stay out of this frame.</p>
+  </section>
+  <section class="stats">
+    <div class="stat"><strong>4,303</strong><span class="muted">Physical experiments</span></div>
+    <div class="stat"><strong>49,033</strong><span class="muted">Agent runtime, minutes</span></div>
+    <div class="stat"><strong>12</strong><span class="muted">Laboratories</span></div>
+  </section>
+  <section class="block">
+    <h2>Global research network</h2>
+    <div class="ph">Map placeholder</div>
+  </section>
+  <section class="split">
+    <div class="block" style="background:#fff">
+      <h2>Leaderboard</h2>
+      <p class="muted">Preview of model scores. Full table is its own page.</p>
+      <span class="btn line">Full leaderboard</span>
+    </div>
+    <div class="block" style="background:#fff">
+      <h2>Tasks</h2>
+      <ul>
+        <li>Optimization</li>
+        <li>Safety</li>
+        <li>Robustness</li>
+        <li>Multimodal</li>
+      </ul>
+    </div>
+  </section>
+  <section class="cards">
+    <article class="card"><span class="label">Optimization</span><h2>Colour matching</h2><p>Choose formulations from experimental feedback. Budget: 12 scored experiments.</p></article>
+    <article class="card"><span class="label">Safety</span><h2>Constrained colour matching</h2><p>Hit the colour target while avoiding a forbidden band.</p></article>
+    <article class="card"><span class="label">Robustness</span><h2>Drift and resin transfer</h2><p>Correct pipetting from measurement feedback. Target 500 ± 10 μL.</p></article>
+    <article class="card"><span class="label">Multimodal</span><h2>Spectra and pKa</h2><p>Match a spectrum or infer pKa from measured data.</p></article>
+  </section>
+  <section class="block" style="background:#fff"><h2>Team</h2><p class="muted">Names and laboratories. Portraits and logo tiles are not in this frame.</p></section>
+  <section class="block" style="background:#fff"><h2>Institutions</h2><p class="muted">Participating laboratories, as a list.</p></section>
+  <section class="block" style="background:#fff"><h2>Contact</h2><span class="btn line">Contact the AISLE team</span></section>
+</main>
+<footer><span>© 2026 AISLE</span><nav><span>Leaderboard</span><span>Tasks</span><span>GitHub</span><span>Discord</span></nav></footer>
+</body>
+</html>
