@@ -11,7 +11,7 @@
         ['Choose a run', 26, 18, 'replay', 'Select a task and model to load a recorded trajectory.', 'The source label identifies measured or simulated readings.'],
         ['Follow the arm', 74, 34, 'replay', 'Switch cameras to follow the plate between instruments.', 'The replay reconstructs motion without controlling hardware.'],
         ['Inspect a round', 28, 68, 'replay', 'Drag the timeline or select a stage to revisit a measurement.', 'Waiting times are compressed for playback.'],
-        ['Review results', 74, 82, 'results', 'Open the metric panel to inspect readings across rounds.', 'Targets and constraints can differ between runs.'],
+        ['Review results', 74, 82, 'results', 'Open Results to inspect readings across rounds.', 'Targets and constraints can differ between runs.'],
       ],
       edges: [[0,1],[1,2],[2,3]],
     },

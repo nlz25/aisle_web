@@ -6,7 +6,19 @@ The catalogue currently shows only Task 08 and Task 09. Edit `visibleTaskIds` in
 
 Task 08 adds the zinc-ion electrolyte digital twin. Its browser replay reads the public device events from one 12-round run and renders the layout-3 workcell with the Three.js runtime already bundled for Task 04. The [asset and run notes](../public/task-cards/assets/zinc/provenance.html) document the source, time compression, and geometry credits. The catalogue opens the task overview without loading the 3D scene.
 
-Task 09 includes only runs for the nine models in `data/results.json` and the BO-EI and BO-LCB baselines (including their pH variants). When updating `replay/aisle-embed.html`, filter the gzip-compressed JSON in `#run` before publishing and update the counts in `app.js`, `assets/task-graphs.js` and `lab-replay.html`. Each task lists only models with a recorded trajectory.
+### Task 09 replay
+
+The 2026-12-12 17:37 AISLE-Web package contains 58 runs across six tasks. The site retains 50 runs (32 measured, 18 simulated) for the nine models in `data/results.json` and the BO-EI and BO-LCB baselines. It includes 525 measurements, 451 measurement summaries and seven final pKa submissions. The 72 baseline measurements and two drift measurements without submitted explanations retain their empty annotation slots.
+
+| File | SHA-256 |
+| --- | --- |
+| AISLE-Web/aisle-embed.html (9,606,286 bytes) | `cd95c8ac53eb156fbc72235c228ce55aa039ee061a1d91c7bcfcec18318ef1a2` |
+| AISLE-Web/trajectories.csv | `f85c67decc075e3e3f74dd8a49658b7d5b418806c051e2dad84a2dbda98f13df` |
+| public/task-cards/replay/aisle-embed.html | `9d242feb2b5f5183b9daf5f943f5d272afd0a193298bf55efbb912e3d48a1a04` |
+
+On import, decode the gzip/base64 JSON in `#run` and `#annotations`. Match each run to `annotations[task][model]` and the corresponding CSV row. Preserve round order, including retries and empty entries. For pKa the last annotation belongs to the final submission. Filter both payloads to the same task/model pairs. List evaluated models first, followed by BO-EI and BO-LCB where available (including the `ph_` variants). Keep the BO labels hyphenated. The site embeds only the 3D player, so omit the fallback reference to the separate decisions.html file.
+
+Check counts in `app.js`, `assets/task-graphs.js` and `lab-replay.html`. Refresh the replay version in the detail page links and iframe. The direct link `replay/aisle-embed.html?review=waste&panel=0` opens tip disposal paused at the start of the 0.1× sequence.
 
 The interface is imported from the [published AISLE Tasks page](https://yangsen-hub-dot.github.io/AISLE/tasks.html), source commit `ddc2e305e2a49bbff712457a348cb482213e5346`. Asset provenance is recorded in `public/task-cards/SOURCE.json`. The seven workflow videos are unchanged. The removed Task01 poster and the catalogue's lower-left Protocols link remain removed; optional cover previews no longer block catalogue startup.
 
