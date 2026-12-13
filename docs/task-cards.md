@@ -8,13 +8,15 @@ Task 08 adds the zinc-ion electrolyte digital twin. Its browser replay reads the
 
 ### Task 09 replay
 
-The 2026-12-12 17:37 AISLE-Web package contains 58 runs across six tasks. The site retains 50 runs (32 measured, 18 simulated) for the nine models in `data/results.json` and the BO-EI and BO-LCB baselines. It includes 525 measurements, 451 measurement summaries and seven final pKa submissions. The 72 baseline measurements and two drift measurements without submitted explanations retain their empty annotation slots.
+The 2026-12-13 17:49 AISLE-Web package contains 58 runs across six tasks. The site retains 50 runs (32 measured, 18 simulated) for the nine models in `data/results.json` and the BO-EI and BO-LCB baselines. It includes 525 measurements, 451 measurement summaries and seven final pKa submissions. The 72 baseline measurements and two drift measurements without submitted explanations retain their empty annotation slots.
 
 | File | SHA-256 |
 | --- | --- |
-| AISLE-Web/aisle-embed.html (9,606,286 bytes) | `cd95c8ac53eb156fbc72235c228ce55aa039ee061a1d91c7bcfcec18318ef1a2` |
+| AISLE-Web/aisle-embed.html (9,695,290 bytes) | `f058b010a71292c42ece0a3d2d1226f4abe0c44f1fe90d7d6e43e40fa396be5f` |
 | AISLE-Web/trajectories.csv | `f85c67decc075e3e3f74dd8a49658b7d5b418806c051e2dad84a2dbda98f13df` |
-| public/task-cards/replay/aisle-embed.html | `9d242feb2b5f5183b9daf5f943f5d272afd0a193298bf55efbb912e3d48a1a04` |
+| public/task-cards/replay/aisle-embed.html | `6dc61eae6f441b6b28caa726fdc28fa5eecb81e8eb8c4ab685854d19fc552b5d` |
+
+The Pump camera follows the SC-ST1000LC and its moving carriage. The six pump solids use the original STEP dimensions. The 320 mm GF40 vertical stage and approximately 80 mm top motor are estimates from photos. The parked height is 310 mm. Use `replay/aisle-embed.html?view=pump&panel=0` for a close-up or enable Auto camera to resume regular views. This update keeps the site's compressed run and annotation payloads byte-for-byte unchanged.
 
 On import, decode the gzip/base64 JSON in `#run` and `#annotations`. Match each run to `annotations[task][model]` and the corresponding CSV row. Preserve round order, including retries and empty entries. For pKa the last annotation belongs to the final submission. Filter both payloads to the same task/model pairs. List evaluated models first, followed by BO-EI and BO-LCB where available (including the `ph_` variants). Keep the BO labels hyphenated. The site embeds only the 3D player, so omit the fallback reference to the separate decisions.html file.
 
