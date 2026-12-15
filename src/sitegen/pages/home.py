@@ -9,7 +9,7 @@ from ..components.contact import contact
 from ..components.team import team
 
 
-def home():
+def task_categories():
     categories = [
         (
             "optimization",
@@ -70,6 +70,11 @@ def home():
             ],
         ),
     ]
+    return categories
+
+
+def home():
+    categories = task_categories()
     tabs = "".join(
         f'<button class="tab" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{name}</button>'
         for i, (k, name, *_) in enumerate(categories)

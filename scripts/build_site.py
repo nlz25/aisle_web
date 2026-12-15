@@ -15,7 +15,8 @@ from sitegen.context import DIST, PUBLIC
 from sitegen.components.layout import shell
 from sitegen.components.hand import HAND_ATLAS
 from sitegen.components.experiment_board import leaderboard_explorer
-from sitegen.pages.home import home
+from sitegen.pages.home import home, task_categories
+from sitegen.components.ui import specs
 from sitegen.pages.leaderboard import leaderboard
 from sitegen.pages.tasks import tasks
 from sitegen.pages.contribute import contribute, contributor, contribute_admin, workspace_moved
@@ -120,6 +121,13 @@ def publish_benchflow(dist, workspace_prefix):
             shutil.copy2(image, folder / image.name)
     for src_name, dest_name in names.items():
         text = (source / src_name).read_text(encoding="utf-8")
+        if "<!-- task-families -->" in text:
+            families = "".join(
+                f'<details class="border-t border-rule-grey py-3"><summary class="cursor-pointer">{name} · {heading}</summary>'
+                f'<p class="my-2">{summary}</p><p>{environment}</p>{specs(rows)}</details>'
+                for _, name, heading, summary, environment, rows in task_categories()
+            )
+            text = text.replace("<!-- task-families -->", f'<div class="mb-6">{families}</div>')
         # The standalone design previews have fallback content. Publish live score tables.
         if "<!-- ranking:start -->" in text:
             before, rest = text.split("<!-- ranking:start -->")
@@ -131,6 +139,7 @@ def publish_benchflow(dist, workspace_prefix):
         text = text.replace("../../dist/assets/", "assets/")
         text = text.replace("../../images/", "assets/benchflow/")
         text = text.replace("../../task-cards/", "task-cards/")
+        text = text.replace('href="Home.html#', 'href="index.html#')
         text = text.replace('href="Home.html"', 'href="index.html"')
         text = text.replace('href="Leaderboard.html"', 'href="leaderboard.html"')
         text = text.replace('href="Tasks.html"', 'href="tasks.html"')

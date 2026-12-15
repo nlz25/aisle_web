@@ -23,11 +23,14 @@ class Page(HTMLParser):
             [],
             [],
         )
+        self.films = []
         self.html_lang = None
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, values):
         a = dict(values)
+        if "film-card" in a.get("class", "").split():
+            self.films.append((a.get("data-topic"), a.get("data-desc"), a.get("data-video")))
         if tag == "html":
             self.html_lang = a.get("lang")
         if "id" in a:
@@ -134,6 +137,12 @@ if len(institutions) != len(network["institutions"]):
     errors.append("Duplicate network institution id")
 if len(countries) != len(network["countries"]):
     errors.append("Duplicate network country id")
+expected_films = [
+    (item["topic"], item["description"], f'assets/experiments/{item["video"]}.mp4')
+    for item in institutions.values() if item.get("video")
+]
+if sorted(pages[(ROOT / "index.html").resolve()].films) != sorted(expected_films):
+    errors.append("Published film catalogue differs from the research network records")
 members = []
 for country in countries.values():
     if not (-60 <= country["lat"] <= 85 and -180 <= country["lon"] <= 180):

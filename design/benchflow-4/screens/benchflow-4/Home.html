@@ -146,9 +146,9 @@
   <a class="skip" href="#main">Skip to content</a>
   <!-- AISLE Brand Header -->
   <header class="w-full bg-surface border-b border-rule-grey px-6 sticky top-0 z-40">
-    <div class="max-w-[1280px] mx-auto h-16 flex items-center justify-between gap-4">
+    <div class="max-w-[1280px] mx-auto h-16 md:h-[76px] flex items-center justify-between gap-4">
       <a href="Home.html" class="flex items-center gap-3 text-on-surface no-underline shrink-0">
-        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="" class="w-12 h-10 sm:w-20 sm:h-16 block">
+        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="" class="w-12 h-10 md:w-[100px] md:h-[76px] block">
         <span class="font-sans font-medium text-[15px] tracking-[-0.01em] text-on-surface sr-only sm:not-sr-only sm:inline">AI Scientists' Last Exam</span>
       </a>
       <nav class="flex items-center gap-4 md:gap-7 text-[13px] md:text-[14px] font-medium min-w-0" aria-label="Primary">
@@ -156,6 +156,7 @@
         <a href="Leaderboard.html" class="text-on-surface-variant hover:text-on-surface no-underline whitespace-nowrap">Leaderboard</a>
         <a href="Tasks.html" class="text-on-surface-variant hover:text-on-surface no-underline whitespace-nowrap">Tasks</a>
         <a href="Contribute.html" class="text-on-surface-variant hover:text-on-surface no-underline whitespace-nowrap">Contribute</a>
+        <a href="#team" class="text-on-surface-variant hover:text-on-surface whitespace-nowrap">Team</a>
       </nav>
       <div class="flex items-center gap-1 shrink-0">
         <a href="https://discord.gg/SacfUdeyYq" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.107 13.107 0 0 0-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
@@ -241,7 +242,7 @@
             <button type="button" data-region="all" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-deep-sky bg-deep-sky/20 text-plate-paper cursor-pointer">Show all</button>
             <button type="button" data-region="North America" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">North America · 01</button>
             <button type="button" data-region="Europe" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">Europe · 01</button>
-            <button type="button" data-region="Asia" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">Asia · 02</button>
+            <button type="button" data-region="Asia" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">Asia · 03</button>
             <button type="button" data-region="Oceania" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">Oceania · 01</button>
           </div>
         </div>
@@ -251,7 +252,7 @@
           <div class="lg:col-span-7 border border-rule-grey bg-surface p-5 relative overflow-hidden">
             <div class="flex items-center justify-between mb-3">
               <span class="font-mono text-[12px] text-on-surface-variant">WORLD MAP · 4 REGIONAL NODES</span>
-              <span class="font-mono text-[11px] text-sky-wash" id="map-filter-label" aria-live="polite">Showing: All Regions (5 films)</span>
+              <span class="font-mono text-[11px] text-sky-wash" id="map-filter-label" aria-live="polite">Showing: All Regions (6 films)</span>
             </div>
             <div class="map-plate relative border border-rule-grey overflow-hidden px-4 py-6">
               <div class="blend-globe">
@@ -345,10 +346,10 @@
                     <circle cx="165" cy="128" r="1.8"/>
                   </g>
                 </svg>
-                <button type="button" data-pin="North America" class="map-pin" style="left:14.5%;top:15%">UofT · NA</button>
-                <button type="button" data-pin="Europe" class="map-pin" style="left:51.5%;top:10%">EPFL · EU</button>
-                <button type="button" data-pin="Asia" class="map-pin" style="left:84.5%;top:25%">Asia · 02</button>
-                <button type="button" data-pin="Oceania" class="map-pin" style="left:71.5%;top:89%">UNSW · OC</button>
+                <button type="button" data-pin="North America" class="map-pin" style="left:14.5%;top:15%">North America</button>
+                <button type="button" data-pin="Europe" class="map-pin" style="left:51.5%;top:10%">Europe</button>
+                <button type="button" data-pin="Asia" class="map-pin" style="left:84.5%;top:25%">Asia · 03</button>
+                <button type="button" data-pin="Oceania" class="map-pin" style="left:71.5%;top:89%">Oceania</button>
               </div>
             </div>
           </div>
@@ -357,88 +358,99 @@
           <div class="lg:col-span-5 border border-rule-grey bg-surface p-5 flex flex-col justify-between" id="active-film-inspector">
             <div>
               <div class="flex items-center justify-between font-mono text-[12px] text-sky-wash mb-3">
-                <span id="inspector-meta">Active film inspector · Asia · 00:25</span>
-                <span id="inspector-plate" class="text-on-surface-variant">PLATE 01/05</span>
+                <span id="inspector-meta">Active film inspector · Asia · 00:19</span>
+                <span id="inspector-plate" class="text-on-surface-variant">PLATE 01/06</span>
               </div>
               <div class="border border-rule-grey bg-void-black mb-4 overflow-hidden">
-                <video id="inspector-video" class="w-full aspect-video object-cover block etching-filter" controls playsinline preload="none" poster="../../dist/assets/experiments/bears.webp"></video>
+                <video id="inspector-video" class="w-full aspect-video object-cover block etching-filter" controls playsinline preload="none" poster="../../dist/assets/experiments/suzhou.webp"></video>
               </div>
-              <h3 id="inspector-title" class="font-serif font-semibold text-[22px] leading-[28px] text-on-surface mb-1">BEARS</h3>
-              <p id="inspector-topic" class="font-mono text-[12px] text-sky-wash mb-2">Colour matching &amp; resin transfer</p>
+              <h3 id="inspector-title" class="font-serif font-semibold text-[22px] leading-[28px] text-on-surface mb-1">Colour matching</h3>
               <p id="inspector-desc" class="font-sans text-[14px] leading-[21px] text-on-surface-variant">
-                Colour formulation and resin-transfer experiments.
+                Robotic liquid handling and experimental colour matching.
               </p>
             </div>
             <div class="mt-4 pt-4 border-t border-rule-grey flex items-center justify-between">
-              <span class="font-mono text-[12px] text-on-surface-variant">Verified physical protocol</span>
               <button type="button" id="inspector-play" class="font-mono text-[12px] text-plate-paper bg-transparent cursor-pointer">▷ Watch experiment film</button>
             </div>
           </div>
         </div>
 
-        <!-- Experiment films. Asia is BEARS and Central South University. -->
+        <!-- Experiment films -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="network-films-grid">
-          <article tabindex="0" role="button" data-region="Asia" data-title="BEARS" data-topic="Colour matching &amp; resin transfer" data-desc="Colour formulation and resin-transfer experiments." data-meta="Active film inspector · Asia · 00:25" data-img="../../dist/assets/experiments/bears.webp" data-video="../../dist/assets/experiments/bears.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Asia" data-topic="Colour matching" data-desc="Robotic liquid handling and experimental colour matching." data-meta="Active film inspector · Asia · 00:19" data-img="../../dist/assets/experiments/suzhou.webp" data-video="../../dist/assets/experiments/suzhou.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
-              <img src="../../dist/assets/experiments/bears.webp" alt="BEARS" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
+              <img src="../../dist/assets/experiments/suzhou.webp" alt="" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
+              <div class="min-w-0">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
+                  <span>Asia</span><span>00:19</span>
+                </div>
+                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">Colour matching</h4>
+                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Robotic liquid handling and experimental colour matching.</p>
+              </div>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" data-region="Asia" data-topic="Colour matching &amp; resin transfer" data-desc="Colour formulation and resin-transfer experiments." data-meta="Active film inspector · Asia · 00:25" data-img="../../dist/assets/experiments/bears.webp" data-video="../../dist/assets/experiments/bears.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+            <div class="flex gap-3.5 items-start">
+              <img src="../../dist/assets/experiments/bears.webp" alt="" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
                 <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
                   <span>Asia</span><span>00:25</span>
                 </div>
-                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">BEARS</h4>
-                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Colour matching &amp; resin transfer — Colour formulation and resin-transfer experiments.</p>
+                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">Colour matching &amp; resin transfer</h4>
+                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Colour formulation and resin-transfer experiments.</p>
               </div>
             </div>
           </article>
 
-          <article tabindex="0" role="button" data-region="Asia" data-title="Central South University" data-topic="Copper-alloy heat treatment" data-desc="Experimental heat treatment of copper-based alloys." data-meta="Active film inspector · Asia · 00:07" data-img="../../dist/assets/experiments/csu.webp" data-video="../../dist/assets/experiments/csu.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Oceania" data-topic="Coloured photovoltaics" data-desc="Experimental research on coloured photovoltaic devices." data-meta="Active film inspector · Oceania · 00:25" data-img="../../dist/assets/experiments/unsw.webp" data-video="../../dist/assets/experiments/unsw.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
-              <img src="../../dist/assets/experiments/csu.webp" alt="Central South University" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
-              <div class="min-w-0">
-                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
-                  <span>Asia</span><span>00:07</span>
-                </div>
-                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">Central South University</h4>
-                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Copper-alloy heat treatment — Experimental heat treatment of copper-based alloys.</p>
-              </div>
-            </div>
-          </article>
-
-          <article tabindex="0" role="button" data-region="Oceania" data-title="UNSW Sydney" data-topic="Coloured photovoltaics" data-desc="Experimental research on coloured photovoltaic devices." data-meta="Active film inspector · Oceania · 00:25" data-img="../../dist/assets/experiments/unsw.webp" data-video="../../dist/assets/experiments/unsw.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
-            <div class="flex gap-3.5 items-start">
-              <img src="../../dist/assets/experiments/unsw.webp" alt="UNSW Sydney" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
+              <img src="../../dist/assets/experiments/unsw.webp" alt="" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
                 <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
                   <span>Oceania</span><span>00:25</span>
                 </div>
-                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">UNSW Sydney</h4>
-                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Coloured photovoltaics — Experimental research on coloured photovoltaic devices.</p>
+                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">Coloured photovoltaics</h4>
+                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Experimental research on coloured photovoltaic devices.</p>
               </div>
             </div>
           </article>
 
-          <article tabindex="0" role="button" data-region="North America" data-title="University of Toronto" data-topic="CdS-MPA quantum dots" data-desc="CdS-MPA quantum-dot experiments." data-meta="Active film inspector · North America · 00:23" data-img="../../dist/assets/experiments/uoft-cds-mpa.webp" data-video="../../dist/assets/experiments/uoft-cds-mpa.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Asia" data-topic="Copper-alloy heat treatment" data-desc="Experimental heat treatment of copper-based alloys." data-meta="Active film inspector · Asia · 00:07" data-img="../../dist/assets/experiments/csu.webp" data-video="../../dist/assets/experiments/csu.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
-              <img src="../../dist/assets/experiments/uoft-cds-mpa.webp" alt="University of Toronto" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
+              <img src="../../dist/assets/experiments/csu.webp" alt="" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
+              <div class="min-w-0">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
+                  <span>Asia</span><span>00:07</span>
+                </div>
+                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">Copper-alloy heat treatment</h4>
+                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Experimental heat treatment of copper-based alloys.</p>
+              </div>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" data-region="North America" data-topic="CdS-MPA quantum dots" data-desc="CdS-MPA quantum-dot experiments." data-meta="Active film inspector · North America · 00:23" data-img="../../dist/assets/experiments/uoft-cds-mpa.webp" data-video="../../dist/assets/experiments/uoft-cds-mpa.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+            <div class="flex gap-3.5 items-start">
+              <img src="../../dist/assets/experiments/uoft-cds-mpa.webp" alt="" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
                 <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
                   <span>North America</span><span>00:23</span>
                 </div>
-                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">University of Toronto</h4>
-                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">CdS-MPA quantum dots — CdS-MPA quantum-dot experiments.</p>
+                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">CdS-MPA quantum dots</h4>
+                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">CdS-MPA quantum-dot experiments.</p>
               </div>
             </div>
           </article>
 
-          <article tabindex="0" role="button" data-region="Europe" data-title="EPFL" data-topic="Buchwald–Hartwig cross-coupling" data-desc="Buchwald–Hartwig cross-coupling reaction." data-meta="Active film inspector · Europe · 00:18" data-img="../../dist/assets/experiments/epfl-buchwald-hartwig.webp" data-video="../../dist/assets/experiments/epfl-buchwald-hartwig.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Europe" data-topic="Buchwald–Hartwig cross-coupling" data-desc="Buchwald–Hartwig cross-coupling reaction." data-meta="Active film inspector · Europe · 00:18" data-img="../../dist/assets/experiments/epfl-buchwald-hartwig.webp" data-video="../../dist/assets/experiments/epfl-buchwald-hartwig.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
-              <img src="../../dist/assets/experiments/epfl-buchwald-hartwig.webp" alt="EPFL" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
+              <img src="../../dist/assets/experiments/epfl-buchwald-hartwig.webp" alt="" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
                 <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
                   <span>Europe</span><span>00:18</span>
                 </div>
-                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">EPFL</h4>
-                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Buchwald–Hartwig cross-coupling — Buchwald–Hartwig cross-coupling reaction.</p>
+                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">Buchwald–Hartwig cross-coupling</h4>
+                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Buchwald–Hartwig cross-coupling reaction.</p>
               </div>
             </div>
           </article>
@@ -476,42 +488,42 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="border border-rule-grey bg-surface/90 p-5">
             <div class="team-affiliation">
-              <img src="../../dist/assets/institutions/UNSW.webp" alt="UNSW" class="team-mark">
-              <span class="font-mono text-[12px] text-sky-wash">UNSW</span>
+              <img src="../../dist/assets/institutions/UNSW.webp" alt="University of New South Wales" class="team-mark">
+              <span class="font-mono text-[12px] text-sky-wash">University of New South Wales</span>
             </div>
-            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Tong Xie (lead)</strong>
+            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Tong Xie</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">Hubert He</p>
           </div>
           <div class="border border-rule-grey bg-surface/90 p-5">
             <div class="team-affiliation">
-              <img src="../../dist/assets/institutions/EPFL.webp" alt="EPFL" class="team-mark">
-              <span class="font-mono text-[12px] text-sky-wash">EPFL</span>
+              <img src="../../dist/assets/institutions/EPFL.webp" alt="École polytechnique fédérale de Lausanne (EPFL)" class="team-mark">
+              <span class="font-mono text-[12px] text-sky-wash">École polytechnique fédérale de Lausanne (EPFL)</span>
             </div>
-            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Philippe Schwaller (lead)</strong>
+            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Philippe Schwaller</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">David Ming Segura, Gabriel Pescia, Matt Hart</p>
           </div>
           <div class="border border-rule-grey bg-surface/90 p-5">
             <div class="team-affiliation">
-              <img src="../../dist/assets/institutions/BEARS.webp" alt="BEARS" class="team-mark">
-              <span class="font-mono text-[12px] text-sky-wash">BEARS</span>
+              <img src="../../dist/assets/institutions/BEARS.webp" alt="Berkeley Education Alliance for Research in Singapore (BEARS)" class="team-mark">
+              <span class="font-mono text-[12px] text-sky-wash">Berkeley Education Alliance for Research in Singapore (BEARS)</span>
             </div>
-            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Zekun Ren (lead)</strong>
+            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Zekun Ren</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">JiaEn Yee</p>
           </div>
           <div class="border border-rule-grey bg-surface/90 p-5">
             <div class="team-affiliation">
-              <img src="../../dist/assets/institutions/UCBerkeley.webp" alt="UC Berkeley" class="team-mark">
-              <span class="font-mono text-[12px] text-sky-wash">UC Berkeley</span>
+              <img src="../../dist/assets/institutions/UCBerkeley.webp" alt="University of California, Berkeley" class="team-mark">
+              <span class="font-mono text-[12px] text-sky-wash">University of California, Berkeley</span>
             </div>
-            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Xu Huang (lead)</strong>
+            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Xu Huang</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">Gerbrand Ceder</p>
           </div>
           <div class="border border-rule-grey bg-surface/90 p-5">
             <div class="team-affiliation">
-              <img src="../../dist/assets/institutions/UofT.webp" alt="UofT" class="team-mark">
-              <span class="font-mono text-[12px] text-sky-wash">UofT</span>
+              <img src="../../dist/assets/institutions/UofT.webp" alt="University of Toronto" class="team-mark">
+              <span class="font-mono text-[12px] text-sky-wash">University of Toronto</span>
             </div>
-            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Alán Aspuru Guzik (lead)</strong>
+            <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Alán Aspuru Guzik</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">Han Hao, Yang Bai, Zijian Zhang</p>
           </div>
         </div>
@@ -542,6 +554,7 @@
           Top wet-lab models: 1. GPT 5.5 (41.19), 2. Qwen 3.6 Plus (32.60), 3. Claude Sonnet 4.6 (26.23), 4. Gemini 3.1 Pro Preview (24.27), 5. Kimi K2.6 (21.09). More models will be evaluated and more experimental tasks will be added in future updates.
         </p>
         <!-- ranking:end -->
+        <p class="mt-4 text-sm text-on-surface-variant">More models will be evaluated and more experimental tasks will be added in future updates.</p>
       </div>
     </section>
 
@@ -555,6 +568,7 @@
           </div>
           <a href="Tasks.html" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Explore both tasks ↗</a>
         </div>
+        <!-- task-families -->
         <div class="grid gap-5 md:grid-cols-2">
           <a href="../../task-cards/zinc-electrolyte.html?view=list" class="block bg-surface border border-rule-grey hover:border-deep-sky p-6">
             <span class="font-mono text-xs text-sky-wash">TASK 01 · PROPOSED TASK</span>
@@ -642,7 +656,7 @@
       <nav class="flex flex-wrap items-center gap-6 text-[14px] text-on-surface-variant">
         <a href="Leaderboard.html" class="hover:text-on-surface no-underline text-on-surface-variant">Leaderboard</a>
         <a href="Tasks.html" class="hover:text-on-surface no-underline text-on-surface-variant">Tasks</a>
-        <a href="Contribute.html" class="hover:text-on-surface no-underline text-on-surface-variant">Contribute</a>
+        <a href="https://github.com/ZiChenWang114514/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface no-underline text-on-surface-variant">GitHub</a>
         <a href="https://discord.gg/SacfUdeyYq" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface no-underline text-on-surface-variant">Discord</a>
       </nav>
     </div>
@@ -656,7 +670,6 @@
       const filterLabel = document.getElementById('map-filter-label');
       const inspMeta = document.getElementById('inspector-meta');
       const inspTitle = document.getElementById('inspector-title');
-      const inspTopic = document.getElementById('inspector-topic');
       const inspDesc = document.getElementById('inspector-desc');
 
       function selectRegion(region) {
@@ -706,8 +719,7 @@
         inspectorVideo.load();
         inspectorVideo.poster = card.dataset.img;
         inspectorVideo.classList.add('etching-filter');
-        inspTitle.textContent = card.dataset.title;
-        inspTopic.textContent = card.dataset.topic;
+        inspTitle.textContent = card.dataset.topic;
         inspDesc.textContent = card.dataset.desc;
         const visible = cards.filter(item => item.style.display !== 'none');
         const plateIndex = Math.max(1, visible.indexOf(card) + 1);
