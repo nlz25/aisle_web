@@ -1,0 +1,53 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" fill="none" stroke="#c0cbd0">
+  <style>
+    .track { display:none; stroke:#e7e5dc; stroke-linecap:round; stroke-dasharray:.05 99.95 }
+    @media (prefers-reduced-motion: no-preference) {
+      .track { display:inline }
+      .track > * { animation:travel 20s linear infinite; animation-delay:-4s }
+      @keyframes travel { to { stroke-dashoffset:-100 } }
+    .sun { animation: radiate 5s ease-out infinite; transform-origin:96px 130px }
+    @keyframes radiate { from { transform:scale(.8); opacity:.75 } to { transform:scale(1.55); opacity:0 } }
+    }
+    :target * { animation:none !important }
+    :target .track { display:none }
+  </style>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="3" height="3" patternTransform="rotate(42)">
+      <path d="M0 0V3" stroke-width="2" stroke="#d8d6d0"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0L10 4L0 8L3 4Z" fill="#d8d6d0" stroke="none"/>
+    </marker>
+  </defs>
+  <defs>
+    <filter id="defocus" x="-35%" y="-80%" width="170%" height="260%">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <pattern id="dust" width="163" height="93" patternUnits="userSpaceOnUse">
+      <path d="M12 28h1m29 26h1m51 25h1m26-38h1M65 5h1m83 50h1M8 87h1M78 32h1" stroke="#d8d6d0" stroke-width="1.1"/>
+    </pattern>
+  </defs>
+  <g filter="url(#defocus)" stroke="none">
+    <circle cx="96" cy="130" r="54" fill="#b0ccd9" opacity=".37"/>
+    <circle cx="96" cy="130" r="32" fill="#071017"/>
+    <path d="M146 130L479 85V175Z" fill="#759db7" opacity=".23"/>
+    <circle cx="445" cy="143" r="51" fill="#030509"/>
+  </g>
+  <rect width="100%" height="100%" fill="url(#dust)" opacity=".48" stroke="none"/>
+  <path d="M96 130H546M433 0V260" stroke="#7496ad"/>
+  <path d="M359 253A139 139 0 0 0 359 7"/>
+  <path d="M408 233A158 158 0 0 0 440 191M440 69A158 158 0 0 0 408 27M478 148Q486 130 478 112" marker-end="url(#arrow)"/>
+  <circle cx="96" cy="130" r="36"/><circle cx="96" cy="130" r="3" fill="#d8d6d0"/>
+  <circle cx="433" cy="130" r="34" fill="#050505"/>
+  <path d="M399 130H467A34 34 0 0 1 399 130" fill="url(#hatch)"/>
+  <path d="M155 122H353" stroke-dasharray="1 5" stroke="#7496ad"/>
+  <g stroke="none" font-size="17" font-family="Georgia,serif" fill="#d8d6d0">
+    <text x="81" y="193">Sun</text><text x="345" y="159">Earth</text>
+    <text x="455" y="90">Sunrise</text><text x="455" y="180">Sunset</text>
+  </g>
+  <circle class="sun" cx="96" cy="130" r="36" stroke="#7496ad" opacity="0"/>
+  <g class="track">
+    <path d="M359 253A139 139 0 0 0 359 7" pathLength="100" stroke-width="6" style="animation-duration:11s"/>
+    <path d="M155 122H353" pathLength="100" stroke-width="4" style="animation-duration:4s"/>
+  </g>
+</svg>

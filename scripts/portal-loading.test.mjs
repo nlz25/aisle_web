@@ -14,7 +14,7 @@ async function setup(reduced = false) {
   const globe = { dataset: {} };
   const entrance = { hidden: false, querySelector: () => globe };
   await runInNewContext(`(async () => { ${source} })()`, {
-    document: { getElementById: () => entrance, addEventListener() {} },
+    document: { getElementById: id => id === 'entrance' ? entrance : null, addEventListener() {} },
     navigator: {}, window: { requestIdleCallback: true },
     matchMedia: () => ({ matches: reduced, addEventListener() {} }),
     requestIdleCallback: callback => idle.push(callback),

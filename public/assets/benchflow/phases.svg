@@ -1,0 +1,52 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" fill="none" stroke="#b5c4cb">
+  <style>
+    .track { display:none; stroke:#e7e5dc; stroke-linecap:round; stroke-dasharray:.05 99.95 }
+    @media (prefers-reduced-motion: no-preference) {
+      .track { display:inline }
+      .track > * { animation:travel 20s linear infinite; animation-delay:-4s }
+      @keyframes travel { to { stroke-dashoffset:-100 } }
+    .phase { animation: illuminate 10s ease-in-out infinite }
+    @keyframes illuminate { 0%,40%,100% { opacity:.6 } 20% { opacity:1 } }
+    }
+    :target * { animation:none !important }
+    :target .track { display:none }
+  </style>
+  <defs>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)">
+      <circle cx="2.25" cy="2.25" r="1.8" stroke="none" fill="#d8d6d0"/>
+    </pattern>
+    <circle id="moon" r="32" fill="#050505"/>
+    <g id="half"><use href="#moon"/><path d="M0-32A32 32 0 0 1 0 32Z" fill="url(#grain)"/></g>
+    <g id="crescent"><use href="#moon"/><path d="M0-32A32 32 0 0 1 0 32A21 32 0 0 0 0-32" fill="url(#grain)"/></g>
+  </defs>
+  <defs>
+    <filter id="defocus" x="-35%" y="-80%" width="170%" height="260%">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <pattern id="dust" width="163" height="93" patternUnits="userSpaceOnUse">
+      <path d="M12 28h1m29 26h1m51 25h1m26-38h1M65 5h1m83 50h1M8 87h1M78 32h1" stroke="#d8d6d0" stroke-width="1.1"/>
+    </pattern>
+  </defs>
+  <g filter="url(#defocus)" stroke="none">
+    <ellipse cx="300" cy="130" rx="245" ry="42" fill="#7e9eb4" opacity=".26"/>
+    <circle cx="300" cy="130" r="89" fill="#96aabf" opacity=".21"/>
+    <circle cx="300" cy="130" r="69" fill="#030508"/>
+  </g>
+  <rect width="100%" height="100%" fill="url(#dust)" opacity=".48" stroke="none"/>
+  <path d="M12 130H588M300 0V260" stroke="#7496ad" stroke-dasharray="3 4"/>
+  <ellipse cx="300" cy="130" rx="240" ry="93"/>
+  <ellipse cx="300" cy="130" rx="145" ry="53" stroke="#7496ad"/>
+  <use class="phase" style="animation-delay:-8.0s" href="#crescent" x="60" y="130"/>
+  <use class="phase" style="animation-delay:-6.6s" href="#half" x="155" y="130"/>
+  <circle cx="300" cy="130" r="50" fill="#050505"/><circle cx="300" cy="130" class="phase" style="animation-delay:-5.2s" r="50" fill="url(#grain)"/>
+  <use class="phase" style="animation-delay:-3.8000000000000007s" href="#half" transform="translate(445 130) rotate(180)"/>
+  <use class="phase" style="animation-delay:-2.4000000000000004s" href="#crescent" transform="translate(540 130) rotate(180)"/>
+  <g fill="#d8d6d0" stroke="none"><circle cx="300" cy="37" r="3"/><circle cx="300" cy="223" r="3"/></g>
+  <g stroke="none" fill="#d8d6d0" font-size="17" font-family="Georgia,serif" text-anchor="middle">
+    <text x="155" y="195">Waxing</text><text x="300" y="65">Full moon</text><text x="445" y="195">Waning</text>
+  </g>
+  <g class="track" transform="translate(300 130)">
+    <ellipse rx="240" ry="93" pathLength="100" stroke-width="6" style="animation-duration:30s"/>
+    <ellipse rx="145" ry="53" pathLength="100" stroke-width="4" style="animation-duration:18s;animation-direction:reverse"/>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" fill="none" stroke="#b4c4cb" stroke-width=".9">
+  <style>
+    .track { display:none; stroke:#e7e5dc; stroke-linecap:round; stroke-dasharray:.05 99.95 }
+    @media (prefers-reduced-motion: no-preference) {
+      .track { display:inline }
+      .track > * { animation:travel 20s linear infinite; animation-delay:-4s }
+      @keyframes travel { to { stroke-dashoffset:-100 } }
+    .spark { animation: twinkle 4s ease-in-out infinite alternate }
+    @keyframes twinkle { to { opacity:.25 } }
+    }
+    :target * { animation:none !important }
+    :target .track { display:none }
+  </style>
+  <defs>
+    <pattern id="print" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(30)">
+      <circle cx="2.5" cy="2.5" r="1.98" fill="#e7e5dc" stroke="none"/>
+    </pattern>
+    <pattern id="grain" width="149" height="101" patternUnits="userSpaceOnUse">
+      <path stroke="#7496ad" d="M17 14h1m28 5h1m32 48h1m19-24h1m45 51h1M8 84h1m26-18h1M107 16h1M68 48h1"/>
+    </pattern>
+    <radialGradient id="shadow" cx="22%" cy="15%" r="79%">
+      <stop stop-color="#050505" stop-opacity="0"/><stop offset=".37" stop-color="#050505" stop-opacity=".06"/>
+      <stop offset=".74" stop-color="#0a1118" stop-opacity=".63"/><stop offset="1" stop-color="#050505" stop-opacity=".98"/>
+    </radialGradient>
+    <g id="moon">
+      <circle r="72" fill="#050505"/>
+      <circle r="72" fill="url(#print)" stroke="none"/>
+      <circle r="72" fill="url(#shadow)"/>
+    </g>
+    <clipPath id="view"><rect x="553" y="21" width="143" height="100"/></clipPath>
+    <path id="star" d="M0-5V5M-4 0H4"/>
+  </defs>
+  <defs>
+    <filter id="defocus" x="-35%" y="-80%" width="170%" height="260%">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <pattern id="dust" width="163" height="93" patternUnits="userSpaceOnUse">
+      <path d="M12 28h1m29 26h1m51 25h1m26-38h1M65 5h1m83 50h1M8 87h1M78 32h1" stroke="#d8d6d0" stroke-width="1.1"/>
+    </pattern>
+  </defs>
+  <g filter="url(#defocus)" stroke="none">
+    <ellipse cx="303" cy="166" rx="226" ry="69" transform="rotate(-22 303 166)" fill="#779ab2" opacity=".23"/>
+    <circle cx="350" cy="203" r="110" fill="#060911"/>
+    <path d="M13 370Q274 176 702 45" stroke="#9fbccc" stroke-width="18" opacity=".26"/>
+  </g>
+  <rect width="100%" height="100%" fill="url(#dust)" opacity=".48" stroke="none"/>
+  <rect width="720" height="405" fill="url(#grain)" opacity=".65" stroke="none"/>
+  <circle cx="346" cy="203" r="189"/>
+  <path d="M346 43V117M346 289V364" stroke-dasharray="2 3"/>
+  <ellipse cx="346" cy="203" rx="189" ry="33" stroke-dasharray="2 3"/>
+  <path d="M25 315L691 91" stroke="#7496ad" opacity=".6" stroke-dasharray="5 5"/>
+  <use href="#moon" x="346" y="203"/>
+  <path d="M157 203a189 33 0 0 0 378 0" stroke="#d8d6d0"/>
+  <ellipse cx="346" cy="203" rx="334" ry="64" transform="rotate(-18 346 203)" stroke="#7496ad"/>
+  <g fill="#d8d6d0" stroke="none">
+    <circle cx="535" cy="203" r="3"/>
+    <circle cx="157" cy="203" r="3"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#d8d6d0" stroke="none">
+    <text x="346" y="35">Zenith</text><text x="346" y="381">Nadir</text>
+    <text x="96" y="194">West</text><text x="579" y="194">East</text>
+  </g>
+  <path d="M116 203h37m386 0h58" stroke="#7496ad"/>
+  <rect x="549" y="17" width="151" height="108" fill="#050505"/>
+  <g clip-path="url(#view)">
+    <rect x="553" y="21" width="143" height="100" fill="url(#grain)"/>
+    <use href="#moon" transform="translate(666 152) scale(1.55)"/>
+    <use href="#moon" transform="translate(638 98) scale(.32)"/>
+    <use href="#star" x="578" y="40"/>
+  </g>
+  <use class="spark" href="#star" x="194" y="96"/><use href="#star" x="491" y="325"/>
+  <use href="#star" x="75" y="121"/><use class="spark" href="#star" x="594" y="288"/>
+  <g class="track" transform="translate(346 203)">
+    <ellipse rx="334" ry="64" transform="rotate(-18)" pathLength="100" stroke-width="8" style="animation-duration:32s;animation-delay:-16s"/>
+    <ellipse rx="189" ry="33" pathLength="100" stroke-width="5" style="animation-duration:18s;animation-direction:reverse"/>
+  </g>
+</svg>

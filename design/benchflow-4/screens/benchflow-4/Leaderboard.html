@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leaderboard — AISLE · BenchFlow-4</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../dist/assets/brand/aisle-orbital-static.svg">
+  <link rel="stylesheet" href="../../dist/assets/benchflow/field.css">
+  <script defer src="../../dist/assets/benchflow/field-motion.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -18,7 +18,7 @@
             'surface-card': '#111111',
             'plate-paper': '#d8d6d0',
             'on-surface': '#d8d6d0',
-            'on-surface-variant': '#8f8e88',
+            'on-surface-variant': '#aaa9a4',
             'rule-grey': '#2b2b2b',
             'warm-ink': '#1c1b1a',
             'void-black': '#050505',
@@ -39,13 +39,6 @@
   </script>
   <style>
     html, body { margin: 0; background: #050505; color: #d8d6d0; -webkit-font-smoothing: antialiased; }
-    .intaglio-field {
-      background-color: #080808;
-      background-image:
-        radial-gradient(rgba(216, 214, 208, 0.065) 1px, transparent 0),
-        repeating-linear-gradient(-45deg, rgba(216, 214, 208, 0.022) 0px, rgba(216, 214, 208, 0.022) 1px, transparent 1px, transparent 7px);
-      background-size: 10px 10px, auto;
-    }
     #cat-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
     #lb-table { table-layout: fixed; width: 100%; }
     #lb-table th, #lb-table td { overflow: hidden; vertical-align: top; }
@@ -56,14 +49,29 @@
     #lb-table .lb-score { font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
     #cat-tabs .cat-tab { width: 100%; text-align: center; }
     .cat-tab.is-unavailable { opacity: 0.38; pointer-events: none; }
+    .skip { position: fixed; left: 16px; top: 0; z-index: 80; transform: translateY(-130%); background: #d8d6d0; color: #050505; padding: 10px 14px; font: 500 14px/20px "DM Sans", sans-serif; text-decoration: none; }
+    .skip:focus { transform: none; }
+    :focus-visible { outline: 2px solid #7496ad; outline-offset: 2px; }
+    main:focus:not(:focus-visible) { outline: none; }
+    @media (max-width: 760px) {
+      #lb-table { width: 860px; min-width: 860px; }
+      #lb-table th:nth-child(1), #lb-table td:nth-child(1),
+      #lb-table th:nth-child(2), #lb-table td:nth-child(2) {
+        position: sticky; overflow: visible; background: #111111;
+      }
+      #lb-table th:nth-child(1), #lb-table td:nth-child(1) { left: 0; z-index: 2; }
+      #lb-table th:nth-child(2), #lb-table td:nth-child(2) { left: 72px; z-index: 2; min-width: 168px; box-shadow: 1px 0 0 #2b2b2b; }
+      #lb-table thead th:nth-child(1), #lb-table thead th:nth-child(2) { z-index: 3; background: #161616; }
+    }
   </style>
 </head>
 <body class="font-sans text-[16px] leading-[24px] bg-surface text-on-surface min-h-screen flex flex-col">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="w-full bg-surface border-b border-rule-grey px-6 sticky top-0 z-40">
     <div class="max-w-[1280px] mx-auto h-16 flex items-center justify-between gap-4">
       <a href="Home.html" class="flex items-center gap-3 text-on-surface no-underline shrink-0">
-        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="AISLE Orbital Logo" class="w-7 h-7 block">
-        <span class="font-sans font-medium text-[15px] tracking-[-0.01em] text-on-surface hidden sm:inline">AI Scientists' Last Exam</span>
+        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="" class="w-7 h-7 block">
+        <span class="font-sans font-medium text-[15px] tracking-[-0.01em] text-on-surface sr-only sm:not-sr-only sm:inline">AI Scientists' Last Exam</span>
       </a>
       <nav class="flex items-center gap-4 md:gap-7 text-[13px] md:text-[14px] font-medium min-w-0" aria-label="Primary">
         <a href="Home.html" class="text-on-surface-variant hover:text-on-surface no-underline whitespace-nowrap">Home</a>
@@ -73,15 +81,15 @@
       </nav>
       <div class="flex items-center gap-1 shrink-0">
         <a href="https://discord.gg/zrSabnv58" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.107 13.107 0 0 0-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-        <a href="https://github.com/MasterAI-EAM/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+        <a href="https://github.com/ZiChenWang114514/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 intaglio-field py-14 px-6">
+  <main id="main" tabindex="-1" class="flex-1 intaglio-field py-14 px-6">
     <div class="max-w-[1280px] mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div class="max-w-[640px]">
+        <div class="max-w-[640px] page-intro">
           <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">AISLE · Benchmark Results</span>
           <h1 class="font-serif font-semibold text-[32px] leading-[38px] tracking-[-0.48px] text-on-surface mb-2">Leaderboard</h1>
           <p class="font-sans text-[16px] leading-[24px] text-on-surface-variant">
@@ -89,13 +97,10 @@
           </p>
           <a href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">See paper ↗</a>
         </div>
-        <pre aria-hidden="true" class="hidden md:block font-mono text-[11px] leading-[14px] text-[#3a3936] select-none pointer-events-none">
-|----+----+----+----+----|
-0.0  25   50   75  100 [%]
-:: ASSAY :: AISLE :: SEAL</pre>
+        <img class="page-engraving" src="../../dist/assets/benchflow/ranking.svg" width="600" height="260" alt="">
       </div>
 
-      <!-- Experiment Mode Tabs -->
+      <!-- ranking:start -->
       <div class="flex flex-wrap items-center gap-6 border-b border-rule-grey pb-3 mb-4 text-[13px] font-medium" id="env-tabs">
         <button type="button" data-env="wet" class="env-tab text-on-surface border-b-2 border-deep-sky pb-3 -mb-[13px] cursor-pointer bg-transparent">Wet experiments</button>
         <button type="button" data-env="dry" class="env-tab text-on-surface-variant hover:text-on-surface pb-3 -mb-[13px] border-b-2 border-transparent cursor-pointer bg-transparent">Dry experiments</button>
@@ -128,6 +133,7 @@
         </table>
       </div>
 
+      <!-- ranking:end -->
       <p class="mt-6 text-[14px] text-on-surface-variant">
         More models will be evaluated and more experimental tasks will be added in future updates.
       </p>
@@ -149,6 +155,7 @@
     </div>
   </footer>
 
+  <!-- preview:start -->
   <script>
     (() => {
       const data = {"scores": {"gpt": {"suzhou4d": 10.347222222222221, "singapore4d": 39.02777777777778, "real8d": 0.0, "resin": 66.34253378753601, "pka": 37.55304475261548, "spectrum": 30.16409228989132, "optimization_wet": 16.458333333333332, "optimization_dry": 90.74074074074075, "safety": 42.59259259259259, "drift": 80.18737484473264, "robustness": 73.26495431613432, "multimodal": 33.8585685212534, "wet": 41.193952056907015, "dry": 66.66666666666667}, "glm": {"suzhou4d": 0.0, "singapore4d": 40.763888888888886, "real8d": 0.0, "resin": 51.52774249923107, "pka": null, "spectrum": null, "optimization_wet": 13.587962962962962, "optimization_dry": 90.74074074074075, "safety": 16.666666666666664, "drift": 79.03158404105257, "robustness": 65.27966327014181, "multimodal": null, "wet": null, "dry": 53.70370370370371}, "qwen": {"suzhou4d": 11.041666666666664, "singapore4d": 40.40812495758516, "real8d": 0.0, "resin": 46.88662193883914, "pka": 5.546822602280351, "spectrum": 29.871147574210077, "optimization_wet": 17.149930541417273, "optimization_dry": 88.42592592592592, "safety": 14.814814814814811, "drift": 78.97777065563794, "robustness": 62.93219629723854, "multimodal": 17.708985088245214, "wet": 32.59703730896701, "dry": 51.62037037037037}, "claude": {"suzhou4d": 0.0, "singapore4d": 0.0, "real8d": 0.0, "resin": 56.82846724421069, "pka": 20.25647797688439, "spectrum": 30.27666750272733, "optimization_wet": 0.0, "optimization_dry": 68.47222222222221, "safety": 22.222222222222218, "drift": 50.02993320470254, "robustness": 53.42920022445662, "multimodal": 25.26657273980586, "wet": 26.23192432142083, "dry": 45.347222222222214}, "gemini": {"suzhou4d": 11.388888888888888, "singapore4d": 45.55139298683887, "real8d": 0.0, "resin": 58.56996459642908, "pka": 40.842411923686186, "spectrum": 0.0, "optimization_wet": 18.98009395857592, "optimization_dry": 94.9074074074074, "safety": 16.440355555555552, "drift": 8.258412458501693, "robustness": 33.414188527465384, "multimodal": 20.421205961843093, "wet": 24.271829482628135, "dry": 55.67388148148148}, "deepseek": {"suzhou4d": 0.0, "singapore4d": 13.819444444444441, "real8d": 0.0, "resin": 52.78061298497119, "pka": null, "spectrum": null, "optimization_wet": 4.60648148148148, "optimization_dry": 69.13868979609917, "safety": 13.842814814814814, "drift": 44.04961538247415, "robustness": 48.41511418372267, "multimodal": null, "wet": null, "dry": 41.490752305456994}, "kimi": {"suzhou4d": 0.0, "singapore4d": 0.0, "real8d": 0.0, "resin": 42.05254524283476, "pka": 18.610985692716934, "spectrum": 26.61970677018592, "optimization_wet": 0.0, "optimization_dry": 46.666666666666664, "safety": 11.111111111111109, "drift": 39.25791126352715, "robustness": 40.65522825318096, "multimodal": 22.615346231451426, "wet": 21.090191494877462, "dry": 28.888888888888886}, "astra": {"suzhou4d": null, "singapore4d": null, "real8d": null, "resin": null, "pka": 38.41191622530003, "spectrum": null, "optimization_wet": null, "optimization_dry": 96.52777777777779, "safety": 24.975703703703704, "drift": null, "robustness": null, "multimodal": null, "wet": null, "dry": 60.75174074074074}, "opus": {"suzhou4d": null, "singapore4d": null, "real8d": null, "resin": null, "pka": 45.16407441709689, "spectrum": null, "optimization_wet": null, "optimization_dry": 96.2962962962963, "safety": 50.937481481481484, "drift": null, "robustness": null, "multimodal": null, "wet": null, "dry": 73.6168888888889}}, "models": [{"id": "gpt", "name": "GPT 5.5", "org": "OpenAI", "logo": "../../dist/assets/logos/GPT-light.webp"}, {"id": "glm", "name": "GLM 5.1", "org": "Z.ai", "logo": "../../dist/assets/logos/GLM.webp"}, {"id": "qwen", "name": "Qwen 3.6 Plus", "org": "Qwen", "logo": "../../dist/assets/logos/Qwen.webp"}, {"id": "claude", "name": "Claude Sonnet 4.6", "org": "Anthropic", "logo": "../../dist/assets/logos/Claude.webp"}, {"id": "gemini", "name": "Gemini 3.1 Pro Preview", "org": "Google", "logo": "../../dist/assets/logos/Gemini.webp"}, {"id": "deepseek", "name": "DeepSeek V4 Pro", "org": "DeepSeek", "logo": "../../dist/assets/logos/DeepSeek.webp"}, {"id": "kimi", "name": "Kimi K2.6", "org": "Moonshot AI", "logo": "../../dist/assets/logos/Kimi.webp"}, {"id": "astra", "name": "GPT-6-Astra", "org": "OpenAI", "logo": "../../dist/assets/logos/GPT-light.webp"}, {"id": "opus", "name": "Claude Opus 5.5", "org": "Anthropic", "logo": "../../dist/assets/logos/Claude.webp"}]};
@@ -229,6 +236,7 @@
             return `<td class="py-4 px-4 lb-score ${muted(text) ? 'text-on-surface-variant text-[13px]' : 'text-on-surface'}">${text}</td>`;
           }).join('');
           const width = row.score == null ? 0 : Math.max(0, Math.min(100, row.score));
+          const barName = row.score == null ? `${barLabel}: ${scoreText}` : `${barLabel}: ${scoreText} out of 100`;
           return `<tr>
             <td class="py-4 px-4 font-mono text-[13px] text-on-surface-variant">${row.rank ?? '—'}</td>
             <td class="py-4 px-4">
@@ -241,7 +249,7 @@
               </div>
             </td>
             <td class="py-4 px-4 lb-score ${muted(scoreText) ? 'text-on-surface-variant text-[13px]' : 'font-semibold text-on-surface'}">${scoreText}</td>
-            <td class="py-4 px-4"><div class="w-32 h-2 bg-[#1e1e1e]"><div class="h-2 bg-deep-sky" style="width:${width}%"></div></div></td>
+            <td class="py-4 px-4"><div class="w-32 h-2 bg-[#1e1e1e]" role="img" aria-label="${barName}"><span class="block h-2 bg-deep-sky" style="width:${width}%"></span></div></td>
             ${cells}
           </tr>`;
         }).join('');
@@ -256,6 +264,13 @@
       render();
     })();
 </script>
+  <!-- preview:end -->
 
+  <script>
+    document.querySelector('a.skip')?.addEventListener('click', () => {
+      const target = document.getElementById('main');
+      if (target) requestAnimationFrame(() => target.focus());
+    });
+  </script>
 </body>
 </html>

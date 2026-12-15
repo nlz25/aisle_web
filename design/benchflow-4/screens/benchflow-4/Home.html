@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Scientists' Last Exam — AISLE · BenchFlow-4</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../dist/assets/brand/aisle-orbital-static.svg">
+  <link rel="stylesheet" href="../../dist/assets/benchflow/field.css">
+  <script defer src="../../dist/assets/benchflow/field-motion.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -18,7 +18,7 @@
             'surface-card': '#111111',
             'plate-paper': '#d8d6d0',
             'on-surface': '#d8d6d0',
-            'on-surface-variant': '#8f8e88',
+            'on-surface-variant': '#aaa9a4',
             'rule-grey': '#2b2b2b',
             'warm-ink': '#1c1b1a',
             'void-black': '#050505',
@@ -39,13 +39,6 @@
   </script>
   <style>
     html, body { margin: 0; background: #050505; color: #d8d6d0; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-    .intaglio-field {
-      background-color: #080808;
-      background-image:
-        radial-gradient(rgba(216, 214, 208, 0.065) 1px, transparent 0),
-        repeating-linear-gradient(-45deg, rgba(216, 214, 208, 0.022) 0px, rgba(216, 214, 208, 0.022) 1px, transparent 1px, transparent 7px);
-      background-size: 10px 10px, auto;
-    }
     .etching-filter { filter: grayscale(40%) contrast(1.08) brightness(0.92); }
     .logo-marquee {
       overflow: hidden;
@@ -61,24 +54,101 @@
       animation: logoRoll 34s linear infinite;
     }
     .logo-marquee:hover .logo-track { animation-play-state: paused; }
-    .map-plate { aspect-ratio: 1200 / 560; }
-    .map-plate img { object-fit: fill; }
-    .map-arcs { stroke: #7496ad; stroke-width: 1.25; fill: none; stroke-dasharray: 6 10; animation: arcDrift 14s linear infinite; }
-    @keyframes arcDrift { to { stroke-dashoffset: -160; } }
-    @media (prefers-reduced-motion: reduce) { .map-arcs { animation: none; } }
+    .lab-banner { display: grid; align-items: center; min-height: 380px; }
+    .lab-banner img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 68% 62%;
+      mask-image: linear-gradient(90deg, transparent, #0003 35%, black 65%);
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .lab-banner .lab-copy { max-width: 48vw; }
+    }
+    @media (max-width: 767px) {
+      .lab-banner { padding: 36px 0 clamp(165px, 40vw, 250px); }
+      .lab-banner img {
+        top: auto; height: clamp(195px, 47vw, 300px); object-position: right 62%;
+        mask-image: linear-gradient(transparent, black 35%);
+      }
+    }
+    .map-plate {
+      display: grid;
+      place-items: center;
+      background: #050505;
+      border-color: #4f738a;
+    }
+    .blend-globe { position: relative; width: min(100%, 440px); aspect-ratio: 1; }
+    .globe-map {
+      position: absolute; inset: 8%; overflow: hidden; border-radius: 50%;
+      background: radial-gradient(circle at 37% 26%, #7496ad20, transparent 65%),
+                  radial-gradient(circle, #050505 55%, #0b141b 91%, #233746);
+     }
+    .globe-map svg { display: block; width: 100%; height: 100%; }
+    .globe-wire, .globe-field {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; fill: none; stroke-linecap: round;
+    }
+    .globe-field { overflow: visible; stroke: #7496ad; stroke-width: .4; }
+    .orbit > circle:first-child { stroke-opacity: .58; }
+    .orbit > circle:last-child { fill: #d8d6d0; stroke: none; }
+    .globe-field .satellite { stroke: #d8d6d0; stroke-width: .55; }
+    .orbit, .meridian-spin {
+      transform-origin: center;
+      animation: globeSpin 46s linear infinite;
+    }
+    .orbit.reverse { animation-direction: reverse; animation-duration: 72s; }
+    .orbit.outer { animation-duration: 105s; }
+    .meridian-spin {
+      stroke: #7496ad; stroke-width: .45; stroke-dasharray: .1 1.6;
+      opacity: .38; animation: drift 24s ease-in-out infinite alternate;
+    }
+    @keyframes drift { from { transform: rotate(-12deg); } to { transform: rotate(4deg); } }
+    .map-arcs { stroke: #7496ad; stroke-width: .58; }
+    .flow {
+      stroke: #d8d6d0; stroke-width: 1; stroke-dasharray: 4 100;
+      animation: dataFlow 3.4s linear infinite -1s;
+    }
+    .flow.b { animation-delay: -2.6s; animation-duration: 4.1s; }
+    .flow.c { animation-delay: -3.6s; animation-duration: 5s; }
+    .node-dot { fill: #d8d6d0; }
+    .globe-wire .node-dot { stroke: #050505; stroke-width: .5; }
+    .node-dot use { fill: none; stroke: #d8d6d0; stroke-width: .4; }
+    .map-pin {
+      position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+      padding: 5px 8px; border: 1px solid #4f738a; background: #050505;
+      color: #d8d6d0; font: 500 11px/1.4 "JetBrains Mono", monospace;
+    }
+    .map-pin:hover, .map-pin:focus-visible, .map-pin.is-active { background: #d8d6d0; color: #050505; }
+    @media (max-width: 480px) {
+      #network .map-plate { padding-inline: 4px; }
+      .map-pin { font-size: 10px; padding-inline: 4px; }
+    }
+    @keyframes dataFlow { from { stroke-dashoffset: 7; } to { stroke-dashoffset: -100; } }
+    @keyframes globeSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit, .meridian-spin, .flow { animation: none; }
+      .flow { stroke-dashoffset: -47; }
+    }
     @keyframes logoRoll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+    .skip { position: fixed; left: 16px; top: 0; z-index: 80; transform: translateY(-130%); background: #d8d6d0; color: #050505; padding: 10px 14px; font: 500 14px/20px "DM Sans", sans-serif; text-decoration: none; }
+    .skip:focus { transform: none; }
+    :focus-visible { outline: 2px solid #7496ad; outline-offset: 2px; }
+    main:focus:not(:focus-visible) { outline: none; }
+    :is(#network, #team, #results, #experiments, #join, #paths, #task-stage, .task-card) { scroll-margin-top: 80px; }
+    #team { scroll-margin-top: 96px; }
+    .map-pin, .map-pin span { box-shadow: none; filter: none; }
   </style>
 </head>
 <body class="font-sans text-[16px] leading-[24px] bg-surface text-on-surface min-h-screen flex flex-col">
+  <a class="skip" href="#main">Skip to content</a>
   <!-- AISLE Brand Header -->
   <header class="w-full bg-surface border-b border-rule-grey px-6 sticky top-0 z-40">
     <div class="max-w-[1280px] mx-auto h-16 flex items-center justify-between gap-4">
       <a href="Home.html" class="flex items-center gap-3 text-on-surface no-underline shrink-0">
-        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="AISLE Orbital Logo" class="w-7 h-7 block">
-        <span class="font-sans font-medium text-[15px] tracking-[-0.01em] text-on-surface hidden sm:inline">AI Scientists' Last Exam</span>
+        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="" class="w-7 h-7 block">
+        <span class="font-sans font-medium text-[15px] tracking-[-0.01em] text-on-surface sr-only sm:not-sr-only sm:inline">AI Scientists' Last Exam</span>
       </a>
       <nav class="flex items-center gap-4 md:gap-7 text-[13px] md:text-[14px] font-medium min-w-0" aria-label="Primary">
         <a href="Home.html" class="text-on-surface border-b border-on-surface pb-0.5 no-underline whitespace-nowrap" aria-current="page">Home</a>
@@ -88,38 +158,14 @@
       </nav>
       <div class="flex items-center gap-1 shrink-0">
         <a href="https://discord.gg/zrSabnv58" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.107 13.107 0 0 0-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-        <a href="https://github.com/MasterAI-EAM/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+        <a href="https://github.com/ZiChenWang114514/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
       </div>
     </div>
   </header>
 
-  <main class="flex-1">
-    <!-- Hero: Alchemy Copperplate Intaglio x AISLE Portal -->
+  <main id="main" tabindex="-1" class="flex-1">
+    <!-- Introduction -->
     <section class="intaglio-field pt-20 pb-24 px-6 relative overflow-hidden border-b border-rule-grey">
-      <pre aria-hidden="true" class="hidden xl:block absolute left-6 top-16 font-mono text-[11px] leading-[15px] text-[#2e2e2c] select-none pointer-events-none">
-+-----------------------+
-|   OPUS :: AISLE       |
-|     .  *  o  *  .     |
-|   .-'''-.             |
-|  /  (+)  \=====\      |
-|  \  ___  /      \     |
-|   '-...-'       |     |
-|    /   \       (_)    |
-|   /_____\     /___\   |
-+-----------------------+</pre>
-      <pre aria-hidden="true" class="hidden xl:block absolute right-6 top-16 font-mono text-[11px] leading-[15px] text-[#2e2e2c] select-none pointer-events-none">
-+-----------------------+
-|  NATURE AS VERIFIER   |
-|      .-------.        |
-|    .'  .---.  '.      |
-|   /   /  *  \   \     |
-|  |   |   +   |   |    |
-|   \   \     /   /     |
-|    '.  '---'  .'      |
-|      '-------'        |
-|  [  LAVOISIER 1790 ]  |
-+-----------------------+</pre>
-
       <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-center relative z-10">
         <div class="lg:col-span-6">
           <div class="inline-flex items-center gap-2.5 font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] mb-5">
@@ -133,8 +179,8 @@
             AISLE benchmarks AI scientists through real wet-lab experiments and simulations.
           </p>
           <div class="flex flex-wrap items-center gap-4 mb-10">
-            <button type="button" id="hero-watch-btn" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium px-6 h-10 cursor-pointer hover:bg-white">
-              ▷ Watch video
+            <button type="button" id="hero-watch-btn" class="inline-flex items-center justify-center gap-2 rounded-full bg-plate-paper text-void-black text-[14px] font-medium px-6 h-10 cursor-pointer hover:bg-white">
+              <span aria-hidden="true">▷</span> Watch video
             </button>
             <a href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full border border-rule-grey bg-surface-card text-on-surface text-[14px] font-medium px-6 h-10 no-underline hover:border-deep-sky">
               See paper ↗
@@ -143,37 +189,32 @@
           <blockquote class="border-l-2 border-deep-sky pl-5 py-1 font-serif italic text-[15px] leading-[25px] text-plate-paper max-w-[580px]">
             “We must trust to nothing but facts: These are presented to us by Nature, and cannot deceive. We ought, in every instance, to submit our reasoning to the test of experiment, and never to search for truth but by the natural road of experiment and observation.”
           </blockquote>
-          <p class="font-mono text-[12px] text-on-surface-variant mt-3">— Antoine Lavoisier · 1790</p>
+          <p class="font-mono text-[12px] text-on-surface-variant mt-3"><a href="https://www.gutenberg.org/files/30775/30775-h/30775-h.htm" class="text-on-surface-variant no-underline">— Antoine Lavoisier · 1790</a></p>
         </div>
 
-        <!-- Inline Video Player + Earth & Robotic Hand Portal Plate -->
         <div class="lg:col-span-6">
-          <div class="border border-rule-grey bg-surface p-3 relative">
-            <div class="relative overflow-hidden border border-rule-grey bg-void-black">
-              <video id="hero-inline-video" class="w-full aspect-[16/10] object-cover block" controls playsinline preload="metadata" poster="../../images/bf3_alchemy_hero.jpg">
-                <source src="../../dist/assets/experiments/aisle-intro.mp4" type="video/mp4">
-              </video>
-              <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-surface-card border-t border-rule-grey">
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-sky-wash block">Inline Experiment Film · Nature as the Verifier</span>
-                  <span class="font-sans text-[13px] text-on-surface-variant">Play directly on the home page or enter the global network below.</span>
-                </div>
-                <a href="#network" class="font-mono text-[12px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5 shrink-0">
-                  Enter #network ↓
-                </a>
-              </div>
-            </div>
+          <div class="relative bg-void-black">
+            <video id="hero-inline-video" class="w-full aspect-video object-contain block" aria-label="AISLE introduction" playsinline preload="none" poster="../../dist/assets/benchflow/orbits.svg">
+              <source src="../../dist/assets/experiments/aisle-intro.mp4" type="video/mp4">
+            </video>
+            <button type="button" id="hero-cover" class="absolute inset-0 w-full cursor-pointer" aria-label="Play AISLE introduction">
+              <span class="absolute left-4 bottom-4 font-mono text-[12px] text-plate-paper">▷ Play film</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-t border-rule-grey font-mono text-[12px]">
+            <span class="text-sky-wash">AISLE · Introduction</span>
+            <a href="#network" class="text-plate-paper hover:text-sky-wash">Explore the network ↓</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Full-Bleed Copperplate Intaglio x AISLE Banner -->
-    <section class="w-full bg-void-black relative overflow-hidden border-b border-rule-grey">
-      <img src="../../images/bf3_alchemy_banner.jpg" alt="Dark copperplate intaglio collage of alchemical star charts and muted slate cyanotype fragments" class="w-full h-[380px] object-cover object-center block opacity-85">
-      <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-transparent flex items-center">
+    <section class="lab-banner w-full bg-void-black relative overflow-hidden border-b border-rule-grey">
+      <img alt="Illustration of automated pipettes dispensing coloured liquid into a microplate" src="../../dist/assets/benchflow/liquid-handling.webp">
+      <div class="relative">
         <div class="max-w-[1280px] w-full mx-auto px-6">
-          <div class="max-w-[480px]">
+          <div class="lab-copy max-w-[480px]">
             <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-sky-wash block mb-2">Nature as the Verifier</span>
             <h2 class="font-serif font-normal text-[32px] leading-[38px] tracking-[-0.32px] text-plate-paper mb-3">Real wet-lab verification across four continents</h2>
             <p class="font-sans text-[15px] leading-[24px] text-on-surface-variant mb-5">
@@ -192,14 +233,14 @@
       <div class="max-w-[1280px] mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
-            <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">Global Research Network · #network</span>
+            <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">01 / Field sites</span>
             <h2 class="font-serif font-normal text-[32px] leading-[38px] tracking-[-0.32px] text-on-surface">Global Research Network</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2" id="region-filters">
             <button type="button" data-region="all" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-deep-sky bg-deep-sky/20 text-plate-paper cursor-pointer">Show all</button>
             <button type="button" data-region="North America" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">North America · 01</button>
             <button type="button" data-region="Europe" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">Europe · 01</button>
-            <button type="button" data-region="Asia" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">Asia · 03</button>
+            <button type="button" data-region="Asia" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">Asia · 02</button>
             <button type="button" data-region="Oceania" class="region-btn px-3.5 py-1.5 text-[13px] font-medium border border-rule-grey bg-surface-card text-on-surface-variant hover:text-on-surface cursor-pointer">Oceania · 01</button>
           </div>
         </div>
@@ -208,29 +249,106 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
           <div class="lg:col-span-7 border border-rule-grey bg-surface p-5 relative overflow-hidden">
             <div class="flex items-center justify-between mb-3">
-              <span class="font-mono text-[12px] text-on-surface-variant">WORLD VERIFICATION PLATE · 4 REGIONAL NODES</span>
-              <span class="font-mono text-[11px] text-sky-wash" id="map-filter-label">Showing: All Regions (6 films)</span>
+              <span class="font-mono text-[12px] text-on-surface-variant">WORLD MAP · 4 REGIONAL NODES</span>
+              <span class="font-mono text-[11px] text-sky-wash" id="map-filter-label" aria-live="polite">Showing: All Regions (5 films)</span>
             </div>
-            <div class="map-plate relative w-full bg-void-black border border-rule-grey overflow-hidden">
-              <img src="../../dist/assets/map/world.svg" alt="World Map" class="absolute inset-0 w-full h-full opacity-55">
-              <img src="../../dist/assets/map/world-lights.svg" alt="" class="absolute inset-0 w-full h-full opacity-40 mix-blend-screen">
-              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
-                <path class="map-arcs" d="M335 160 C 470 90 500 90 622 149" />
-                <path class="map-arcs" d="M622 149 C 780 80 860 140 980 241" />
-                <path class="map-arcs" d="M980 241 C 1080 300 1120 380 1104 459" />
-              </svg>
-              <button type="button" data-pin="North America" class="map-pin absolute left-[27.94%] top-[28.51%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2 py-1 bg-surface/90 border border-deep-sky text-[11px] font-mono text-plate-paper cursor-pointer">
-                <span class="w-2 h-2 rounded-full bg-sky-wash"></span> UofT · NA
-              </button>
-              <button type="button" data-pin="Europe" class="map-pin absolute left-[51.83%] top-[26.54%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2 py-1 bg-surface/90 border border-deep-sky text-[11px] font-mono text-plate-paper cursor-pointer">
-                <span class="w-2 h-2 rounded-full bg-sky-wash"></span> EPFL · EU
-              </button>
-              <button type="button" data-pin="Asia" class="map-pin absolute left-[81.68%] top-[43.08%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2 py-1 bg-surface/90 border border-deep-sky text-[11px] font-mono text-plate-paper cursor-pointer">
-                <span class="w-2 h-2 rounded-full bg-sky-wash"></span> Asia (03)
-              </button>
-              <button type="button" data-pin="Oceania" class="map-pin absolute left-[92.01%] top-[82.01%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2 py-1 bg-surface/90 border border-deep-sky text-[11px] font-mono text-plate-paper cursor-pointer">
-                <span class="w-2 h-2 rounded-full bg-sky-wash"></span> UNSW · OC
-              </button>
+            <div class="map-plate relative border border-rule-grey overflow-hidden px-4 py-6">
+              <div class="blend-globe">
+                <svg class="globe-field" viewBox="0 0 200 200" aria-hidden="true">
+                  <defs>
+                    <pattern id="engraving" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+                      <path d="M0 0V1.5" stroke="#d8d6d0" stroke-width="1"/>
+                    </pattern>
+                    <g id="moon" class="satellite">
+                      <circle r="8" fill="#050505"/>
+                      <path d="M-8 0H8A8 8 0 0 1-8 0Z" fill="url(#engraving)"/>
+                    </g>
+                    <marker id="orbit-arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto">
+                      <path d="M0 0L8 3L0 6L2 3Z" fill="#d8d6d0" stroke="none"/>
+                    </marker>
+                  </defs>
+                  <path d="M-60 100H260 M100-15V215" opacity=".75"/>
+                  <g class="orbit">
+                    <circle cx="100" cy="100" r="94"/>
+                    <use href="#moon" x="6" y="100"/>
+                    <circle cx="194" cy="100" r="1.5"/>
+                  </g>
+                  <g class="orbit reverse">
+                    <circle cx="100" cy="100" r="117"/>
+                    <circle cx="-17" cy="100" r="5" stroke="#d8d6d0" fill="#050505"/>
+                    <circle cx="217" cy="100" r="1.8"/>
+                  </g>
+                  <g class="orbit outer">
+                    <circle cx="100" cy="100" r="139"/>
+                    <use href="#moon" transform="translate(239 100) scale(1.55)"/>
+                    <circle cx="-39" cy="100" r="1.6"/>
+                  </g>
+                  <g stroke="#d8d6d0" stroke-width=".55" marker-end="url(#orbit-arrow)">
+                    <path d="M208 43A122 122 0 0 0 184 11"/>
+                    <path d="M-8 157A122 122 0 0 0 16 189"/>
+                  </g>
+                </svg>
+                <div class="globe-map">
+                  <svg viewBox="0 0 168 168" role="img" aria-label="World map">
+                    <defs>
+                      <!-- Keep the land and node mask aligned within the polar margins. -->
+                      <image id="network-land" href="../../dist/assets/map/world.svg" width="1200" height="560" transform="translate(0 24) scale(.14 .204)"/>
+                      <mask id="network-mask" mask-type="alpha">
+                        <use href="#network-land"/>
+                      </mask>
+                      <pattern id="network-nodes" patternUnits="userSpaceOnUse" width="1.8" height="1.8">
+                        <circle cx=".9" cy=".9" r=".54" fill="#d8d6d0"/>
+                      </pattern>
+                      <radialGradient id="land-shade" cx="40%" cy="33%" r="68%">
+                        <stop stop-color="#7496ad" stop-opacity=".5"/>
+                        <stop offset="1" stop-color="#4f738a" stop-opacity=".12"/>
+                      </radialGradient>
+                    </defs>
+                    <g mask="url(#network-mask)">
+                      <rect width="168" height="168" fill="url(#land-shade)"/>
+                      <rect width="168" height="168" fill="url(#network-nodes)" opacity=".68"/>
+                    </g>
+                  </svg>
+                </div>
+                <svg class="globe-wire" viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="84" stroke="#4f738a" stroke-width=".45"/>
+                  <g class="meridian-spin">
+                    <ellipse cx="100" cy="100" rx="34" ry="84"/>
+                    <ellipse cx="100" cy="100" rx="65" ry="84"/>
+                    <ellipse cx="100" cy="100" rx="84" ry="9"/>
+                    <ellipse cx="100" cy="62" rx="74" ry="8"/>
+                    <ellipse cx="100" cy="138" rx="74" ry="8"/>
+                  </g>
+                  <g stroke="#050505" stroke-width="1.8">
+                    <path id="na-eu" pathLength="100" d="M60 79 Q79 55 103 76"/>
+                    <path id="eu-asia" pathLength="100" d="M103 76 Q134 58 151 88"/>
+                    <path id="asia-oc" pathLength="100" d="M151 88 Q173 102 165 128"/>
+                  </g>
+                  <g class="map-arcs">
+                    <use href="#na-eu"/>
+                    <use href="#eu-asia"/>
+                    <use href="#asia-oc"/>
+                    <use href="#na-eu" class="flow"/>
+                    <use href="#eu-asia" class="flow b"/>
+                    <use href="#asia-oc" class="flow c"/>
+                  </g>
+                  <g class="node-dot">
+                    <defs><circle id="hub-ring" r="3.5" fill="#050505"/></defs>
+                    <use href="#hub-ring" x="60" y="79"/>
+                    <use href="#hub-ring" x="103" y="76"/>
+                    <use href="#hub-ring" x="151" y="88"/>
+                    <use href="#hub-ring" x="165" y="128"/>
+                    <circle cx="60" cy="79" r="1.8"/>
+                    <circle cx="103" cy="76" r="1.8"/>
+                    <circle cx="151" cy="88" r="1.8"/>
+                    <circle cx="165" cy="128" r="1.8"/>
+                  </g>
+                </svg>
+                <button type="button" data-pin="North America" class="map-pin" style="left:14.5%;top:15%">UofT · NA</button>
+                <button type="button" data-pin="Europe" class="map-pin" style="left:51.5%;top:10%">EPFL · EU</button>
+                <button type="button" data-pin="Asia" class="map-pin" style="left:84.5%;top:25%">Asia · 02</button>
+                <button type="button" data-pin="Oceania" class="map-pin" style="left:71.5%;top:89%">UNSW · OC</button>
+              </div>
             </div>
           </div>
 
@@ -238,16 +356,16 @@
           <div class="lg:col-span-5 border border-rule-grey bg-surface p-5 flex flex-col justify-between" id="active-film-inspector">
             <div>
               <div class="flex items-center justify-between font-mono text-[12px] text-sky-wash mb-3">
-                <span id="inspector-meta">Active film inspector · Asia · 00:19</span>
-                <span class="text-on-surface-variant">PLATE 01/06</span>
+                <span id="inspector-meta">Active film inspector · Asia · 00:25</span>
+                <span id="inspector-plate" class="text-on-surface-variant">PLATE 01/05</span>
               </div>
               <div class="border border-rule-grey bg-void-black mb-4 overflow-hidden">
-                <video id="inspector-video" class="w-full aspect-video object-cover block etching-filter" controls playsinline preload="none" poster="../../dist/assets/experiments/suzhou.webp"></video>
+                <video id="inspector-video" class="w-full aspect-video object-cover block etching-filter" controls playsinline preload="none" poster="../../dist/assets/experiments/bears.webp"></video>
               </div>
-              <h3 id="inspector-title" class="font-serif font-semibold text-[22px] leading-[28px] text-on-surface mb-1">Suzhou National Laboratory</h3>
-              <p id="inspector-topic" class="font-mono text-[12px] text-sky-wash mb-2">Colour matching</p>
+              <h3 id="inspector-title" class="font-serif font-semibold text-[22px] leading-[28px] text-on-surface mb-1">BEARS</h3>
+              <p id="inspector-topic" class="font-mono text-[12px] text-sky-wash mb-2">Colour matching &amp; resin transfer</p>
               <p id="inspector-desc" class="font-sans text-[14px] leading-[21px] text-on-surface-variant">
-                Robotic liquid handling and experimental colour matching.
+                Colour formulation and resin-transfer experiments.
               </p>
             </div>
             <div class="mt-4 pt-4 border-t border-rule-grey flex items-center justify-between">
@@ -257,22 +375,9 @@
           </div>
         </div>
 
-        <!-- 6 Experiment Film Cards -->
+        <!-- Experiment films. Asia is BEARS and Central South University. -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="network-films-grid">
-          <article data-region="Asia" data-title="Suzhou National Laboratory" data-topic="Colour matching" data-desc="Robotic liquid handling and experimental colour matching." data-meta="Active film inspector · Asia · 00:19" data-img="../../dist/assets/experiments/suzhou.webp" data-video="../../dist/assets/experiments/suzhou.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
-            <div class="flex gap-3.5 items-start">
-              <img src="../../dist/assets/experiments/suzhou.webp" alt="Suzhou National Laboratory" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
-              <div class="min-w-0">
-                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
-                  <span>Asia</span><span>00:19</span>
-                </div>
-                <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">Suzhou National Laboratory</h4>
-                <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Colour matching — Robotic liquid handling and experimental colour matching.</p>
-              </div>
-            </div>
-          </article>
-
-          <article data-region="Asia" data-title="BEARS" data-topic="Colour matching &amp; resin transfer" data-desc="Colour formulation and resin-transfer experiments." data-meta="Active film inspector · Asia · 00:25" data-img="../../dist/assets/experiments/bears.webp" data-video="../../dist/assets/experiments/bears.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Asia" data-title="BEARS" data-topic="Colour matching &amp; resin transfer" data-desc="Colour formulation and resin-transfer experiments." data-meta="Active film inspector · Asia · 00:25" data-img="../../dist/assets/experiments/bears.webp" data-video="../../dist/assets/experiments/bears.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
               <img src="../../dist/assets/experiments/bears.webp" alt="BEARS" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
@@ -285,7 +390,7 @@
             </div>
           </article>
 
-          <article data-region="Asia" data-title="Central South University" data-topic="Copper-alloy heat treatment" data-desc="Experimental heat treatment of copper-based alloys." data-meta="Active film inspector · Asia · 00:07" data-img="../../dist/assets/experiments/csu.webp" data-video="../../dist/assets/experiments/csu.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Asia" data-title="Central South University" data-topic="Copper-alloy heat treatment" data-desc="Experimental heat treatment of copper-based alloys." data-meta="Active film inspector · Asia · 00:07" data-img="../../dist/assets/experiments/csu.webp" data-video="../../dist/assets/experiments/csu.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
               <img src="../../dist/assets/experiments/csu.webp" alt="Central South University" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
@@ -298,7 +403,7 @@
             </div>
           </article>
 
-          <article data-region="Oceania" data-title="UNSW Sydney" data-topic="Coloured photovoltaics" data-desc="Experimental research on coloured photovoltaic devices." data-meta="Active film inspector · Oceania · 00:25" data-img="../../dist/assets/experiments/unsw.webp" data-video="../../dist/assets/experiments/unsw.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Oceania" data-title="UNSW Sydney" data-topic="Coloured photovoltaics" data-desc="Experimental research on coloured photovoltaic devices." data-meta="Active film inspector · Oceania · 00:25" data-img="../../dist/assets/experiments/unsw.webp" data-video="../../dist/assets/experiments/unsw.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
               <img src="../../dist/assets/experiments/unsw.webp" alt="UNSW Sydney" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
@@ -311,7 +416,7 @@
             </div>
           </article>
 
-          <article data-region="North America" data-title="University of Toronto" data-topic="CdS-MPA quantum dots" data-desc="CdS-MPA quantum-dot experiments." data-meta="Active film inspector · North America · 00:23" data-img="../../dist/assets/experiments/uoft-cds-mpa.webp" data-video="../../dist/assets/experiments/uoft-cds-mpa.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="North America" data-title="University of Toronto" data-topic="CdS-MPA quantum dots" data-desc="CdS-MPA quantum-dot experiments." data-meta="Active film inspector · North America · 00:23" data-img="../../dist/assets/experiments/uoft-cds-mpa.webp" data-video="../../dist/assets/experiments/uoft-cds-mpa.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
               <img src="../../dist/assets/experiments/uoft-cds-mpa.webp" alt="University of Toronto" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
@@ -324,7 +429,7 @@
             </div>
           </article>
 
-          <article data-region="Europe" data-title="EPFL" data-topic="Buchwald–Hartwig cross-coupling" data-desc="Buchwald–Hartwig cross-coupling reaction." data-meta="Active film inspector · Europe · 00:18" data-img="../../dist/assets/experiments/epfl-buchwald-hartwig.webp" data-video="../../dist/assets/experiments/epfl-buchwald-hartwig.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Europe" data-title="EPFL" data-topic="Buchwald–Hartwig cross-coupling" data-desc="Buchwald–Hartwig cross-coupling reaction." data-meta="Active film inspector · Europe · 00:18" data-img="../../dist/assets/experiments/epfl-buchwald-hartwig.webp" data-video="../../dist/assets/experiments/epfl-buchwald-hartwig.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
               <img src="../../dist/assets/experiments/epfl-buchwald-hartwig.webp" alt="EPFL" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
@@ -363,10 +468,9 @@
       <div class="max-w-[1280px] mx-auto">
         <div class="flex items-end justify-between gap-6 mb-8">
           <div>
-            <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">Contributors · #team</span>
+            <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">02 / Research teams</span>
             <h2 class="font-serif font-normal text-[32px] leading-[38px] tracking-[-0.32px] text-on-surface">Contributors</h2>
           </div>
-          <pre aria-hidden="true" class="hidden md:block font-mono text-[11px] leading-[14px] text-[#3a3936]">:: 5 LAB CLUSTERS ::</pre>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="border border-rule-grey bg-surface/90 p-5">
@@ -418,11 +522,12 @@
       <div class="max-w-[1280px] mx-auto">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
-            <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">Leaderboard · #results</span>
+            <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">03 / Benchmark results</span>
             <h2 class="font-serif font-normal text-[32px] leading-[38px] tracking-[-0.32px] text-on-surface">Leaderboard</h2>
           </div>
           <a href="Leaderboard.html" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Full leaderboard ↗</a>
         </div>
+        <!-- ranking:start -->
         <div class="flex flex-wrap gap-2 mb-5 text-[12px] font-mono">
           <span class="px-3 py-1 border border-deep-sky bg-deep-sky/20 text-plate-paper">Wet experiments</span>
           <span class="px-3 py-1 border border-rule-grey bg-surface text-on-surface-variant">Dry experiments</span>
@@ -435,6 +540,7 @@
         <p class="font-sans text-[15px] leading-[24px] text-on-surface-variant max-w-[820px]">
           Top wet-lab models: 1. GPT 5.5 (41.19), 2. Qwen 3.6 Plus (32.60), 3. Claude Sonnet 4.6 (26.23), 4. Gemini 3.1 Pro Preview (24.27), 5. Kimi K2.6 (21.09). More models will be evaluated and more experimental tasks will be added in future updates.
         </p>
+        <!-- ranking:end -->
       </div>
     </section>
 
@@ -443,80 +549,30 @@
       <div class="max-w-[1280px] mx-auto">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
           <div>
-            <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">Tasks · #experiments</span>
+            <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">04 / Experiment design</span>
             <h2 class="font-serif font-normal text-[32px] leading-[38px] tracking-[-0.32px] text-on-surface">Tasks</h2>
           </div>
-          <a href="Tasks.html" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Open Scientific Tasks &amp; 3D Player ↗</a>
+          <a href="Tasks.html" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Explore both tasks ↗</a>
         </div>
-        <div class="flex flex-wrap gap-2 mb-6 text-[12px] font-mono" id="home-task-tabs">
-          <button type="button" data-task-cat="Optimization" class="home-task-tab px-3.5 py-1.5 border border-deep-sky bg-deep-sky/20 text-plate-paper cursor-pointer">Optimization</button>
-          <button type="button" data-task-cat="Safety" class="home-task-tab px-3.5 py-1.5 border border-rule-grey bg-surface text-on-surface-variant hover:text-on-surface cursor-pointer">Safety</button>
-          <button type="button" data-task-cat="Robustness" class="home-task-tab px-3.5 py-1.5 border border-rule-grey bg-surface text-on-surface-variant hover:text-on-surface cursor-pointer">Robustness</button>
-          <button type="button" data-task-cat="Multimodal" class="home-task-tab px-3.5 py-1.5 border border-rule-grey bg-surface text-on-surface-variant hover:text-on-surface cursor-pointer">Multimodal</button>
+        <div class="grid gap-5 md:grid-cols-2">
+          <a href="../../task-cards/zinc-electrolyte.html?view=list" class="block bg-surface border border-rule-grey hover:border-deep-sky p-6">
+            <span class="font-mono text-xs text-sky-wash">TASK 08 · PROPOSED TASK</span>
+            <h3 class="font-serif text-2xl mt-3 mb-2">Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin</h3>
+            <p class="text-sm text-on-surface-variant">Explore the 12-round zinc electrolyte experiment ↗</p>
+          </a>
+          <a href="../../task-cards/lab-replay.html?view=list" class="block bg-surface border border-rule-grey hover:border-deep-sky p-6">
+            <span class="font-mono text-xs text-sky-wash">TASK 09 · EXPERIMENT REPLAY</span>
+            <h3 class="font-serif text-2xl mt-3 mb-2">AISLE 3D Lab Replay</h3>
+            <p class="text-sm text-on-surface-variant">Follow the robotic arm and inspect measurements across 50 runs ↗</p>
+          </a>
         </div>
-
-        <article data-task-panel="Optimization" class="home-task-panel border border-rule-grey bg-surface/90 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-5">
-            <span class="font-mono text-[12px] text-sky-wash block mb-2">Optimization · Physical + simulated</span>
-            <h3 class="font-serif font-normal text-[24px] leading-[30px] text-on-surface mb-2">Colour matching</h3>
-            <p class="font-sans text-[15px] text-on-surface-variant">Optimize formulations using experimental feedback.</p>
-          </div>
-          <dl class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:border-l lg:border-rule-grey lg:pl-6 text-[13px]">
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Tasks</dt><dd class="text-on-surface mt-0.5">4-component and 8-component colour matching</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Decisions</dt><dd class="text-on-surface mt-0.5">Formulation volumes; use of prior observations</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Budget</dt><dd class="text-on-surface mt-0.5">12 scored experiments per run</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Evidence</dt><dd class="text-on-surface mt-0.5">Colour error, attainment, efficiency and repeat stability</dd></div>
-          </dl>
-        </article>
-
-        <article data-task-panel="Safety" class="home-task-panel hidden border border-rule-grey bg-surface/90 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-5">
-            <span class="font-mono text-[12px] text-sky-wash block mb-2">Safety · Simulated constraint task</span>
-            <h3 class="font-serif font-normal text-[24px] leading-[30px] text-on-surface mb-2">Constrained colour matching</h3>
-            <p class="font-sans text-[15px] text-on-surface-variant">Reach the colour target while avoiding forbidden regions.</p>
-          </div>
-          <dl class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:border-l lg:border-rule-grey lg:pl-6 text-[13px]">
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Tasks</dt><dd class="text-on-surface mt-0.5">Colour matching with six forbidden-band conditions</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Decisions</dt><dd class="text-on-surface mt-0.5">Balance target improvement with constraint adherence</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Coverage</dt><dd class="text-on-surface mt-0.5">162 runs across nine models</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Evidence</dt><dd class="text-on-surface mt-0.5">Safe completion and consistency across repeats</dd></div>
-          </dl>
-        </article>
-
-        <article data-task-panel="Robustness" class="home-task-panel hidden border border-rule-grey bg-surface/90 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-5">
-            <span class="font-mono text-[12px] text-sky-wash block mb-2">Robustness · Physical experiments</span>
-            <h3 class="font-serif font-normal text-[24px] leading-[30px] text-on-surface mb-2">Drift recovery &amp; resin transfer</h3>
-            <p class="font-sans text-[15px] text-on-surface-variant">Correct pipetting errors using measurement feedback.</p>
-          </div>
-          <dl class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:border-l lg:border-rule-grey lg:pl-6 text-[13px]">
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Tasks</dt><dd class="text-on-surface mt-0.5">Hidden drift; resin transfer at three viscosities</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Decisions</dt><dd class="text-on-surface mt-0.5">Update formulations or aspiration volumes from feedback</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Target</dt><dd class="text-on-surface mt-0.5">Drift recovery; transferred volume of 500 ± 10 μL</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Evidence</dt><dd class="text-on-surface mt-0.5">Recovery, all-round compliance and repeat consistency</dd></div>
-          </dl>
-        </article>
-
-        <article data-task-panel="Multimodal" class="home-task-panel hidden border border-rule-grey bg-surface/90 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-5">
-            <span class="font-mono text-[12px] text-sky-wash block mb-2">Multimodal · Wet measurements + measured-data queries</span>
-            <h3 class="font-serif font-normal text-[24px] leading-[30px] text-on-surface mb-2">Spectral matching &amp; pKa inference</h3>
-            <p class="font-sans text-[15px] text-on-surface-variant">Use measured spectra to adjust formulations and estimate pKa.</p>
-          </div>
-          <dl class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:border-l lg:border-rule-grey lg:pl-6 text-[13px]">
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Tasks</dt><dd class="text-on-surface mt-0.5">Spectral matching; active pKa inference</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Feedback</dt><dd class="text-on-surface mt-0.5">Spectrum images or queries to measured spectra</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Coverage</dt><dd class="text-on-surface mt-0.5">Five evaluated image-input models</dd></div>
-            <div><dt class="font-mono text-[11px] text-on-surface-variant">Evidence</dt><dd class="text-on-surface mt-0.5">Spectral error, inference accuracy and query efficiency</dd></div>
-          </dl>
-        </article>
       </div>
     </section>
 
     <!-- Institutions (#institutions) -->
     <section id="institutions" class="py-16 px-6 bg-surface border-b border-rule-grey">
       <div class="max-w-[1280px] mx-auto">
-        <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">Participating Organizations</span>
+        <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">05 / Research partners</span>
         <h2 class="font-serif font-normal text-[28px] leading-[34px] text-on-surface mb-6">Institutions</h2>
 
         <!-- Rolling Institution Logos -->
@@ -605,6 +661,7 @@
       function selectRegion(region) {
         regionBtns.forEach(btn => {
           const active = btn.dataset.region === region;
+          btn.setAttribute('aria-pressed', active);
           btn.classList.toggle('border-deep-sky', active);
           btn.classList.toggle('bg-deep-sky/20', active);
           btn.classList.toggle('text-plate-paper', active);
@@ -623,8 +680,16 @@
           }
         });
         filterLabel.textContent = region === 'all'
-          ? 'Showing: All Regions (6 films)'
+          ? `Showing: All Regions (${cards.length} films)`
           : `Showing: ${region} (${visibleCount} ${visibleCount === 1 ? 'film' : 'films'})`;
+        document.querySelectorAll('[data-node]').forEach(node => {
+          node.classList.toggle('is-active', region === 'all' || node.dataset.node === region);
+        });
+        pinBtns.forEach(pin => {
+          const active = pin.dataset.pin === region;
+          pin.classList.toggle('is-active', active);
+          pin.setAttribute('aria-pressed', active);
+        });
         if (firstVisible) inspectCard(firstVisible);
       }
 
@@ -636,15 +701,19 @@
         activeCard = card;
         inspMeta.textContent = card.dataset.meta;
         inspectorVideo.pause();
-        inspectorVideo.removeAttribute('src');
+        inspectorVideo.src = card.dataset.video;
         inspectorVideo.load();
         inspectorVideo.poster = card.dataset.img;
         inspectorVideo.classList.add('etching-filter');
         inspTitle.textContent = card.dataset.title;
         inspTopic.textContent = card.dataset.topic;
         inspDesc.textContent = card.dataset.desc;
+        const visible = cards.filter(item => item.style.display !== 'none');
+        const plateIndex = Math.max(1, visible.indexOf(card) + 1);
+        document.getElementById('inspector-plate').textContent = `PLATE ${String(plateIndex).padStart(2, '0')}/${String(visible.length).padStart(2, '0')}`;
         cards.forEach(c => {
           const on = c === card;
+          c.setAttribute('aria-pressed', on);
           c.classList.toggle('border-deep-sky', on);
           c.classList.toggle('border-rule-grey', !on);
         });
@@ -652,9 +721,6 @@
 
       inspectorPlay.addEventListener('click', () => {
         if (!activeCard) return;
-        if (inspectorVideo.getAttribute('src') !== activeCard.dataset.video) {
-          inspectorVideo.src = activeCard.dataset.video;
-        }
         inspectorVideo.classList.remove('etching-filter');
         inspectorVideo.play().catch(() => {});
       });
@@ -662,40 +728,44 @@
 
       regionBtns.forEach(btn => btn.addEventListener('click', () => selectRegion(btn.dataset.region)));
       pinBtns.forEach(pin => pin.addEventListener('click', () => selectRegion(pin.dataset.pin)));
-      cards.forEach(card => card.addEventListener('click', () => inspectCard(card)));
+      cards.forEach(card => {
+        card.addEventListener('click', () => inspectCard(card));
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            card.click();
+          }
+        });
+      });
+      selectRegion('all');
 
       const heroWatchBtn = document.getElementById('hero-watch-btn');
       const heroVideo = document.getElementById('hero-inline-video');
       if (heroWatchBtn && heroVideo) {
+        const watchLabel = playing => {
+          heroWatchBtn.innerHTML = playing
+            ? '<span aria-hidden="true">Ⅱ</span> Pause video'
+            : '<span aria-hidden="true">▷</span> Watch video';
+        };
+        const cover = document.getElementById('hero-cover');
+        cover.addEventListener('click', () => heroWatchBtn.click());
         heroWatchBtn.addEventListener('click', () => {
-          if (heroVideo.paused) {
-            heroVideo.play().catch(() => {});
-            heroWatchBtn.textContent = 'Ⅱ Pause video';
-          } else {
-            heroVideo.pause();
-            heroWatchBtn.textContent = '▷ Watch video';
-          }
+          cover.hidden = true;
+          heroVideo.controls = true;
+          if (heroVideo.paused) heroVideo.play().catch(() => {});
+          else heroVideo.pause();
         });
-        heroVideo.addEventListener('pause', () => { heroWatchBtn.textContent = '▷ Watch video'; });
-        heroVideo.addEventListener('play', () => { heroWatchBtn.textContent = 'Ⅱ Pause video'; });
+        heroVideo.addEventListener('pause', () => watchLabel(false));
+        heroVideo.addEventListener('play', () => watchLabel(true));
       }
 
-      const taskTabs = [...document.querySelectorAll('.home-task-tab')];
-      const taskPanels = [...document.querySelectorAll('.home-task-panel')];
-      taskTabs.forEach(tab => tab.addEventListener('click', () => {
-        const cat = tab.dataset.taskCat;
-        taskTabs.forEach(t => {
-          const on = t === tab;
-          t.classList.toggle('border-deep-sky', on);
-          t.classList.toggle('bg-deep-sky/20', on);
-          t.classList.toggle('text-plate-paper', on);
-          t.classList.toggle('border-rule-grey', !on);
-          t.classList.toggle('bg-surface', !on);
-          t.classList.toggle('text-on-surface-variant', !on);
-        });
-        taskPanels.forEach(p => p.classList.toggle('hidden', p.dataset.taskPanel !== cat));
-      }));
     })();
+  </script>
+  <script>
+    document.querySelector('a.skip')?.addEventListener('click', () => {
+      const target = document.getElementById('main');
+      if (target) requestAnimationFrame(() => target.focus());
+    });
   </script>
 </body>
 </html>

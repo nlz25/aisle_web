@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from sitegen.context import DIST, PUBLIC
 from sitegen.components.layout import shell
 from sitegen.components.hand import HAND_ATLAS
+from sitegen.components.experiment_board import leaderboard_explorer
 from sitegen.pages.home import home
 from sitegen.pages.leaderboard import leaderboard
 from sitegen.pages.tasks import tasks
@@ -104,6 +105,43 @@ def build_worker_assets(origin, version):
     print(f"Built two contribution workspace pages into {WORKSPACE_OUTPUT}.")
 
 
+def publish_benchflow(dist, workspace_prefix):
+    """Replace the generated brochure pages with the current BenchFlow-4 screens."""
+    source = ROOT / "design/benchflow-4/screens/benchflow-4"
+    names = {
+        "Home.html": "index.html",
+        "Leaderboard.html": "leaderboard.html",
+        "Tasks.html": "tasks.html",
+        "Contribute.html": "contribute.html",
+    }
+    for folder in (ROOT / "public/assets/benchflow", dist / "assets/benchflow"):
+        folder.mkdir(parents=True, exist_ok=True)
+        for image in (ROOT / "design/benchflow-4/images").glob("bf3_*.jpg"):
+            shutil.copy2(image, folder / image.name)
+    for src_name, dest_name in names.items():
+        text = (source / src_name).read_text(encoding="utf-8")
+        # The standalone design previews have fallback content. Publish live score tables.
+        if "<!-- ranking:start -->" in text:
+            before, rest = text.split("<!-- ranking:start -->")
+            _, after = rest.split("<!-- ranking:end -->")
+            text = before + leaderboard_explorer() + after
+            text = re.sub(r"<!-- preview:start -->.*?<!-- preview:end -->", "", text, flags=re.S)
+            text = text.replace("</body>", '<script type="module" src="assets/js/research.js"></script>\n</body>')
+        text = text.replace('href="contributor.html', f'href="{workspace_prefix}contributor.html')
+        text = text.replace("../../dist/assets/", "assets/")
+        text = text.replace("../../images/", "assets/benchflow/")
+        text = text.replace("../../task-cards/", "task-cards/")
+        text = text.replace('href="Home.html"', 'href="index.html"')
+        text = text.replace('href="Leaderboard.html"', 'href="leaderboard.html"')
+        text = text.replace('href="Tasks.html"', 'href="tasks.html"')
+        text = text.replace('href="Contribute.html"', 'href="contribute.html"')
+        text = text.replace(
+            "https://github.com/MasterAI-EAM/ai-scientists-last-exam",
+            "https://github.com/ZiChenWang114514/ai-scientists-last-exam",
+        )
+        (dist / dest_name).write_text(text, encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--worker-assets", action="store_true", help="Build the standalone contribution workspace")
@@ -135,6 +173,7 @@ def main():
         (DIST / filename).write_text(
             shell(filename, title, PAGE_DESCRIPTIONS.get(filename, DESCRIPTION), content, version), encoding="utf-8"
         )
+    publish_benchflow(DIST, workspace_prefix)
     public_urls = ["https://aisle.science/", "https://aisle.science/leaderboard.html", "https://aisle.science/tasks.html", "https://aisle.science/contribute.html"]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in public_urls) + '</urlset>\n')
     (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://aisle.science/sitemap.xml\n")
