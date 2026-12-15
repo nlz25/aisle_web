@@ -5,7 +5,7 @@ from ..components.contact import CONTACT_MAILTO
 
 def contribute(workspace_prefix=""):
     return f'''
-<main id="main" class="wrap contribute">
+<main id="main" tabindex="-1" class="wrap contribute">
   <section class="contribute-hero">
     <p class="contribute-kicker">AISLE · Contribute</p>
     <h1>Contribute an experiment</h1>
@@ -35,7 +35,7 @@ def contribute(workspace_prefix=""):
 
 def workspace_moved(url):
     return f'''
-<main id="main" class="wrap contribute contribute-workspace">
+<main id="main" tabindex="-1" class="wrap contribute contribute-workspace">
   <a href="contribute.html">← Contribute</a>
   <p class="contribute-kicker">AISLE · Contribute</p>
   <h1>Open the contribution workspace</h1>
@@ -46,7 +46,7 @@ def workspace_moved(url):
 
 def contributor(site_prefix=""):
     return f'''
-<main id="main" class="wrap contribute contribute-workspace" data-contribute-view="workspace">
+<main id="main" tabindex="-1" class="wrap contribute contribute-workspace" data-contribute-view="workspace">
   <a href="{site_prefix}contribute.html">← Contribute</a>
   <p class="contribute-kicker">AISLE · Contributor</p>
   <h1>Your workspace</h1>
@@ -93,7 +93,7 @@ def contributor(site_prefix=""):
 
 def contribute_admin():
     return '''
-<main id="main" class="wrap contribute contribute-workspace" data-contribute-view="admin">
+<main id="main" tabindex="-1" class="wrap contribute contribute-workspace" data-contribute-view="admin">
   <a href="contributor.html">← Contributor workspace</a>
   <p class="contribute-kicker">AISLE · Administration</p>
   <h1>Contribution review</h1>

@@ -173,7 +173,9 @@ import { portalCounter } from './counter.js?v=__ASSET_VERSION__';
     if (opening) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       layout();
-      if (focus) enter.focus({ preventScroll: true });
+      const main = document.getElementById('main');
+      if (focus && location.hash === '#main' && main) main.focus({ preventScroll: true });
+      else if (focus) enter.focus({ preventScroll: true });
     } else {
       resetTouch();
       approach(0, true);

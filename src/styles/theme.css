@@ -67,6 +67,23 @@
   --section-tint: 194 174 148;
 }
 
+/* #team is the Contributors heading. The offset clears the sticky header.
+   The page scroll-padding is cleared for this target so the two offsets do not
+   add and leave the stat strip in the gap under the header. */
+#team {
+  scroll-margin-top: 96px;
+}
+
+html:has(#team:target) {
+  scroll-padding-top: 0;
+}
+
+@media (max-width: 780px) {
+  html:has(#team:target) .research-stream > .team {
+    padding-top: 32px;
+  }
+}
+
 .team-grid {display:grid;gap:0;padding:0;margin:0;list-style:none}
 .team-cluster {display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;align-items:center;padding:28px 0;border-top:1px solid #d2b58b44}
 .team-logo {height:84px;padding:12px;background:#e9eae4;border-radius:8px}
@@ -78,20 +95,49 @@
 .team-details p {margin:0;color:var(--muted);font-size:14px;line-height:1.6}
 @media(max-width:780px){.team-cluster{grid-template-columns:1fr;gap:20px}.team-logo{width:160px}.team-names{gap:10px 24px}}
 
-/* Graphite surfaces, cool grey typography and restrained champagne accents. */
+/* AISLE BenchFlow-4. Void black field, plate-paper type, one instrument blue. */
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
-  --paper: #0a0f14;
-  --white: #11181e;
-  --ink: #ecefef;
-  --muted: #9aa9b7;
-  --line: #c9d6e51a;
-  --green: #b7cbdc;
-  --mint: #ffffff07;
-  --blue: #92adcc;
-  --gold: #d2b58b;
-  --surface: #11181e;
+  --paper: #050505;
+  --white: #111111;
+  --ink: #d8d6d0;
+  --muted: #8f8e88;
+  --line: #2b2b2b;
+  --green: #7496ad;
+  --mint: #0a0a0a;
+  --blue: #4f738a;
+  --gold: #d8d6d0;
+  --surface: #111111;
+  --wash: #7496ad;
+  --sans: "DM Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --typeface: var(--sans);
 }
 
 body {
@@ -104,26 +150,28 @@ body {
 }
 
 .site-header {
-  background: #0a0f14eb;
-  border-bottom-color: #ffffff0e;
-  backdrop-filter: blur(16px);
+  background: #050505;
+  border-bottom: 1px solid #2b2b2b;
+  backdrop-filter: none;
 }
 
 .site-header .header-inner {
-  height: 78px;
-  padding-inline: clamp(20px, 3.4vw, 60px);
+  height: 64px;
+  padding-inline: 24px;
 }
 
 .nav-links {
-  gap: 38px;
-  font-size: 16px;
-  font-weight: 400;
-  color: #a7b0b9;
+  gap: 28px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: #8f8e88;
 }
 
 .nav-links a[aria-current=page] {
-  color: var(--ink);
-  text-decoration-color: #c4cdd3;
+  color: #d8d6d0;
+  text-decoration: none;
+  box-shadow: inset 0 -1px 0 #d8d6d0;
 }
 
 .menu-toggle {
@@ -399,7 +447,8 @@ body {
 }
 
 .site-footer {
-  background: linear-gradient(180deg,transparent,#0c1018);
+  background: #0a0a0a;
+  border-top: 1px solid #2b2b2b;
 }
 
 .footer-top .wordmark {
@@ -696,9 +745,25 @@ body {
 .experiment-coverage { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
 .experiment-coverage select { max-width: 100%; padding: 8px; background: #10181f; color: var(--ink); border: 1px solid #a3b5c044; border-radius: 6px; font: inherit; }
 .experiment-table-scroll { border: 1px solid #a3b5c033; border-radius: 16px; background: #10181f; }
-.experiment-table { width: 100%; min-width: 780px; }
+.experiment-table { width: 100%; min-width: 780px; border-collapse: separate; border-spacing: 0; }
 .experiment-table th, .experiment-table td { padding: 18px 16px; }
 .experiment-table tbody th { min-width: 190px; }
+/* Pin the model name while the wide score columns scroll. Separate borders keep sticky cells reliable. */
+.results-table.experiment-table thead th:nth-child(2),
+.results-table.experiment-table tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #10181f;
+  box-shadow: 1px 0 0 var(--line);
+}
+.results-table.experiment-table thead th:nth-child(2) {
+  z-index: 3;
+  background: color-mix(in srgb, #ffffff 1.18%, #10181f);
+}
+.results-table.experiment-table tbody tr:hover th[scope="row"] {
+  background: color-mix(in srgb, #a6c7ff 7.84%, #10181f);
+}
 .experiment-model { display: flex; align-items: center; gap: 12px; }
 .experiment-model img { flex: 0 0 32px; }
 .experiment-model small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 4px; }
@@ -759,7 +824,7 @@ body {
   --task-ochre: #d29137;
 }
 
-.tasks-page .site-header { background: #0c1018e8; }
+.tasks-page .site-header { background: #050505; }
 
 .tasks-page .page-hero {
   display: flex;
@@ -790,11 +855,12 @@ body {
 
 /* Full project name beside the orbital mark. */
 .brand-full-name {
-  font-family: var(--typeface);
-  font-size: clamp(18px, 1.8vw, 24px);
+  font-family: var(--sans);
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.2;
-  color: #e9edf1;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #d8d6d0;
   white-space: nowrap;
 }
 @media (min-width: 781px) and (max-width: 1100px) {
@@ -816,4 +882,126 @@ body {
 @media (min-width: 781px) and (max-width: 1000px) {
   .header-inner .nav-links { gap: 12px; font-size: 15px; }
   .brand-full-name { font-size: 16px; }
+}
+
+/* BenchFlow-4 home. The copperplate hero is the first screen. */
+.bf4-hero {
+  background-color: #080808;
+  background-image:
+    radial-gradient(rgba(216, 214, 208, 0.065) 1px, transparent 0),
+    repeating-linear-gradient(-45deg, rgba(216, 214, 208, 0.022) 0 1px, transparent 1px 7px);
+  background-size: 10px 10px, auto;
+  border-bottom: 1px solid #2b2b2b;
+  padding: 80px 24px 96px;
+}
+.bf4-hero-grid {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.bf4-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: #7496ad;
+  font: 400 12px/18px "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bf4-hero h1 {
+  margin: 0 0 20px;
+  color: #d8d6d0;
+  font: 600 44px/50px "Source Serif 4", Georgia, serif;
+  letter-spacing: -0.6px;
+}
+.bf4-lede, .bf4-banner-copy p {
+  margin: 0 0 32px;
+  max-width: 540px;
+  color: #8f8e88;
+  font: 400 17px/27px "DM Sans", sans-serif;
+}
+.bf4-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
+.bf4-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #d8d6d0;
+  color: #050505;
+  font: 500 14px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+.bf4-pill-ghost {
+  border: 1px solid #2b2b2b;
+  background: #111111;
+  color: #d8d6d0;
+}
+.bf4-hero blockquote {
+  margin: 0;
+  max-width: 580px;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid #4f738a;
+  color: #d8d6d0;
+  font: italic 400 15px/25px "Source Serif 4", Georgia, serif;
+}
+.bf4-cite { margin: 12px 0 0; font: 400 12px/18px "JetBrains Mono", ui-monospace, monospace; }
+.bf4-cite a { color: #8f8e88; }
+.bf4-player { border: 1px solid #2b2b2b; background: #050505; padding: 12px; }
+.bf4-player video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #050505; }
+.bf4-player-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid #2b2b2b;
+  background: #111111;
+}
+.bf4-player-caption span {
+  display: block;
+  color: #7496ad;
+  font: 400 11px/16px "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bf4-player-caption p { margin: 4px 0 0; color: #8f8e88; font: 400 13px/20px "DM Sans", sans-serif; }
+.bf4-player-caption a {
+  flex: none;
+  color: #d8d6d0;
+  border-bottom: 1px solid #4f738a;
+  font: 400 12px/18px "JetBrains Mono", ui-monospace, monospace;
+  text-decoration: none;
+}
+.bf4-banner { position: relative; overflow: hidden; border-bottom: 1px solid #2b2b2b; background: #050505; }
+.bf4-banner img { display: block; width: 100%; height: 380px; object-fit: cover; opacity: 0.85; }
+.bf4-banner-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 24px;
+  background: linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.55) 48%, transparent);
+}
+.bf4-banner-copy h2 {
+  margin: 0 0 12px;
+  max-width: 480px;
+  color: #d8d6d0;
+  font: 400 32px/38px "Source Serif 4", Georgia, serif;
+  letter-spacing: -0.32px;
+}
+@media (max-width: 900px) {
+  .bf4-hero { padding: 48px 20px 64px; }
+  .bf4-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .bf4-hero h1 { font-size: 36px; line-height: 42px; }
+  .bf4-banner img { height: 460px; }
+  .bf4-player-caption { align-items: flex-start; flex-direction: column; }
 }

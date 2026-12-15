@@ -1,57 +1,42 @@
-"""Progressively enhanced entrance; all research content stays server-rendered."""
-
-import json
-import os
-
-from ..context import ROOT, esc
-from .quotation import experiment_quotation
-from .hand import articulated_hand
+"""BenchFlow-4 home: the copperplate hero replaces the globe entrance."""
 
 
 def entrance():
-    endpoint = os.environ.get(
-        "AISLE_COUNTER_ENDPOINT",
-        json.loads((ROOT / "data/counter.json").read_text())["endpoint"],
-    )
-    return f"""<section class="portal" id="entrance" aria-labelledby="portal-title">
-      <div class="portal-atmosphere" aria-hidden="true"></div>
-      <div class="portal-stars" aria-hidden="true"></div>
-      <div class="portal-grain network-grain" aria-hidden="true"></div>
-      <div class="portal-heading wrap">
-        <h1 id="portal-title">AI Scientists' <span class="portal-title-ending">Last Exam</span></h1>
-        <p class="portal-description">AISLE benchmarks AI scientists through real wet-lab experiments and simulations.</p>
-        <div class="portal-actions">
-          <button class="watch-aisle" type="button" aria-haspopup="dialog" aria-controls="aisle-film"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8 4 13.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Watch AISLE</button>
-          <a href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer" aria-label="Read Paper on arXiv (opens in a new tab)">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 1.5h6l4 4v9H3z M9 1.5v4h4 M6 8.5h4 M6 11.5h3"/>
-            </svg>Read Paper
-          </a>
+    return '''<section class="bf4-hero" id="bf4-hero" aria-labelledby="portal-title">
+      <div class="bf4-hero-grid">
+        <div>
+          <p class="bf4-kicker"><img src="assets/brand/aisle-orbital-static.svg" alt="" width="16" height="16">AISLE · Global Scientific Benchmark</p>
+          <h1 id="portal-title">AI Scientists' Last Exam</h1>
+          <p class="bf4-lede">AISLE benchmarks AI scientists through real wet-lab experiments and simulations.</p>
+          <div class="bf4-actions">
+            <button type="button" id="hero-watch-btn" class="bf4-pill">▷ Watch video</button>
+            <a class="bf4-pill bf4-pill-ghost" href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer">See paper ↗</a>
+          </div>
+          <blockquote cite="https://www.gutenberg.org/files/30775/30775-h/30775-h.htm">
+            <p>“We must trust to nothing but facts: These are presented to us by Nature, and cannot deceive. We ought, in every instance, to submit our reasoning to the test of experiment, and never to search for truth but by the natural road of experiment and observation.”</p>
+          </blockquote>
+          <p class="bf4-cite"><a href="https://www.gutenberg.org/files/30775/30775-h/30775-h.htm">— Antoine Lavoisier · 1790</a></p>
         </div>
-        {experiment_quotation()}
-      </div>
-        <div class="portal-globe" data-texture="assets/globe/base/earth-surface.webp" data-texture-hd="assets/globe/earth-surface-hd.webp" data-detail-base="assets/globe/base/earth-detail.webp" data-land-mask="assets/globe/earth-land-mask.webp" data-night="assets/globe/night-tiles/base.webp" data-night-tiles="assets/globe/night-tiles/manifest.json" data-detail="assets/globe/earth-detail-hd.webp">
-          <div class="portal-globe-fallback" aria-hidden="true"></div>
-          <noscript><picture class="portal-globe-static" aria-hidden="true"><source media="(max-width:500px)" srcset="assets/globe/earth-poster-mobile.webp"><img src="assets/globe/earth-poster.webp" alt="" width="1440" height="821"></picture></noscript>
-          <div class="portal-globe-view"></div>
+        <div class="bf4-player">
+          <video id="hero-inline-video" controls playsinline preload="metadata" poster="assets/benchflow/bf3_alchemy_hero.jpg">
+            <source src="assets/experiments/aisle-intro.mp4" type="video/mp4">
+          </video>
+          <div class="bf4-player-caption">
+            <div>
+              <span>Inline Experiment Film · Nature as the Verifier</span>
+              <p>Play directly on the home page or enter the global network below.</p>
+            </div>
+            <a href="#network">Enter #network ↓</a>
+          </div>
         </div>
-      <div class="portal-scene">
-        <div class="portal-limb-glow" aria-hidden="true"></div>
-        <div class="portal-globe-sun" aria-hidden="true"></div>
-        <div class="portal-lens-flare" aria-hidden="true"><span class="portal-lens-ghosts"></span></div>
-        <div class="portal-arm" aria-hidden="true"><div class="portal-hand">{articulated_hand()}</div></div>
-        <a class="portal-enter" href="#network" aria-label="Explore the global research network">
-          <span class="portal-enter-bloom" aria-hidden="true"></span>
-          <span class="portal-enter-halo" aria-hidden="true"></span>
-          <span class="portal-enter-ring" aria-hidden="true"></span>
-          <span class="portal-enter-ring portal-enter-ring-inner" aria-hidden="true"></span>
-          <span class="portal-enter-core" aria-hidden="true"><span class="portal-nucleus"></span></span>
-          <span class="portal-count" data-endpoint="{esc(endpoint)}" role="status" title="Total portal clicks" hidden></span>
-          <span class="portal-tagline">Nature as the Verifier</span>
-        </a>
       </div>
-      <dialog id="aisle-film" class="aisle-film" aria-labelledby="aisle-film-title">
-        <div class="aisle-film-head"><h2 id="aisle-film-title">Watch AISLE</h2><button type="button" class="aisle-film-close" aria-label="Close video">×</button></div>
-        <video controls playsinline preload="none" data-src="assets/experiments/aisle-intro.mp4" aria-label="AISLE introduction video"></video>
-      </dialog>
-    </section>"""
+    </section>
+    <section class="bf4-banner" aria-labelledby="bf4-banner-title">
+      <img src="assets/benchflow/bf3_alchemy_banner.jpg" alt="Dark copperplate intaglio of alchemical charts and a lunar landscape">
+      <div class="bf4-banner-copy">
+        <p class="bf4-kicker">Nature as the Verifier</p>
+        <h2 id="bf4-banner-title">Real wet-lab verification across four continents</h2>
+        <p>Every model trajectory is tested against physical instruments, sealed labels, and reproducible laboratory protocols.</p>
+        <a class="bf4-pill" href="#network">Explore Global Network ↓</a>
+      </div>
+    </section>'''

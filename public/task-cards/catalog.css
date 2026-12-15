@@ -12,7 +12,7 @@
 .catalogue-main :is(.task-map-feature, .catalog-section, .task-card) { scroll-margin-top: 100px; }
 .catalogue-main .task-map-feature .section-heading { display: block; margin: 0 0 16px; }
 .catalogue-main .section-heading .catalog-eyebrow {
-  color: var(--accent);
+  color: var(--wash);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: .14em;
@@ -24,7 +24,10 @@
   font: 500 clamp(23px, 2.5vw, 35px)/1.18 var(--sans);
   letter-spacing: -.025em;
 }
-.catalogue-main #featured-title:focus { outline: none; }
+.catalogue-main #featured-title:focus-visible {
+  outline: 2px solid #7496ad;
+  outline-offset: 3px;
+}
 .catalogue-main .task-map-feature-picker { margin-top: 14px; gap: 8px 12px; color: var(--muted); }
 .catalogue-main .task-map-feature-picker select {
   max-width: 100%;
@@ -70,7 +73,7 @@
   stroke-width: 1.55;
   stroke-linecap: round;
 }
-.catalog-views button span[aria-hidden] { color: var(--accent); font-size: .8em; }
+.catalog-views button span[aria-hidden] { color: var(--wash); font-size: .8em; }
 .catalog-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 21px 0 15px; }
 .task-search {
   display: flex;
@@ -134,14 +137,17 @@
 }
 .catalogue-main .card-content { gap: 8px; padding: 17px 19px 12px; }
 .card-status-row { display: flex; flex-wrap: wrap; gap: 6px 10px; }
-.task-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent); }
+.task-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--wash); }
 .task-status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: none; }
 [data-collection="proposed"] .task-status { color: #e5c78d; }
 [data-collection="psi"] .task-status { color: #c0c6ff; }
-.card-previewing { margin-left: auto; color: var(--accent); font-size: 11px; }
+.card-previewing { margin-left: auto; color: var(--wash); font-size: 11px; }
 .catalogue-main .card-content h3 { font-size: clamp(19px, 1.7vw, 24px); font-weight: 500; line-height: 1.2; }
 .task-title-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.catalogue-main .task-title-link:focus-visible { outline: none; }
+.catalogue-main .task-title-link:focus-visible {
+  outline: 2px solid #7496ad;
+  outline-offset: 3px;
+}
 .catalogue-main .card-content p { margin: 1px 0 5px; color: var(--muted); }
 .task-fact { margin: auto 0 0; padding: 9px 0 0; border-top: 1px solid var(--line); }
 .task-fact dt, .list-fact small { color: var(--muted); font-size: 11px; }
@@ -166,7 +172,7 @@
   padding: 5px 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--wash);
   font-size: 12px;
 }
 .card-preview svg { width: 14px; height: 14px; fill: currentColor; }
@@ -179,7 +185,7 @@
   padding: 17px 22px;
 }
 .catalogue-main .list-row:hover { background: var(--soft); }
-.catalogue-main :is(.list-number, .list-arrow) { color: var(--accent); }
+.catalogue-main :is(.list-number, .list-arrow) { color: var(--wash); }
 .catalogue-main .list-main strong { display: block; color: var(--ink); font-size: 19px; font-weight: 500; }
 .catalogue-main :is(.list-main p, .list-environment) { color: var(--muted); }
 .list-environment { display: block; margin-top: 4px; font-size: 12px; }
@@ -211,3 +217,143 @@
   .catalogue-main .list-fact { grid-column: 2; grid-row: 2; }
   .catalogue-main .list-arrow { grid-column: 3; grid-row: 1; }
 }
+
+/* BenchFlow-4 plates. Squared rules, serif titles, mono assay labels. */
+body[data-page="catalog"] .header {
+  margin: 0;
+  height: 64px;
+  padding: 0 24px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: #050505;
+  box-shadow: none;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+body[data-page="catalog"] .header nav a { color: var(--muted); font-size: 14px; }
+body[data-page="catalog"] .header nav a.active { color: var(--ink); box-shadow: inset 0 -1px 0 var(--ink); }
+.catalog-embedded #app { padding: 40px 0 48px; }
+.catalogue-main { width: min(1280px, calc(100% - 48px)); }
+.catalogue-main .catalog-eyebrow {
+  margin: 0 0 8px;
+  color: var(--wash);
+  font: 400 12px/18px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.catalogue-main .catalog-title,
+.catalogue-main :is(.section-heading h2, .catalog-section h2),
+.catalogue-main .card-content h3,
+.catalogue-main .list-main strong {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.catalogue-main .catalog-title {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.48px;
+}
+.catalogue-main .catalog-intro p { color: var(--muted); font-size: 16px; line-height: 24px; }
+.catalogue-main .task-map-feature {
+  margin: 8px 0 0;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.catalogue-main :is(.section-heading h2, .catalog-section h2) {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 38px;
+  letter-spacing: -0.32px;
+}
+.catalogue-main .task-map-feature-picker select,
+.catalogue-main .task-search,
+.catalog-views button,
+.catalogue-main .task-card,
+.catalogue-main .task-list,
+.catalogue-main .list-row,
+.catalog-empty,
+.catalog-empty button {
+  border-radius: 0;
+  box-shadow: none;
+}
+.catalog-views button {
+  border: 1px solid var(--line);
+  background: #111111;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.catalog-views button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--accent);
+  background: #0a0a0a;
+  color: var(--ink);
+}
+.catalog-views svg { stroke: var(--wash); }
+.catalog-views button span[aria-hidden] { color: var(--wash); }
+.task-search {
+  border: 1px solid var(--line);
+  background: #111111;
+}
+.task-search svg { stroke: var(--wash); }
+.task-search input:focus-visible {
+  outline: 2px solid #7496ad;
+  outline-offset: 3px;
+}
+.task-search:focus-within { border-color: var(--accent); }
+#task-result-count { font-family: var(--mono); letter-spacing: 0.04em; }
+.catalogue-main .task-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: #050505;
+  overflow: hidden;
+}
+.catalogue-main .task-card:is(:hover, .is-previewed) { border-color: var(--accent); }
+.catalogue-main .task-card:hover { transform: none; }
+.card-plate-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #111111;
+  color: var(--muted);
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.04em;
+}
+.card-plate-index span:first-child { color: var(--wash); }
+.catalogue-main .card-content { gap: 8px; padding: 16px; }
+.catalogue-main .card-content h3 { font-size: 17px; line-height: 22px; min-height: 0; }
+.task-question { color: var(--ink); font-size: 13px; line-height: 19px; }
+.catalogue-main .card-content p { color: var(--muted); font-size: 13px; line-height: 19px; }
+.task-status { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.task-status::before { display: none; }
+[data-collection="proposed"] .task-status,
+[data-collection="psi"] .task-status,
+[data-collection="replay"] .task-status { color: var(--wash); }
+.task-fact { border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; }
+.task-fact dt { color: var(--ink); font-weight: 500; }
+.task-fact dd { display: inline; margin: 0; }
+.task-fact dt::after { content: ": "; }
+.catalogue-main .task-tags span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #111111;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.card-footer { border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; }
+.card-preview, .card-detail { color: var(--wash); }
+.catalogue-main .task-list { border-radius: 0; background: #050505; }
+.catalogue-main .list-row:hover { background: #111111; }
+.catalogue-main .small-link { color: var(--ink); border-bottom: 1px solid var(--accent); text-decoration: none; }
+.catalogue-main .small-link:hover { color: var(--wash); }

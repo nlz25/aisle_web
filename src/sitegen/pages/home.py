@@ -78,10 +78,9 @@ def home():
         f'<div class="task-panel task-overview" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}" {"hidden" if i else ""}><div class="task-brief"><span class="badge">{badge}</span><h3>{heading}</h3><p class="task-summary">{summary}</p>{link("Task details", "tasks.html")}</div>{specs(rows)}</div>'
         for i, (k, name, heading, summary, badge, rows) in enumerate(categories)
     )
-    return f"""<main id="main">
+    return f"""<main id="main" tabindex="-1">
     {entrance()}
-    <noscript><style>#research-content[hidden]{{display:block!important}}</style></noscript>
-    <div id="research-content" hidden>
+    <div id="research-content">
     {network_hero()}
     <div class="wrap research-stream">
       <div class="stats">

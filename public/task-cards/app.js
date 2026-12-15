@@ -16,35 +16,45 @@ const taskEntries = [
 ];
 // Catalogue facts describe the task protocol, rather than parameters in its film.
 const catalogueFacts = {
- 'lab-replay': { collection: 'replay', status: 'Experiment replay', environment: 'Measured and simulated runs', label: 'Coverage', value: '6 tasks · 50 runs' },
- colour: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Wet lab + simulation', label: 'Budget', value: '12 scored experiments' },
- constraints: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Simulation', label: 'Safe completion', value: 'ΔE₀₀ ≤ 1 · zero violations' },
- robustness: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Physical experiments', label: 'Resin target', value: '500 ± 10 μL' },
- spectral: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Measured spectra + library queries', label: 'Matching target', value: 'RMSE ≤ 0.100' },
- solid: { collection: 'materials', status: 'Materials benchmark', environment: 'Historical experimental records', label: 'Outputs', value: 'Conductivity, XRD group, grade' },
- 'quantum-dot': { collection: 'proposed', status: 'Proposed task', environment: 'Measured-data replay', label: 'Target', value: 'Fluorescence at 600 nm' },
- 'buchwald-hartwig': { collection: 'proposed', status: 'Proposed task', environment: 'Measured-data replay', label: 'Budget', value: '4 experimental queries' },
- 'zinc-electrolyte': { collection: 'proposed', status: 'Proposed task', environment: 'Simulated laboratory', label: 'Target', value: '≥99% charge recovery over 200 cycles' },
+ 'lab-replay': { collection: 'replay', status: 'Experiment replay', environment: 'Measured and simulated runs', label: 'Coverage', value: '6 tasks · 50 runs', plate: '3D REPLAY', question: 'How does a model’s experiment unfold in the lab?' },
+ colour: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Wet lab + simulation', label: 'Budget', value: '12 scored experiments', plate: 'WORKFLOW', question: 'Can the agent match a target colour using experimental feedback?' },
+ constraints: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Simulation', label: 'Safe completion', value: 'ΔE₀₀ ≤ 1 · zero violations', plate: 'INTERACTIVE 3D', question: 'Can the agent match a colour safely?' },
+ robustness: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Physical experiments', label: 'Resin target', value: '500 ± 10 μL', plate: 'INTERACTIVE 3D', question: 'Can the agent recover when the lab changes?' },
+ spectral: { collection: 'benchmark', status: 'AISLE benchmark', environment: 'Measured spectra + library queries', label: 'Matching target', value: 'RMSE ≤ 0.100', plate: 'INTERACTIVE 3D', question: 'Can the agent infer the hidden transition?' },
+ solid: { collection: 'materials', status: 'Materials benchmark', environment: 'Historical experimental records', label: 'Outputs', value: 'Conductivity, XRD group, grade', plate: 'INTERACTIVE 3D', question: 'Can a model predict solid electrolyte performance?' },
+ 'quantum-dot': { collection: 'proposed', status: 'Proposed task', environment: 'Measured-data replay', label: 'Target', value: 'Fluorescence at 600 nm', plate: 'WORKFLOW VIDEO', question: 'Which formulation gives the strongest fluorescence at 600 nm?' },
+ 'buchwald-hartwig': { collection: 'proposed', status: 'Proposed task', environment: 'Measured-data replay', label: 'Budget', value: '4 experimental queries', plate: 'WORKFLOW VIDEO', question: 'Can a model find conditions for a successful C–N coupling within four experiments?' },
+ 'zinc-electrolyte': { collection: 'proposed', status: 'Proposed task', environment: 'Simulated laboratory', label: 'Target', value: '≥99% charge recovery over 200 cycles', plate: '3D REPLAY' },
 };
 taskEntries.forEach((task, index) => Object.assign(task, catalogueFacts[task.id], { number: String(index + 1).padStart(2, '0') }));
 // Filter after numbering so archived task links and detail pages stay intact.
 const visibleTaskIds = new Set(['zinc-electrolyte', 'lab-replay']);
 const catalogueTasks = taskEntries.filter(task => visibleTaskIds.has(task.id));
 const defaultFeature = catalogueTasks[0];
+function catalogueStateWindow() {
+ if (!embedded) return window;
+ try { if (window.parent.location.origin === location.origin) return window.parent; } catch {}
+ return window;
+}
+const featureFrom = params => catalogueTasks.find(task => task.id === params.get('task'))?.id ?? defaultFeature.id;
+function initialFeaturedTask() {
+ return catalogueTasks.find(task => task.id === featureFrom(new URL(catalogueStateWindow().location.href).searchParams)) ?? defaultFeature;
+}
 const header = '<header class="header wrap"><a class="brand" href="../index.html" aria-label="AISLE home"><img class="brand-logo" src="../assets/brand/aisle-logo-white.svg" alt="AISLE logo" width="1226" height="222"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a class="active" href="../tasks.html#task-cards" aria-current="page">Tasks</a><a href="../leaderboard.html">Leaderboard</a></nav></header>';
 const footer = '';
 function taskFeatureMarkup() {
- const options = catalogueTasks.map(task => `<option value="${task.id}" data-href="${task.href}" data-number="${task.number}"${task === defaultFeature ? ' selected' : ''}>${task.title}</option>`).join('');
+ const featured = initialFeaturedTask();
+ const options = catalogueTasks.map(task => `<option value="${task.id}" data-href="${task.href}" data-number="${task.number}"${task.id === featured.id ? ' selected' : ''}>${task.title}</option>`).join('');
  return `<section class="task-map-feature" id="featured-case" aria-labelledby="featured-title">
    <div class="section-heading">
-     <p class="catalog-eyebrow">Featured case <span aria-hidden="true">·</span> <span data-feature-number>Task ${defaultFeature.number}</span></p>
-     <h2 id="featured-title" data-feature-heading>${defaultFeature.title}</h2>
+     <p class="catalog-eyebrow">Featured case <span aria-hidden="true">·</span> <span data-feature-number>Task ${featured.number}</span></p>
+     <h2 id="featured-title" data-feature-heading>${featured.title}</h2>
    </div>
    <div data-feature-map></div>
    <div class="task-map-feature-picker">
      <label for="feature-task">Explore a workflow</label>
      <select id="feature-task" data-map-chooser>${options}</select>
-     <a class="small-link" data-feature-detail href="${defaultFeature.href}">View task details <span aria-hidden="true">↗</span></a>
+     <a class="small-link" data-feature-detail href="${featured.href}">View task details <span aria-hidden="true">↗</span></a>
    </div>
  </section>`;
 }
@@ -61,14 +71,15 @@ function renderCardArt(task) {
 
 function renderCards() {
  return catalogueTasks.map(task => `<article class="task-card" id="task-${task.id}" data-task-entry="${task.id}" data-collection="${task.collection}" aria-labelledby="title-${task.id}">
-   <div class="card-art">${renderCardArt(task)}<span class="card-number">TASK ${task.number}</span></div>
+   <div class="card-plate-index"><span>TASK ${task.number}</span><span>${task.plate || task.media}</span></div>
    <div class="card-content">
      <div class="card-status-row"><span class="task-status">${task.status}</span><span class="card-previewing" hidden>In preview</span></div>
      <div class="card-title-row"><h3 id="title-${task.id}"><a class="task-title-link" href="${task.href}">${task.title}</a></h3></div>
+     ${task.question ? `<p class="task-question">${task.question}</p>` : ''}
      <p>${task.description}</p>
      <dl class="task-fact"><dt>${task.label}</dt><dd>${task.value}</dd></dl>
      ${taskTags(task)}
-     <div class="card-footer"><button type="button" class="card-preview" data-preview-task="${task.id}" aria-label="Preview ${task.title} workflow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5z"/></svg>Preview workflow</button><span class="card-detail" aria-hidden="true">View task ↗</span></div>
+     <div class="card-footer"><button type="button" class="card-preview" data-preview-task="${task.id}" aria-label="Preview workflow: ${task.title.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"><span aria-hidden="true">▷</span> Preview workflow</button><span class="card-detail" aria-hidden="true">View task ↗</span></div>
    </div>
  </article>`).join('');
 }
@@ -84,7 +95,7 @@ function renderTaskList() {
 
 const catalog = `<main class="wrap catalogue-main">
  <section class="catalog-intro" aria-labelledby="catalog-title">
-   <div><h1 id="catalog-title" class="catalog-title">Scientific Tasks</h1><p>Explore how AI agents plan experiments, interpret observations, and revise decisions.</p></div>
+   <div><p class="catalog-eyebrow">AISLE · Benchmark Suite</p><h1 id="catalog-title" class="catalog-title">Scientific Tasks</h1><p>Explore how AI agents plan experiments, interpret observations, and revise decisions.</p></div>
  </section>
  ${taskFeatureMarkup()}
  <section class="catalog-section" id="task-library" aria-labelledby="all-card-title">
@@ -161,13 +172,12 @@ if(document.body.dataset.page==='catalog'){
  document.addEventListener('visibilitychange',syncCover);
  reducedMotion.addEventListener('change',syncCover);
  // Embedded and standalone catalogues share the same bookmarkable browsing state.
- let stateWindow=window;
- if(embedded){try{if(window.parent.location.origin===location.origin)stateWindow=window.parent;}catch{}}
+ let stateWindow=catalogueStateWindow();
  const initial=new URL(stateWindow.location.href).searchParams;
- const featureFrom=params=>catalogueTasks.find(task=>task.id===params.get('task'))?.id??defaultFeature.id;
  let selected=featureFrom(initial);
  let view='';
  chooser.value=selected;
+ for (const option of chooser.options) option.selected = option.value === selected;
  search.value=(initial.get('q')||'').slice(0,160);
  const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[–—-]/g,' ');
  const searchable=new Map(catalogueTasks.map(task=>[task.id,normalize([task.title,task.description,...task.tags,task.status,task.environment,task.label,task.value].join(' '))]));
@@ -251,4 +261,17 @@ if(document.body.dataset.page==='catalog'){
  switchView(initialView(initial),false);
  filterTasks(false);
  markPreview();
+ // The featured map listens for change, and its first paint can run after this
+ // script. Re-apply the URL task once that listener exists so select, map, and
+ // preview agree on first load, including when task is absent (zinc).
+ const initialFeature=selected;
+ const publishFeaturedTask=()=>{
+  selected=initialFeature;
+  for(const option of chooser.options)option.selected=option.value===initialFeature;
+  chooser.value=initialFeature;
+  chooser.dispatchEvent(new Event('change'));
+  markPreview();
+ };
+ if(document.readyState==='complete')publishFeaturedTask();
+ else document.addEventListener('DOMContentLoaded',()=>queueMicrotask(publishFeaturedTask),{once:true});
 }
