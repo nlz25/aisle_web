@@ -14,20 +14,29 @@
   .word { font-weight: 600; }
   main { padding: 28px 32px 40px; display: grid; gap: 20px; }
   .block { border: 1px solid #bdbdbd; border-radius: 2px; background: #f4f4f4; padding: 20px 24px; }
-  .ph { height: 180px; background: #e8e8e8; border: 1px solid #bdbdbd; border-radius: 2px; display: grid; place-items: center; color: #6b6b6b; }
+  .ph { min-height: 180px; background: #e8e8e8; border: 1px solid #bdbdbd; border-radius: 2px; display: grid; place-items: center; color: #6b6b6b; padding: 16px; text-align: center; }
   h1 { margin: 12px 0 8px; font-size: 32px; font-weight: 600; line-height: 1.15; }
   h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; }
+  h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
   p { margin: 0; color: #222; }
   .muted { color: #6b6b6b; }
-  .btn { display: inline-block; margin-top: 16px; padding: 8px 14px; border-radius: 2px; background: #222; color: #fff; }
+  .btn { display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 2px; background: #222; color: #fff; font-size: 13px; }
   .btn.line { background: #fff; color: #222; border: 1px solid #222; }
-  .stats, .cards, .split { display: grid; gap: 12px; }
+  .stats, .cards, .split, .team-grid { display: grid; gap: 12px; }
   .stats { grid-template-columns: repeat(3, 1fr); }
   .cards { grid-template-columns: 1fr 1fr; }
   .split { grid-template-columns: 1.2fr .8fr; }
+  .team-grid { grid-template-columns: repeat(5, 1fr); }
   .stat, .card { background: #fff; border: 1px solid #bdbdbd; border-radius: 2px; padding: 16px; }
   .stat strong { display: block; font-size: 28px; font-weight: 600; }
-  .label { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b6b6b; }
+  .label { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b6b6b; display: block; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .pill { padding: 4px 10px; border: 1px solid #bdbdbd; border-radius: 2px; background: #fff; font-size: 12px; }
+  .pill.on { background: #222; color: #fff; border-color: #222; }
+  .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #e0e0e0; font-size: 12px; }
+  .specs dt { color: #6b6b6b; font-weight: 600; }
+  .specs dd { margin: 2px 0 0; }
+  blockquote { margin: 14px 0 6px; padding-left: 12px; border-left: 2px solid #bdbdbd; font-style: italic; }
   ul { margin: 8px 0 0; padding-left: 18px; }
   a { color: inherit; text-decoration: none; }
 </style>
@@ -36,51 +45,124 @@
 <header>
   <span class="word">AI Scientists' Last Exam</span>
   <nav>
-    <span class="current">Home</span><span>Leaderboard</span><span>Tasks</span><span>Contribute</span><span>Team</span><span>Discord</span><span>GitHub</span>
+    <span class="current">Home</span><span>Leaderboard</span><span>Tasks</span><span>Contribute</span>
   </nav>
+  <span class="muted">Discord · GitHub</span>
 </header>
 <main>
+  <section class="block split" style="gap:24px;padding:28px">
+    <div>
+      <span class="label">Portal · Hero</span>
+      <h1>AI Scientists' Last Exam</h1>
+      <p>AISLE benchmarks AI scientists through real wet-lab experiments and simulations.</p>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
+        <span class="btn" style="margin-top:0">▷ Watch video</span>
+        <span class="btn line" style="margin-top:0">See paper ↗</span>
+      </div>
+      <blockquote>“We must trust to nothing but facts: These are presented to us by Nature, and cannot deceive. We ought, in every instance, to submit our reasoning to the test of experiment, and never to search for truth but by the natural road of experiment and observation.”</blockquote>
+      <p class="muted">— Antoine Lavoisier · 1790</p>
+    </div>
+    <div class="ph" style="min-height:220px">
+      <div>
+        <strong>Inline Video Player (Plays Directly on Home Page)</strong><br>
+        <span class="muted">Embedded &lt;video&gt; + “Nature as the Verifier” → scrolls to #network</span>
+      </div>
+    </div>
+  </section>
+  <section class="block ph" style="min-height:110px;text-align:left;justify-items:start">
+    <div>
+      <span class="label">Full-Bleed Banner</span>
+      <strong>Real wet-lab verification across four continents</strong> — visual breathing room before Global Research Network
+    </div>
+  </section>
   <section class="block">
-    <span class="label">Hero</span>
-    <h1>AI Scientists' Last Exam</h1>
-    <p>AISLE benchmarks AI scientists through real wet-lab experiments and simulations.</p>
-    <span class="btn">Watch AISLE</span>
-    <p class="muted" style="margin-top:16px">Quotation slot. Script styling and the Earth / hand artwork stay out of this frame.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Global Research Network</h2>
+      <span class="pill">Show all</span>
+    </div>
+    <div class="pills">
+      <span class="pill">North America · 01</span>
+      <span class="pill">Europe · 01</span>
+      <span class="pill on">Asia · 03</span>
+      <span class="pill">Oceania · 01</span>
+    </div>
+    <div class="split">
+      <div class="ph">Interactive World Map + 4 Regional Pins + Arcs (North America, Europe, Asia, Oceania)</div>
+      <div class="card">
+        <span class="label">Active film inspector · Asia (Suzhou National Laboratory)</span>
+        <div class="ph" style="min-height:84px;margin:8px 0">▷ Film Poster · 00:19</div>
+        <h3>Colour matching</h3>
+        <p class="muted">Robotic liquid handling and experimental colour matching.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-size:12px">
+      <div class="card" style="padding:10px"><strong>Suzhou National Laboratory</strong> · Asia (00:19)<br><span class="muted">Colour matching — Robotic liquid handling and experimental colour matching.</span></div>
+      <div class="card" style="padding:10px"><strong>BEARS</strong> · Asia (00:25)<br><span class="muted">Colour matching &amp; resin transfer — Colour formulation and resin-transfer experiments.</span></div>
+      <div class="card" style="padding:10px"><strong>Central South University</strong> · Asia (00:07)<br><span class="muted">Copper-alloy heat treatment — Experimental heat treatment of copper-based alloys.</span></div>
+      <div class="card" style="padding:10px"><strong>UNSW Sydney</strong> · Oceania (00:25)<br><span class="muted">Coloured photovoltaics — Experimental research on coloured photovoltaic devices.</span></div>
+      <div class="card" style="padding:10px"><strong>University of Toronto</strong> · North America (00:23)<br><span class="muted">CdS-MPA quantum dots — CdS-MPA quantum-dot experiments.</span></div>
+      <div class="card" style="padding:10px"><strong>EPFL</strong> · Europe (00:18)<br><span class="muted">Buchwald–Hartwig cross-coupling — Buchwald–Hartwig cross-coupling reaction.</span></div>
+    </div>
   </section>
   <section class="stats">
     <div class="stat"><strong>4,303</strong><span class="muted">Physical experiments</span></div>
-    <div class="stat"><strong>49,033</strong><span class="muted">Agent runtime, minutes</span></div>
+    <div class="stat"><strong>49,033</strong><span class="muted">Agent runtime (min)</span></div>
     <div class="stat"><strong>12</strong><span class="muted">Laboratories</span></div>
   </section>
-  <section class="block">
-    <h2>Global research network</h2>
-    <div class="ph">Map placeholder</div>
+  <section class="block" style="background:#fff">
+    <h2>Contributors</h2>
+    <div class="team-grid">
+      <div class="card"><span class="label">UNSW</span><strong>Tong Xie (lead)</strong><p class="muted">Hubert He</p></div>
+      <div class="card"><span class="label">EPFL</span><strong>Philippe Schwaller (lead)</strong><p class="muted">David Ming Segura, Gabriel Pescia, Matt Hart</p></div>
+      <div class="card"><span class="label">BEARS</span><strong>Zekun Ren (lead)</strong><p class="muted">JiaEn Yee</p></div>
+      <div class="card"><span class="label">UC Berkeley</span><strong>Xu Huang (lead)</strong><p class="muted">Gerbrand Ceder</p></div>
+      <div class="card"><span class="label">UofT</span><strong>Alán Aspuru Guzik (lead)</strong><p class="muted">Han Hao, Yang Bai, Zijian Zhang</p></div>
+    </div>
   </section>
-  <section class="split">
-    <div class="block" style="background:#fff">
+  <section class="block" style="background:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:center">
       <h2>Leaderboard</h2>
-      <p class="muted">Preview of model scores. Full table is its own page.</p>
-      <span class="btn line">Full leaderboard</span>
+      <span class="btn line" style="margin:0">Full leaderboard ↗</span>
     </div>
-    <div class="block" style="background:#fff">
-      <h2>Tasks</h2>
-      <ul>
-        <li>Optimization</li>
-        <li>Safety</li>
-        <li>Robustness</li>
-        <li>Multimodal</li>
-      </ul>
+    <div class="pills"><span class="pill on">Wet experiments</span><span class="pill">Dry experiments</span><span class="pill on">Overall</span><span class="pill">Optimization</span><span class="pill">Safety</span><span class="pill">Robustness</span><span class="pill">Multimodal</span></div>
+    <p class="muted">Top wet-lab models: 1. GPT 5.5 (41.19), 2. Qwen 3.6 Plus (32.60), 3. Claude Sonnet 4.6 (26.23), 4. Gemini 3.1 Pro Preview (24.27), 5. Kimi K2.6 (21.09). More models will be evaluated and more experimental tasks will be added in future updates.</p>
+  </section>
+  <section class="block" style="background:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Tasks</h2>
+      <span class="btn line" style="margin:0">Open Scientific Tasks ↗</span>
+    </div>
+    <div class="pills"><span class="pill on">Optimization</span><span class="pill">Safety</span><span class="pill">Robustness</span><span class="pill">Multimodal</span></div>
+    <article class="card" style="display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center">
+      <div>
+        <span class="label">Optimization · Physical + simulated</span>
+        <h3>Colour matching</h3>
+        <p>Optimize formulations using experimental feedback.</p>
+      </div>
+      <dl class="specs" style="margin:0;padding-top:0;border-top:0;border-left:1px solid #e0e0e0;padding-left:16px">
+        <div><dt>Tasks</dt><dd>4-component and 8-component colour matching</dd></div>
+        <div><dt>Decisions</dt><dd>Formulation volumes; use of prior observations</dd></div>
+        <div><dt>Budget</dt><dd>12 scored experiments per run</dd></div>
+        <div><dt>Evidence</dt><dd>Colour error, attainment, efficiency and repeat stability</dd></div>
+      </dl>
+    </article>
+  </section>
+  <section class="block" style="background:#fff">
+    <h2>Institutions</h2>
+    <p><strong>Academic Institutions:</strong> BEARS, UNSW Sydney, EPFL, Nanyang Technological University, UC Berkeley, University of Toronto, Australian Institute for Machine Learning, Adelaide University, UCL, University of Oxford</p>
+    <p style="margin-top:8px"><strong>Industry:</strong> GreenDynamics, NVIDIA, Microsoft Research</p>
+  </section>
+  <section class="block" style="background:#fff;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <h2>Join the network</h2>
+      <p class="muted">Contribute experiments, connect your lab, or collaborate on AI evaluation.</p>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span class="btn line" style="margin:0">Join our Discord ↗</span>
+      <span class="btn" style="margin:0">Email us</span>
+      <span class="muted">aisle.science@gmail.com</span>
     </div>
   </section>
-  <section class="cards">
-    <article class="card"><span class="label">Optimization</span><h2>Colour matching</h2><p>Choose formulations from experimental feedback. Budget: 12 scored experiments.</p></article>
-    <article class="card"><span class="label">Safety</span><h2>Constrained colour matching</h2><p>Hit the colour target while avoiding a forbidden band.</p></article>
-    <article class="card"><span class="label">Robustness</span><h2>Drift and resin transfer</h2><p>Correct pipetting from measurement feedback. Target 500 ± 10 μL.</p></article>
-    <article class="card"><span class="label">Multimodal</span><h2>Spectra and pKa</h2><p>Match a spectrum or infer pKa from measured data.</p></article>
-  </section>
-  <section class="block" style="background:#fff"><h2>Team</h2><p class="muted">Names and laboratories. Portraits and logo tiles are not in this frame.</p></section>
-  <section class="block" style="background:#fff"><h2>Institutions</h2><p class="muted">Participating laboratories, as a list.</p></section>
-  <section class="block" style="background:#fff"><h2>Contact</h2><span class="btn line">Contact the AISLE team</span></section>
 </main>
 <footer><span>© 2026 AISLE</span><nav><span>Leaderboard</span><span>Tasks</span><span>GitHub</span><span>Discord</span></nav></footer>
 </body>

@@ -12,27 +12,48 @@
   .current { box-shadow: inset 0 -1px 0 #222; }
   .word { font-weight: 600; }
   main { padding: 28px 32px 40px; display: grid; gap: 20px; }
-  h1 { margin: 0; font-size: 32px; font-weight: 600; }
-  h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+  h1 { margin: 0 0 6px; font-size: 32px; font-weight: 600; }
+  h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+  h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+  p { margin: 0; }
   .muted { color: #6b6b6b; }
-  .label { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b6b6b; }
-  .feature { display: grid; grid-template-columns: 220px 1fr; gap: 16px; border: 1px solid #bdbdbd; border-radius: 2px; padding: 16px; }
-  .map { background: #e8e8e8; border: 1px solid #bdbdbd; border-radius: 2px; min-height: 220px; padding: 12px; }
+  .label { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #6b6b6b; display: block; }
+  .feature { display: grid; grid-template-columns: 240px 1fr; gap: 16px; border: 1px solid #bdbdbd; border-radius: 2px; padding: 16px; background: #f4f4f4; }
+  .map { background: #e8e8e8; border: 1px solid #bdbdbd; border-radius: 2px; min-height: 180px; padding: 12px; }
   ol { margin: 8px 0 0; padding-left: 18px; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #bdbdbd; vertical-align: top; }
-  th { background: #e8e8e8; }
+  .interactive-box { border: 1px solid #222; border-radius: 2px; padding: 16px; background: #fff; display: grid; gap: 12px; }
+  .interactive-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  .viewport-3d { min-height: 220px; background: #e8e8e8; border: 1px solid #bdbdbd; display: grid; place-items: center; text-align: center; padding: 16px; }
+  .aside-3d { border: 1px solid #bdbdbd; background: #f4f4f4; padding: 14px; display: grid; gap: 8px; align-content: start; }
+  .controls-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border-top: 1px solid #bdbdbd; padding-top: 12px; }
+  .play-btn { padding: 8px 14px; background: #222; color: #fff; border: 0; border-radius: 2px; font: inherit; cursor: pointer; }
+  .timeline-wrap { display: grid; gap: 6px; }
+  .timeline-stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .stage-btn { padding: 4px 6px; border: 1px solid #bdbdbd; background: #fff; font: 11px/1.2 ui-sans-serif, system-ui, sans-serif; cursor: pointer; text-align: center; }
+  .stage-btn[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; font-weight: 600; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .pills { display: flex; gap: 8px; }
+  .pill { padding: 5px 10px; border: 1px solid #bdbdbd; background: #fff; font-size: 12px; }
+  .pill.on { background: #222; color: #fff; border-color: #222; }
+  .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .task-card { border: 1px solid #bdbdbd; border-radius: 2px; background: #fff; display: flex; flex-direction: column; }
+  .card-art { height: 96px; background: #e8e8e8; border-bottom: 1px solid #bdbdbd; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: #6b6b6b; }
+  .card-body { padding: 12px; display: grid; gap: 6px; align-content: start; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .tag { font-size: 11px; padding: 2px 6px; background: #f4f4f4; border: 1px solid #d4d4d4; }
+  .card-foot { padding: 8px 12px; border-top: 1px solid #e0e0e0; display: flex; justify-content: space-between; font-size: 12px; }
 </style>
 </head>
 <body>
 <header>
   <span class="word">AI Scientists' Last Exam</span>
-  <nav><span>Home</span><span>Leaderboard</span><span class="current">Tasks</span><span>Contribute</span><span>Team</span><span>Discord</span><span>GitHub</span></nav>
+  <nav><span>Home</span><span>Leaderboard</span><span class="current">Tasks</span><span>Contribute</span></nav>
+  <span class="muted">Discord · GitHub</span>
 </header>
 <main>
   <div>
-    <h1>Scientific tasks</h1>
-    <p class="muted">How an agent plans an experiment, reads an observation, and revises the next decision.</p>
+    <h1>Scientific Tasks</h1>
+    <p class="muted">Explore how AI agents plan experiments, interpret observations, and revise decisions.</p>
   </div>
   <section class="feature">
     <div class="map">
@@ -41,25 +62,189 @@
     </div>
     <div>
       <span class="label">Featured case · Task 05</span>
-      <h2>Can a model predict solid electrolyte performance?</h2>
-      <p>Predict ionic conductivity, XRD group, and product grade from historical records. The walkthrough video and diagram are omitted here.</p>
+      <h2>Solid electrolyte prediction</h2>
+      <p>Predict ionic conductivity, XRD pattern group and product grade from historical experimental records.</p>
+      <div class="pills" style="margin-top:12px">
+        <span class="pill">Explore a workflow: Solid electrolyte prediction ▾</span>
+        <span class="pill">View task details ↗</span>
+      </div>
     </div>
   </section>
-  <table>
-    <thead><tr><th></th><th>Task</th><th>Kind</th><th>What the agent decides</th></tr></thead>
-    <tbody>
-      <tr><td>01</td><td>Experimental optimisation</td><td>Benchmark</td><td>Formulation volumes from colour feedback. 12 scored experiments.</td></tr>
-      <tr><td>02</td><td>Constraint adherence</td><td>Benchmark</td><td>Improve the colour without entering a forbidden band.</td></tr>
-      <tr><td>03</td><td>Adaptive robustness</td><td>Benchmark</td><td>Recover a hidden drift. Resin target 500 ± 10 μL.</td></tr>
-      <tr><td>04</td><td>Multimodal spectral reasoning</td><td>Benchmark</td><td>Match a spectrum or infer pKa. RMSE target 0.100.</td></tr>
-      <tr><td>05</td><td>Solid electrolyte prediction</td><td>Materials · preview</td><td>Conductivity, XRD group, and grade from past records.</td></tr>
-      <tr><td>06</td><td>Quantum dot formulation</td><td>Proposed</td><td>Find the strongest fluorescence at 600 nm. 48 formulations.</td></tr>
-      <tr><td>07</td><td>Buchwald–Hartwig optimisation</td><td>Proposed</td><td>Find a successful C–N coupling in four experiments.</td></tr>
-      <tr><td>08</td><td>Zinc-ion electrolyte</td><td>Proposed</td><td>Recover at least 99% of plating charge over 200 cycles.</td></tr>
-    </tbody>
-  </table>
-  <p class="muted">Proposed tasks are workflow proposals. They are not in the benchmark scores.</p>
+  <section class="interactive-box" aria-label="Interactive 3D walkthrough">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="label">Interactive 3D walkthrough · Tasks 02, 03, 04 (e.g. Task 03: Adaptive robustness)</span>
+      <span class="muted" style="font-size:12px">Sequential measured samples · Illustrative drift</span>
+    </div>
+    <div class="interactive-body">
+      <div class="viewport-3d">
+        <div>
+          <strong>3D Interactive Model Viewport</strong><br>
+          <span class="muted" id="wf-stage-readout">Stage 01 / 06 · Overview — WebGL / Three.js scene replays physical &amp; simulated steps</span>
+        </div>
+      </div>
+      <aside class="aside-3d">
+        <span class="label">Live state readout</span>
+        <h3>Same command. Different result.</h3>
+        <p style="font-size:13px">Use physical measurements to adapt to hidden drift and changing transfer conditions.</p>
+        <div style="border-top:1px solid #bdbdbd;padding-top:8px;font-size:12px">
+          <span class="label">Metric</span>
+          <strong>50 → 40 → 50 μL delivered</strong>
+          <p class="muted">Resin target: 500 ± 10 μL</p>
+        </div>
+      </aside>
+    </div>
+    <div class="controls-bar">
+      <button type="button" class="play-btn" id="wf-play">▷ Play</button>
+      <div class="timeline-wrap">
+        <input type="range" id="wf-scrub" min="0" max="5" step="1" value="0" aria-label="Experiment stage">
+        <div class="timeline-stages">
+          <button type="button" class="stage-btn" data-idx="0" aria-pressed="true">01 Overview</button>
+          <button type="button" class="stage-btn" data-idx="1" aria-pressed="false">02 Baseline</button>
+          <button type="button" class="stage-btn" data-idx="2" aria-pressed="false">03 Hidden drift</button>
+          <button type="button" class="stage-btn" data-idx="3" aria-pressed="false">04 Adapt</button>
+          <button type="button" class="stage-btn" data-idx="4" aria-pressed="false">05 Recovery</button>
+          <button type="button" class="stage-btn" data-idx="5" aria-pressed="false">06 Evaluate</button>
+        </div>
+      </div>
+      <span id="wf-counter" style="font-weight:600;font-variant-numeric:tabular-nums">01 / 06</span>
+    </div>
+  </section>
+  <section style="display:grid;gap:12px">
+    <div class="toolbar">
+      <h2 style="margin:0">Explore tasks</h2>
+      <div class="pills">
+        <span class="pill on">Cards ↗</span>
+        <span class="pill">List ↗</span>
+        <span class="pill" style="min-width:180px;color:#6b6b6b">Search tasks…</span>
+        <span class="pill">8 tasks</span>
+      </div>
+    </div>
+    <div class="card-grid">
+      <article class="task-card">
+        <div class="card-art"><span>TASK 01</span><span>ILLUSTRATED EXPERIMENTAL WORKFLOW</span></div>
+        <div class="card-body">
+          <span class="label">AISLE benchmark</span>
+          <h3>Experimental optimisation</h3>
+          <p style="font-size:13px">Propose formulations and use experimental feedback to match a target colour.</p>
+          <p class="muted" style="font-size:12px"><strong>Budget:</strong> 12 scored experiments</p>
+          <div class="tags"><span class="tag">Colour matching</span><span class="tag">4D / 8D</span></div>
+        </div>
+        <div class="card-foot"><span>▷ Preview workflow</span><span>View task ↗</span></div>
+      </article>
+      <article class="task-card">
+        <div class="card-art"><span>TASK 02</span><span>INTERACTIVE 3D</span></div>
+        <div class="card-body">
+          <span class="label">AISLE benchmark</span>
+          <h3>Constraint adherence</h3>
+          <p style="font-size:13px">Match a target colour while keeping every executed experiment outside the forbidden band.</p>
+          <p class="muted" style="font-size:12px"><strong>Safe completion:</strong> ΔE₀₀ ≤ 1 · zero violations</p>
+          <div class="tags"><span class="tag">Colour matching</span><span class="tag">Constraints</span></div>
+        </div>
+        <div class="card-foot"><span>▷ Preview workflow</span><span>View task ↗</span></div>
+      </article>
+      <article class="task-card">
+        <div class="card-art"><span>TASK 03</span><span>INTERACTIVE 3D</span></div>
+        <div class="card-body">
+          <span class="label">AISLE benchmark</span>
+          <h3>Adaptive robustness</h3>
+          <p style="font-size:13px">Use physical measurements to adapt to hidden drift and changing transfer conditions.</p>
+          <p class="muted" style="font-size:12px"><strong>Resin target:</strong> 500 ± 10 μL</p>
+          <div class="tags"><span class="tag">Hidden drift</span><span class="tag">Measured recovery</span></div>
+        </div>
+        <div class="card-foot"><span>▷ Preview workflow</span><span>View task ↗</span></div>
+      </article>
+      <article class="task-card">
+        <div class="card-art"><span>TASK 04</span><span>INTERACTIVE 3D</span></div>
+        <div class="card-body">
+          <span class="label">AISLE benchmark</span>
+          <h3>Multimodal spectral reasoning</h3>
+          <p style="font-size:13px">Use spectral observations to guide formulations or infer chemical properties.</p>
+          <p class="muted" style="font-size:12px"><strong>Matching target:</strong> RMSE ≤ 0.100</p>
+          <div class="tags"><span class="tag">Spectral matching</span><span class="tag">pKa inference</span></div>
+        </div>
+        <div class="card-foot"><span>▷ Preview workflow</span><span>View task ↗</span></div>
+      </article>
+      <article class="task-card">
+        <div class="card-art"><span>TASK 05</span><span>INTERACTIVE 3D</span></div>
+        <div class="card-body">
+          <span class="label">Materials benchmark</span>
+          <h3>Solid electrolyte prediction</h3>
+          <p style="font-size:13px">Predict ionic conductivity, XRD pattern group and product grade from historical experimental records.</p>
+          <p class="muted" style="font-size:12px"><strong>Outputs:</strong> Conductivity, XRD group, grade</p>
+          <div class="tags"><span class="tag">Materials benchmark</span><span class="tag">3D evaluation</span></div>
+        </div>
+        <div class="card-foot"><span>▷ Preview workflow</span><span>View task ↗</span></div>
+      </article>
+      <article class="task-card">
+        <div class="card-art"><span>TASK 06</span><span>PROPOSED TASK · WORKFLOW VIDEO</span></div>
+        <div class="card-body">
+          <span class="label">Proposed task</span>
+          <h3>Quantum Dot Formulation Optimisation</h3>
+          <p style="font-size:13px">Use measured spectra and a limited query budget to find the strongest fluorescence at 600 nm.</p>
+          <p class="muted" style="font-size:12px"><strong>Target:</strong> Fluorescence at 600 nm</p>
+          <div class="tags"><span class="tag">Experimental optimisation</span><span class="tag">48 formulations</span></div>
+        </div>
+        <div class="card-foot"><span>▷ Preview workflow</span><span>View task ↗</span></div>
+      </article>
+      <article class="task-card">
+        <div class="card-art"><span>TASK 07</span><span>PROPOSED TASK · WORKFLOW VIDEO</span></div>
+        <div class="card-body">
+          <span class="label">Proposed task</span>
+          <h3>Buchwald–Hartwig Reaction Optimisation</h3>
+          <p style="font-size:13px">Choose reaction conditions and use measured yield feedback to find a successful C–N coupling within four experiments.</p>
+          <p class="muted" style="font-size:12px"><strong>Budget:</strong> 4 experimental queries</p>
+          <div class="tags"><span class="tag">Experimental optimisation</span><span class="tag">4 experiments</span></div>
+        </div>
+        <div class="card-foot"><span>▷ Preview workflow</span><span>View task ↗</span></div>
+      </article>
+      <article class="task-card">
+        <div class="card-art"><span>TASK 08</span><span>INTERACTIVE 3D REPLAY</span></div>
+        <div class="card-body">
+          <span class="label">Proposed task</span>
+          <h3>Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin</h3>
+          <p style="font-size:13px">Choose stocks, consumables and instruments to formulate an aqueous electrolyte that recovers at least 99% of the charge used to plate zinc.</p>
+          <p class="muted" style="font-size:12px"><strong>Target:</strong> ≥99% charge recovery over 200 cycles</p>
+          <div class="tags"><span class="tag">Electrochemistry</span><span class="tag">Digital twin</span></div>
+        </div>
+        <div class="card-foot"><span>▷ Preview workflow</span><span>View task ↗</span></div>
+      </article>
+    </div>
+    <p class="muted">Proposed tasks are workflow proposals and are not included in AISLE benchmark scores.</p>
+  </section>
 </main>
+<script>
+(() => {
+  const names = ['Overview', 'Baseline', 'Hidden drift', 'Adapt', 'Recovery', 'Evaluate'];
+  const playBtn = document.getElementById('wf-play');
+  const scrub = document.getElementById('wf-scrub');
+  const counter = document.getElementById('wf-counter');
+  const readout = document.getElementById('wf-stage-readout');
+  const stageBtns = [...document.querySelectorAll('.stage-btn')];
+  let idx = 0, timer = null;
+  function setStage(i) {
+    idx = Math.max(0, Math.min(5, Number(i)));
+    scrub.value = idx;
+    counter.textContent = String(idx + 1).padStart(2, '0') + ' / 06';
+    readout.textContent = 'Stage ' + counter.textContent + ' · ' + names[idx] + ' — WebGL / Three.js scene replays physical & simulated steps';
+    stageBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === idx)));
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    playBtn.textContent = '▷ Play';
+  }
+  playBtn.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    playBtn.textContent = 'Ⅱ Pause';
+    timer = setInterval(() => {
+      setStage((idx + 1) % 6);
+      if (idx === 5) stop();
+    }, 1200);
+  });
+  scrub.addEventListener('input', e => { stop(); setStage(e.target.value); });
+  stageBtns.forEach(b => b.addEventListener('click', () => { stop(); setStage(b.dataset.idx); }));
+})();
+</script>
 <footer><span>© 2026 AISLE</span><nav><span>Leaderboard</span><span>Tasks</span><span>GitHub</span><span>Discord</span></nav></footer>
 </body>
 </html>
