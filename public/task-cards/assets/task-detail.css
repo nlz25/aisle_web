@@ -182,7 +182,7 @@ body.task-detail-page {
   scroll-margin-top: 80px;
 }
 .task-brand { display: inline-flex; align-items: center; gap: 12px; color: #d8d6d0; }
-.task-brand img { width: 28px; height: 28px; }
+.task-brand img { width: clamp(48px, 10vw, 80px); height: auto; }
 .task-brand span { font: 500 15px/1 "DM Sans", sans-serif; letter-spacing: -0.01em; }
 .task-site-header nav a { color: #aaa9a4; font-size: 14px; }
 .task-site-header nav a[aria-current] { color: #d8d6d0; box-shadow: none; }

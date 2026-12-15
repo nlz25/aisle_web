@@ -171,7 +171,7 @@
   :is(.catalogue-main, .task-detail-main) .task-map-seek { flex-basis: auto; }
 }
 
-body[data-page="catalog"] .header .brand-logo { width:28px; height:28px }
+body[data-page="catalog"] .header .brand-logo { width: clamp(48px, 10vw, 80px); height: auto; }
 body[data-page="catalog"] .header nav a { display:inline-flex }
 @media (max-width:480px) {
   body[data-page="catalog"] .header { gap:6px; padding:0 4px }
