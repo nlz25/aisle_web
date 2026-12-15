@@ -4,7 +4,7 @@ import json
 from ..context import DATA, esc
 from .hand import HAND_ATLAS
 
-DISCORD_URL = "https://discord.gg/zrSabnv58"
+DISCORD_URL = "https://discord.gg/SacfUdeyYq"
 
 GITHUB_URL = "https://github.com/ZiChenWang114514/ai-scientists-last-exam"
 
