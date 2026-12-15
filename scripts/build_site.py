@@ -22,7 +22,7 @@ from sitegen.pages.contribute import contribute, contributor, contribute_admin, 
 DESCRIPTION = "AISLE (AI Scientists' Last Exam) benchmarks AI scientists through real wet-lab experiments and simulations. Explore tasks, scores and the leaderboard."
 PAGE_DESCRIPTIONS = {
     "leaderboard.html": "Compare AI scientists on AISLE's wet- and dry-experiment leaderboards, covering optimization, safety, robustness and multimodal reasoning.",
-    "tasks.html": "Explore AISLE benchmark tasks and scoring: colour matching, safety constraints, pipetting robustness, pKa inference and spectrum matching.",
+    "tasks.html": "Explore zinc-ion electrolyte formulation in a digital twin and replay AISLE experiments in a 3D lab.",
     "contribute.html": "Contribute experiments and connect your laboratory to AISLE, the AI Scientists' Last Exam benchmark for scientific agents.",
 }
 WORKSPACE_OUTPUT = ROOT / "services/contribute/.wrangler/workspace"

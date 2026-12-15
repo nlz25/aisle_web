@@ -20,7 +20,14 @@ def entrance():
       <div class="portal-heading wrap">
         <h1 id="portal-title">AI Scientists' <span class="portal-title-ending">Last Exam</span></h1>
         <p class="portal-description">AISLE benchmarks AI scientists through real wet-lab experiments and simulations.</p>
-        <button class="watch-aisle" type="button" aria-haspopup="dialog" aria-controls="aisle-film"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8 4 13.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Watch AISLE</button>
+        <div class="portal-actions">
+          <button class="watch-aisle" type="button" aria-haspopup="dialog" aria-controls="aisle-film"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8 4 13.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Watch AISLE</button>
+          <a href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer" aria-label="Read Paper on arXiv (opens in a new tab)">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 1.5h6l4 4v9H3z M9 1.5v4h4 M6 8.5h4 M6 11.5h3"/>
+            </svg>Read Paper
+          </a>
+        </div>
         {experiment_quotation()}
       </div>
         <div class="portal-globe" data-texture="assets/globe/base/earth-surface.webp" data-texture-hd="assets/globe/earth-surface-hd.webp" data-detail-base="assets/globe/base/earth-detail.webp" data-land-mask="assets/globe/earth-land-mask.webp" data-night="assets/globe/night-tiles/base.webp" data-night-tiles="assets/globe/night-tiles/manifest.json" data-detail="assets/globe/earth-detail-hd.webp">
