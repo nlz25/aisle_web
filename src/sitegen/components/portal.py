@@ -19,7 +19,7 @@ def entrance():
         </div>
         <div class="bf4-player">
           <video id="hero-inline-video" controls playsinline preload="metadata" poster="assets/benchflow/bf3_alchemy_hero.jpg">
-            <source src="assets/experiments/aisle-intro.mp4" type="video/mp4">
+            <source src="assets/experiments/aisle-intro.mp4?v=5520858942d6" type="video/mp4">
           </video>
           <div class="bf4-player-caption">
             <div>
