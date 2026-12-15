@@ -25,11 +25,11 @@ IMAGE_ASSETS = {
     },
     **{
         f"institutions/{name}.png": ((384, 192), 86)
-        for name in ["BEARS", "EPFL", "GreenDynamics", "NTU", "SZU", "UCBerkeley", "UNSW", "UofT"]
+        for name in ["BEARS", "EPFL", "GreenDynamics", "NTU", "UCBerkeley", "UNSW", "UofT"]
     },
     **{
         f"experiments/{name}.jpg": (None, 86)
-        for name in ["bears", "suzhou", "unsw"]
+        for name in ["bears", "colour-matching", "unsw"]
     },
 }
 FONT_ASSETS = [f"dm-sans-{weight}.ttf" for weight in [400, 500, 600, 700]]

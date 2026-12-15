@@ -60,7 +60,7 @@ python scripts/build_night_tiles.py  # night imagery pyramid from the preserved 
 
 `optimize_assets.py` lists the supported source files explicitly. Add or remove
 recipes when changing delivery assets; archived fonts, artwork and institutions
-are excluded. Source Serif 4, the supplied Suzhou logo, the brand SVG, fallback
+are excluded. Source Serif 4, the brand SVG, fallback
 posters, films and license files are preserved directly rather than recreated
 by that script. Retired font licenses remain with their originals.
 

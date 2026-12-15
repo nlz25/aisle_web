@@ -8,7 +8,7 @@ MODES = {'wet': 'Wet experiments', 'dry': 'Dry experiments'}
 CATEGORIES = {'all': ['optimization', 'safety', 'robustness', 'multimodal'],
               'wet': ['optimization', 'robustness', 'multimodal'],
               'dry': ['optimization', 'safety']}
-LABELS = {**category_names(), 'suzhou4d': 'Platform A 4D', 'singapore4d': 'Platform B 4D',
+LABELS = {**category_names(), 'platform_a_4d': 'Platform A 4D', 'singapore4d': 'Platform B 4D',
           'real8d': 'Platform A 8D', 'optimization_dry': 'Sim-4D',
           'drift': 'Hidden drift', 'resin': 'Resin transfer', 'pka': 'pKa', 'spectrum': 'Spectrum matching'}
 
@@ -35,7 +35,7 @@ def ranking(mode, category='overall', coverage='full'):
 
 def breakdown(mode, category):
     if category == 'optimization':
-        return (['suzhou4d', 'singapore4d', 'real8d'] if mode != 'dry' else []) + (['optimization_dry'] if mode != 'wet' else [])
+        return (['platform_a_4d', 'singapore4d', 'real8d'] if mode != 'dry' else []) + (['optimization_dry'] if mode != 'wet' else [])
     return {'robustness': ['drift', 'resin'], 'multimodal': ['pka', 'spectrum']}.get(category, [])
 
 

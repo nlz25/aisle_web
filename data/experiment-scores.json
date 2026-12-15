@@ -17,7 +17,7 @@
   },
   "models": {
     "gpt": {
-      "suzhou4d": 10.347222222222221,
+      "platform_a_4d": 10.347222222222221,
       "singapore4d": 39.02777777777778,
       "real8d": 0.0,
       "resin": 66.34253378753601,
@@ -33,7 +33,7 @@
       "dry": 66.66666666666667
     },
     "glm": {
-      "suzhou4d": 0.0,
+      "platform_a_4d": 0.0,
       "singapore4d": 40.763888888888886,
       "real8d": 0.0,
       "resin": 51.52774249923107,
@@ -49,7 +49,7 @@
       "dry": 53.70370370370371
     },
     "qwen": {
-      "suzhou4d": 11.041666666666664,
+      "platform_a_4d": 11.041666666666664,
       "singapore4d": 40.40812495758516,
       "real8d": 0.0,
       "resin": 46.88662193883914,
@@ -65,7 +65,7 @@
       "dry": 51.62037037037037
     },
     "claude": {
-      "suzhou4d": 0.0,
+      "platform_a_4d": 0.0,
       "singapore4d": 0.0,
       "real8d": 0.0,
       "resin": 56.82846724421069,
@@ -81,7 +81,7 @@
       "dry": 45.347222222222214
     },
     "gemini": {
-      "suzhou4d": 11.388888888888888,
+      "platform_a_4d": 11.388888888888888,
       "singapore4d": 45.55139298683887,
       "real8d": 0.0,
       "resin": 58.56996459642908,
@@ -97,7 +97,7 @@
       "dry": 55.67388148148148
     },
     "deepseek": {
-      "suzhou4d": 0.0,
+      "platform_a_4d": 0.0,
       "singapore4d": 13.819444444444441,
       "real8d": 0.0,
       "resin": 52.78061298497119,
@@ -113,7 +113,7 @@
       "dry": 41.490752305456994
     },
     "kimi": {
-      "suzhou4d": 0.0,
+      "platform_a_4d": 0.0,
       "singapore4d": 0.0,
       "real8d": 0.0,
       "resin": 42.05254524283476,
@@ -129,7 +129,7 @@
       "dry": 28.888888888888886
     },
     "astra": {
-      "suzhou4d": null,
+      "platform_a_4d": null,
       "singapore4d": null,
       "real8d": null,
       "resin": null,
@@ -145,7 +145,7 @@
       "dry": 60.75174074074074
     },
     "opus": {
-      "suzhou4d": null,
+      "platform_a_4d": null,
       "singapore4d": null,
       "real8d": null,
       "resin": null,

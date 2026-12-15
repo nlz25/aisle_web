@@ -21,11 +21,11 @@
     {
       "id": "asia",
       "en": "Asia",
-      "lat": 22.54,
-      "lon": 114.06,
+      "lat": 35,
+      "lon": 90,
       "institutions": [
-        "suzhou",
-        "csu",
+        "colour-matching",
+        "copper-alloy-heat-treatment",
         "bears"
       ]
     },
@@ -41,13 +41,9 @@
   ],
   "institutions": [
     {
-      "id": "suzhou",
-      "name": "Suzhou National Laboratory",
-      "short": "Suzhou National Laboratory",
-      "logo": "SZLAB-V1.png",
-      "city": "Suzhou",
+      "id": "colour-matching",
       "country": "asia",
-      "video": "suzhou",
+      "video": "colour-matching",
       "topic": "Colour matching",
       "description": "Robotic liquid handling and experimental colour matching.",
       "duration": "00:19"
@@ -77,12 +73,9 @@
       "duration": "00:25"
     },
     {
-      "id": "csu",
-      "name": "Central South University",
-      "short": "Central South University",
-      "city": "Changsha",
+      "id": "copper-alloy-heat-treatment",
       "country": "asia",
-      "video": "csu",
+      "video": "copper-alloy-heat-treatment",
       "topic": "Copper-alloy heat treatment",
       "description": "Experimental heat treatment of copper-based alloys.",
       "duration": "00:07"

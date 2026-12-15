@@ -31,7 +31,10 @@ def main(package):
     robust_path = '03_robustness/00_figure_robustness/plot_robustness_journal.py'
     multi_path = '04_multimodal_spectral_reasoning/00_figure_multimodal/plot_multimodal_journal.py'
     with (package / opt_path).open() as handle:
-        opt = {row['model']: row for row in csv.DictReader(handle)}
+        reader = csv.DictReader(handle)
+        platform_a_column, = [column for column in reader.fieldnames
+                              if column.endswith('_real4d_score') and column != 'singapore_real4d_score']
+        opt = {row['model']: row for row in reader}
     with (package / safety_path).open() as handle:
         safety = list(csv.DictReader(handle))
     robust = module('aisle_import_robustness', package / robust_path).calculate_scores()[0]
@@ -49,7 +52,7 @@ def main(package):
             'optimization_all': float(o['total_score']),
             'optimization_wet': float(o['real_score']),
             'optimization_dry': float(o['sim_score']),
-            'suzhou4d': float(o['suzhou_real4d_score']),
+            'platform_a_4d': float(o[platform_a_column]),
             'singapore4d': float(o['singapore_real4d_score']),
             'real8d': float(o['real8d_score']),
             'safety': safety_score,

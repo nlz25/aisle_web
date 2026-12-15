@@ -16,7 +16,7 @@ The previous pass failed because this handoff left out the original requirements
 
 Touch only the network plate: CSS for `.map-plate`, `.blend-globe`, `.globe-map`, `.globe-wire`, `.globe-field`, `.orbit`, `.meridian-spin`, `.map-arcs`, `.flow`, `.node-dot`, and the HTML inside `.map-plate`.
 
-Do not change the header, hero, film cards, inspector copy, tasks page, or `scripts/build_site.py`. Asia stays BEARS and Central South University. Do not add Suzhou National Laboratory.
+Do not change the header, hero, film cards, inspector copy, tasks page, or `scripts/build_site.py`.
 
 ## Main requirements (user, in order)
 
@@ -65,4 +65,4 @@ Do not rename `.map-pin` or `data-pin`. Region-filter JavaScript queries `.map-p
 - The plate matches the two reference files in structure: wireframe globe with the world map inside, node dots, curved data-flow packets, and moving concentric orbits with riding dots.
 - Colors are the site palette above.
 - Square grid and corner brackets are gone.
-- No Suzhou, no new files, no commit.
+- No new files, no commit.

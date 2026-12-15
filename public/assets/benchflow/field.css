@@ -11,7 +11,7 @@ body .intaglio-field {
   background: radial-gradient(ellipse at 80% 0,#7496ad0d,transparent 55%),
               radial-gradient(#7496ad19 .75px,transparent 1px) 0 0/9px 9px #070809;
 }
-body > header nav a { display:flex; align-items:center; min-height:42px }
+body > header nav a { font-size:18px; display:flex; align-items:center; min-height:42px }
 body > header nav a[aria-current] { border:0; padding:0; color:var(--paper) }
 body > header nav a[aria-current]::before {
   content:""; width:6px; height:6px; margin-right:7px; border-radius:50%; background:var(--slate);
@@ -85,7 +85,8 @@ body .page-intro { align-self:center; max-width:650px }
   body > header, body > footer, #main.intaglio-field, #main > section:not(.lab-banner) { padding-inline:16px }
   body > header > div:last-child { gap:10px; height:58px }
   body > header > div > div:last-child { display:none }
-  body > header nav[aria-label] { gap:clamp(9px,3vw,18px); font-size:13px }
+  body > header nav[aria-label] { gap:clamp(6px,2vw,14px); overflow-x:auto }
+  body > header nav a { font-size:16px }
   body > footer nav { gap:14px }
   body > footer > div { flex-direction:column; align-items:flex-start }
   #main.intaglio-field, #main > section:not(.lab-banner) { padding-block:44px }
@@ -188,3 +189,12 @@ button.field-view[aria-pressed=true] { cursor:zoom-out }
   @keyframes sight-rotate { to { transform:translate(-50%,-50%) rotate(360deg) } }
 }
 @media(prefers-reduced-motion:reduce) { .field-lens { transition:none } }
+
+@media (min-width:768px) and (max-width:959px) {
+  body > header > div > a:first-child span { display:none }
+}
+@media (max-width:560px) {
+  body > header > div:last-child { height:auto; flex-wrap:wrap; gap:0 }
+  body > header nav[aria-label] { flex:1 0 100%; flex-wrap:wrap; justify-content:space-between; column-gap:6px }
+  body > header nav a { min-height:40px }
+}
