@@ -104,7 +104,7 @@ body.task-detail-page {
   --paper: #111111;
   --muted: #8f8e88;
   --line: #2b2b2b;
-  --blue: #4f738a;
+  --blue: #7496ad;
   --accent: #7496ad;
   --ochre: #d8d6d0;
   --soft: #0a0a0a;
@@ -164,7 +164,8 @@ body.task-detail-page {
   --ink: #d8d6d0;
   --muted: #8f8e88;
   --line: #2b2b2b;
-  --accent: #4f738a;
+  --accent: #7496ad;
+  --blue: #7496ad;
   --soft: #0a0a0a;
   background: #050505;
   color: #d8d6d0;
@@ -183,8 +184,12 @@ body.task-detail-page {
 .task-brand { display: inline-flex; align-items: center; gap: 12px; color: #d8d6d0; }
 .task-brand img { width: 28px; height: 28px; }
 .task-brand span { font: 500 15px/1 "DM Sans", sans-serif; letter-spacing: -0.01em; }
-.task-site-header nav a { color: #8f8e88; font-size: 14px; }
-.task-site-header nav a[aria-current] { color: #d8d6d0; box-shadow: inset 0 -1px 0 #d8d6d0; }
+.task-site-header nav a { color: #aaa9a4; font-size: 14px; }
+.task-site-header nav a[aria-current] { color: #d8d6d0; box-shadow: none; }
+.task-site-header nav a[aria-current]::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #7496ad;
+}
 .task-detail-main :is(.detail-title, .qd-hero h1, #task-title) {
   font-family: "Source Serif 4", Georgia, serif;
   font-weight: 600;
@@ -194,8 +199,9 @@ body.task-detail-page {
 .task-detail-label, .task-detail-main .task-detail-label { color: #7496ad; }
 
 @media (max-width: 650px) {
-  .task-site-header { flex-direction: column; align-items: start; justify-content: center; padding: 13px 15px; gap: 8px; }
-  .task-site-header nav { gap: 3px 15px; }
+  .task-site-header { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 14px; gap: 8px; min-height: 58px; }
+  .task-brand span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .task-site-header nav { gap: 3px clamp(8px, 3vw, 15px); }
   .task-site-header nav a { font-size: 13px; }
   .task-detail-page .task-detail-main,
   .task-detail-page .site-footer { width: calc(100% - 30px); }

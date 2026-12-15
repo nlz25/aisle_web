@@ -23,7 +23,8 @@
   --ink: #d8d6d0;
   --muted: #8f8e88;
   --line: #2b2b2b;
-  --accent: #4f738a;
+  --accent: #7496ad;
+  --blue: #7496ad;
   --wash: #7496ad;
   --paper: #111111;
   --soft: #0a0a0a;
@@ -39,7 +40,7 @@
 
 :is(.catalogue-main, .task-detail-main) :is(button, a, select, input):focus-visible,
 :is(.catalogue-main, .task-detail-main) #featured-title:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #7496ad;
   outline-offset: 3px;
 }
 
@@ -168,4 +169,12 @@
   :is(.catalogue-main, .task-detail-main) .task-map-player:fullscreen { grid-template-rows: minmax(0, 1fr) auto auto; }
   :is(.catalogue-main, .task-detail-main) .task-map-controls { flex-wrap: nowrap; padding-top: 3px; gap: 5px; }
   :is(.catalogue-main, .task-detail-main) .task-map-seek { flex-basis: auto; }
+}
+
+body[data-page="catalog"] .header .brand-logo { width:28px; height:28px }
+body[data-page="catalog"] .header nav a { display:inline-flex }
+@media (max-width:480px) {
+  body[data-page="catalog"] .header { gap:6px; padding:0 4px }
+  body[data-page="catalog"] .header nav { gap:9px }
+  body[data-page="catalog"] .header nav a { font-size:12px }
 }

@@ -40,7 +40,7 @@ const featureFrom = params => catalogueTasks.find(task => task.id === params.get
 function initialFeaturedTask() {
  return catalogueTasks.find(task => task.id === featureFrom(new URL(catalogueStateWindow().location.href).searchParams)) ?? defaultFeature;
 }
-const header = '<header class="header wrap"><a class="brand" href="../index.html" aria-label="AISLE home"><img class="brand-logo" src="../assets/brand/aisle-logo-white.svg" alt="AISLE logo" width="1226" height="222"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a class="active" href="../tasks.html#task-cards" aria-current="page">Tasks</a><a href="../leaderboard.html">Leaderboard</a></nav></header>';
+const header = '<header class="header wrap"><a class="brand" href="../index.html"><img class="brand-logo" src="../assets/brand/aisle-orbital.svg" alt="AI Scientists\' Last Exam" width="28" height="28"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../leaderboard.html">Leaderboard</a><a class="active" href="../tasks.html#task-cards" aria-current="page">Tasks</a><a href="../contribute.html">Contribute</a></nav></header>';
 const footer = '';
 function taskFeatureMarkup() {
  const featured = initialFeaturedTask();

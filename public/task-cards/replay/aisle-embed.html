@@ -737,6 +737,31 @@ main {
   html:lang(en) nav button { padding-inline: 3px; font-size: 10.5px; }
 }
 
+/* Keep measured colours and the 3D scene independent of the player controls. */
+@font-face { font-family:"DM Sans"; src:url(../../assets/fonts/dm-sans-400.woff2) }
+:root {
+  --ink:#d8d6d0; --accent:#8daec2; --muted:#aaa9a4; --edge:#354550;
+  background:#050505; font-family:"DM Sans",system-ui,sans-serif; color-scheme:dark;
+}
+body, button, select, nav, #status, #trace, #shortcuts #summary, #openDecisions { border-radius:0 }
+main { background:radial-gradient(ellipse at 50% 45%,#26343e,#0b1015) }
+header, footer, #loading, #stepHead, .traceHeader, #trace { background:#0c1013 }
+nav, #status, select, #selectors select, #shortcuts #summary, #openDecisions {
+  color:var(--ink); border-color:var(--edge); background:#101519f7; box-shadow:none;
+}
+#task, #roundNav, #roundNav #roundLabel, #eventList time, #eventList small,
+#recipe > div, .traceHeader button[aria-pressed=true], #outcome, #optical .ink { color:var(--accent) }
+#eventList button, #explanation, #proposal, #byline { color:var(--ink) }
+#rationale, #eventList button:hover, #openDecisions:hover, #shortcuts #summary:hover,
+select:hover, button:hover, #followLabel:has(input:checked) {
+  background:#1b2933; border-color:var(--edge); color:var(--paper,#d8d6d0);
+}
+#eventList button[aria-current=step], nav button[aria-pressed=true], #play { background:#4f738a; color:white }
+#play:hover { background:#6388a0 }
+#eventList button[aria-current=step] time { color:white }
+#chart text, #optical text { fill:#b1c3cf }
+#chart, #optical { color:var(--muted) }
+.ledgerSheet { color:#152643; color-scheme:light }
 </style>
 <body>
 <header>

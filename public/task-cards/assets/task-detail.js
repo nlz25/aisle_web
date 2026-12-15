@@ -7,10 +7,10 @@
   const tasks = plate ? '../screens/benchflow-4/Tasks.html' : '../tasks.html';
   const contribute = plate ? '../screens/benchflow-4/Contribute.html' : '../contribute.html';
   const logo = plate ? '../dist/assets/brand/aisle-orbital.svg' : '../assets/brand/aisle-orbital.svg';
-  main.id = 'task-detail-content';
+  main.id = 'main';
   main.tabIndex = -1;
   document.body.insertAdjacentHTML('afterbegin', `
-    <a class="task-skip" href="#task-detail-content">Skip to content</a>
+    <a class="task-skip" href="#main">Skip to content</a>
     <header class="task-site-header">
       <a class="task-brand" href="${home}">
         <img src="${logo}" alt="" width="28" height="28">
@@ -26,4 +26,18 @@
   if (plate) {
     document.querySelectorAll('a[href*="tasks.html"]').forEach(link => { link.href = tasks; });
   }
+  const back = main.querySelector('.back-link');
+  const params = new URLSearchParams(location.search);
+  const view = params.get('view');
+  if (back && ['cards', 'list'].includes(view)) {
+    const url = new URL(tasks, location.href);
+    url.searchParams.set('view', view);
+    if (params.get('q')) url.searchParams.set('q', params.get('q'));
+    url.hash = new URL(back.href).hash || 'task-cards';
+    back.href = url.href;
+    back.textContent = view === 'cards' ? '← Back to task cards' : '← Back to task list';
+  }
+  document.querySelector('.task-skip')?.addEventListener('click', () => {
+    requestAnimationFrame(() => main.focus());
+  });
 })();

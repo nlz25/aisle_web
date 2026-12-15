@@ -39,6 +39,7 @@ class Page(HTMLParser):
             "src",
             "poster",
             "data-src",
+            "data-replay",
             "data-texture",
             "data-texture-hd",
             "data-night-tiles",
@@ -100,6 +101,18 @@ for path, page in pages.items():
             errors.append(f"{path.name}: invalid model profile {model_id}/{cohort}")
     if path.name in {"index.html", "leaderboard.html"} and path.read_text().count("data-ranking-panel ") != 7:
         errors.append(f"{path}: expected 7 wet/dry category views")
+
+# Keep the preview catalogue aligned with the two published detail pages.
+catalogue = (ROOT / "tasks.html").read_text()
+homepage = (ROOT / "index.html").read_text()
+active_tasks = ["zinc-electrolyte", "lab-replay"]
+if re.findall(r'<article [^>]*data-task="([^"]+)"', catalogue) != active_tasks:
+    errors.append("Expected only Task 08 and Task 09 in the public catalogue")
+for task in active_tasks:
+    detail = (ROOT / "task-cards" / (task + ".html")).read_text()
+    title = re.search(r"<h1[^>]*>([^<]+)</h1>", detail)
+    if not title or any(title.group(1) not in surface for surface in (homepage, catalogue)):
+        errors.append(f"Task title missing or inconsistent: {task}")
 
 if len(models) != 9:
     errors.append("Current cohort must have nine models")
