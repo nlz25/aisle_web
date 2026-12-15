@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Tasks — AISLE · BenchFlow-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#050505',
+            'surface-dim': '#0a0a0a',
+            'surface-card': '#111111',
+            'plate-paper': '#d8d6d0',
+            'on-surface': '#d8d6d0',
+            'on-surface-variant': '#8f8e88',
+            'rule-grey': '#2b2b2b',
+            'warm-ink': '#1c1b1a',
+            'void-black': '#050505',
+            'deep-sky': '#4f738a',
+            'instrument-teal': '#4f738a',
+            'sky-wash': '#7496ad',
+            'ash': '#8f8e88',
+            'fog': '#6e6d68'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'Arial', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { margin: 0; background: #050505; color: #d8d6d0; -webkit-font-smoothing: antialiased; }
+    .intaglio-field {
+      background-color: #080808;
+      background-image:
+        radial-gradient(rgba(216, 214, 208, 0.065) 1px, transparent 0),
+        repeating-linear-gradient(-45deg, rgba(216, 214, 208, 0.022) 0px, rgba(216, 214, 208, 0.022) 1px, transparent 1px, transparent 7px);
+      background-size: 10px 10px, auto;
+    }
+    #bf-scene, #bf-film { display: block; width: 100%; height: 480px; background: #050505; border: 0; }
+    #bf-scene[hidden], #bf-film[hidden] { display: none !important; }
+    .task-card.is-open { border-color: #4f738a; }
+    .etching-filter { filter: grayscale(35%) contrast(1.06); }
+  </style>
+</head>
+<body class="font-sans text-[16px] leading-[24px] bg-surface text-on-surface min-h-screen flex flex-col">
+  <header class="w-full bg-surface border-b border-rule-grey px-6 sticky top-0 z-40">
+    <div class="max-w-[1280px] mx-auto h-16 flex items-center justify-between gap-4">
+      <a href="Home.html" class="flex items-center gap-3 text-on-surface no-underline shrink-0">
+        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="AISLE Orbital Logo" class="w-7 h-7 block">
+        <span class="font-sans font-medium text-[15px] tracking-[-0.01em] text-on-surface hidden sm:inline">AI Scientists' Last Exam</span>
+      </a>
+      <nav class="flex items-center gap-4 md:gap-7 text-[13px] md:text-[14px] font-medium min-w-0" aria-label="Primary">
+        <a href="Home.html" class="text-on-surface-variant hover:text-on-surface no-underline whitespace-nowrap">Home</a>
+        <a href="Leaderboard.html" class="text-on-surface-variant hover:text-on-surface no-underline whitespace-nowrap">Leaderboard</a>
+        <a href="Tasks.html" class="text-on-surface border-b border-on-surface pb-0.5 no-underline whitespace-nowrap" aria-current="page">Tasks</a>
+        <a href="Contribute.html" class="text-on-surface-variant hover:text-on-surface no-underline whitespace-nowrap">Contribute</a>
+      </nav>
+      <div class="flex items-center gap-1 shrink-0">
+        <a href="https://discord.gg/zrSabnv58" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.107 13.107 0 0 0-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+        <a href="https://github.com/MasterAI-EAM/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 intaglio-field py-14 px-6">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-[640px]">
+          <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">AISLE · Benchmark Suite</span>
+          <h1 class="font-serif font-semibold text-[32px] leading-[38px] tracking-[-0.48px] text-on-surface mb-2">Scientific Tasks</h1>
+          <p class="font-sans text-[16px] leading-[24px] text-on-surface-variant">
+            Explore how AI agents plan experiments, interpret observations, and revise decisions.
+          </p>
+        </div>
+        <pre aria-hidden="true" class="hidden md:block font-mono text-[11px] leading-[14px] text-[#3a3936] select-none pointer-events-none">
+   /\
+  /  \   SAL · SULFUR · AZOTH
+ /____\  [  CRYSTAL  LATTICE  ]</pre>
+      </div>
+
+      <!-- Featured Case: Task 05 -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start border-t border-b border-rule-grey py-10 mb-10">
+        <div class="md:col-span-4 border border-rule-grey p-2 bg-surface">
+          <img src="../../images/bf3_alchemy_crystal.jpg" alt="Dark copperplate intaglio etching of an alchemical crystal lattice and alembic with a muted slate spectrometer trace" class="w-full aspect-square object-cover bg-surface block etching-filter">
+        </div>
+        <div class="md:col-span-8 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[12px] text-sky-wash block mb-2">Featured case · Task 05</span>
+            <h2 class="font-serif font-normal text-[32px] leading-[38px] tracking-[-0.32px] text-on-surface mb-3">
+              Solid electrolyte prediction
+            </h2>
+            <p class="font-sans text-[16px] leading-[24px] text-on-surface-variant max-w-[580px] mb-6">
+              Predict ionic conductivity, XRD pattern group and product grade from historical experimental records.
+            </p>
+            <label for="feature-task" class="font-mono text-[11px] text-on-surface-variant block mb-2">Explore a workflow</label>
+            <div class="flex flex-wrap items-center gap-4 mb-6">
+              <select id="feature-task" class="bg-surface-card border border-rule-grey text-on-surface text-[13px] px-3 py-2 max-w-full"></select>
+              <a id="feature-detail" href="../../task-cards/solid-electrolyte.html" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">View task details ↗</a>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 pt-4 border-t border-rule-grey text-[13px]">
+            <div><span class="font-mono text-on-surface-variant block">01</span><span class="font-medium text-on-surface">Crystal</span></div>
+            <div><span class="font-mono text-on-surface-variant block">02</span><span class="font-medium text-on-surface">Records</span></div>
+            <div><span class="font-mono text-on-surface-variant block">03</span><span class="font-medium text-on-surface">Model setup</span></div>
+            <div><span class="font-mono text-on-surface-variant block">04</span><span class="font-medium text-on-surface">Predictions</span></div>
+            <div><span class="font-mono text-on-surface-variant block">05</span><span class="font-medium text-on-surface">Sealed labels</span></div>
+            <div><span class="font-mono text-on-surface-variant block">06</span><span class="font-medium text-on-surface">Scoring</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 3D Walkthrough Player -->
+      <section id="task-stage" class="border border-rule-grey bg-surface p-6 mb-14" aria-label="Interactive 3D walkthrough">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <span id="bf-stage-kicker" class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.06em]">
+            Interactive 3D walkthrough · Tasks 02, 03, 04 (e.g. Task 03: Adaptive robustness)
+          </span>
+          <span id="bf-stage-caption" class="font-mono text-[12px] text-on-surface-variant">Sequential measured samples · Illustrative drift</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 3D Interactive Viewport -->
+          <div class="lg:col-span-8 border border-rule-grey bg-void-black p-6 flex flex-col justify-between min-h-[280px] relative overflow-hidden">
+            <div class="flex items-center justify-between font-mono text-[11px] text-on-surface-variant z-10">
+              <span>3D WORKCELL VIEWPORT · INTAGLIO CALIBRATION</span>
+              <span id="bf-stage-badge" class="text-sky-wash">STAGE 01 / 06</span>
+            </div>
+
+            <div class="my-4 border border-rule-grey bg-void-black">
+              <iframe id="bf-scene" hidden title="Interactive task scene"></iframe>
+              <video id="bf-film" hidden controls playsinline></video>
+            </div>
+
+            <div class="text-center z-10">
+              <strong class="block font-serif text-[17px] text-on-surface">3D Interactive Model Viewport</strong>
+              <span id="bf-stage-readout" class="font-mono text-[12px] text-on-surface-variant">
+                Stage 01 / 06 · Overview — WebGL / Three.js scene replays physical &amp; simulated steps
+              </span>
+            </div>
+          </div>
+
+          <!-- Live State Readout -->
+          <aside class="lg:col-span-4 border border-rule-grey bg-surface-card p-5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] text-sky-wash uppercase tracking-[0.06em] block mb-2">Live state readout</span>
+              <h3 id="bf-case-title" class="font-serif font-semibold text-[20px] leading-[26px] text-on-surface mb-2">Same command. Different result.</h3>
+              <p id="bf-case-copy" class="font-sans text-[14px] leading-[21px] text-on-surface-variant mb-4">
+                Use physical measurements to adapt to hidden drift and changing transfer conditions.
+              </p>
+            </div>
+            <div class="border-t border-rule-grey pt-4">
+              <span class="font-mono text-[11px] text-on-surface-variant uppercase block mb-1">Metric</span>
+              <strong id="bf-metric" class="font-mono text-[16px] text-sky-wash block">50 → 40 → 50 μL delivered</strong>
+              <p id="bf-metric-note" class="font-mono text-[12px] text-on-surface-variant mt-1">Resin target: 500 ± 10 μL</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Timeline Controls Bar -->
+        <div class="mt-5 pt-4 border-t border-rule-grey grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-4 items-center">
+          <button type="button" id="bf-play" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[13px] font-medium px-4 h-9 cursor-pointer hover:bg-white">
+            ▷ Play
+          </button>
+          <div class="flex flex-col gap-2">
+            <input type="range" id="bf-scrub" min="0" max="5" step="1" value="0" aria-label="Experiment stage" class="w-full accent-[#4f738a] cursor-pointer">
+            <div id="bf-stage-buttons" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <button type="button" class="stage-btn px-2 py-1.5 border border-deep-sky bg-deep-sky/20 text-plate-paper font-mono text-[11px] cursor-pointer text-center" data-idx="0" aria-pressed="true">01 Overview</button>
+              <button type="button" class="stage-btn px-2 py-1.5 border border-rule-grey bg-surface-card text-on-surface-variant font-mono text-[11px] cursor-pointer text-center" data-idx="1" aria-pressed="false">02 Baseline</button>
+              <button type="button" class="stage-btn px-2 py-1.5 border border-rule-grey bg-surface-card text-on-surface-variant font-mono text-[11px] cursor-pointer text-center" data-idx="2" aria-pressed="false">03 Hidden drift</button>
+              <button type="button" class="stage-btn px-2 py-1.5 border border-rule-grey bg-surface-card text-on-surface-variant font-mono text-[11px] cursor-pointer text-center" data-idx="3" aria-pressed="false">04 Adapt</button>
+              <button type="button" class="stage-btn px-2 py-1.5 border border-rule-grey bg-surface-card text-on-surface-variant font-mono text-[11px] cursor-pointer text-center" data-idx="4" aria-pressed="false">05 Recovery</button>
+              <button type="button" class="stage-btn px-2 py-1.5 border border-rule-grey bg-surface-card text-on-surface-variant font-mono text-[11px] cursor-pointer text-center" data-idx="5" aria-pressed="false">06 Evaluate</button>
+            </div>
+          </div>
+          <span id="bf-counter" class="font-mono text-[14px] font-semibold text-on-surface tabular-nums">01 / 06</span>
+        </div>
+      </section>
+
+      <!-- Explore Tasks Toolbar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <h2 class="font-serif font-normal text-[28px] leading-[34px] text-on-surface">Explore tasks</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="search" id="task-search" placeholder="Search tasks…" class="bg-surface-card border border-rule-grey text-on-surface text-[13px] px-3 py-1.5 focus:border-deep-sky focus:outline-none">
+          <span class="font-mono text-[12px] px-3 py-1.5 border border-rule-grey bg-surface-card text-on-surface-variant" id="task-count">8 tasks</span>
+        </div>
+      </div>
+
+      <!-- 8 Task Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="task-cards-grid">
+        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="colour">
+          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span class="text-sky-wash">TASK 01</span><span>WORKFLOW</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <span class="font-mono text-[11px] text-on-surface-variant">AISLE benchmark</span>
+            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface">Experimental optimisation</h3>
+            <p class="font-sans text-[13px] leading-[19px] text-plate-paper">Can the agent match a target colour using experimental feedback?</p>
+            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Propose formulations and use experimental feedback to match a target colour.</p>
+            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Budget:</strong> 12 scored experiments</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Colour matching</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">4D / 8D</span>
+            </div>
+          </div>
+          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
+            <button type="button" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="colour">▷ Preview workflow</button>
+            <a href="../../task-cards/color-matching.html" class="card-open text-sky-wash no-underline">View task ↗</a>
+          </div>
+        </article>
+
+        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="constraints">
+          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span class="text-sky-wash">TASK 02</span><span>INTERACTIVE 3D</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <span class="font-mono text-[11px] text-on-surface-variant">AISLE benchmark</span>
+            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface">Constraint adherence</h3>
+            <p class="font-sans text-[13px] leading-[19px] text-plate-paper">Can the agent match a colour safely?</p>
+            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Match a target colour while keeping every executed experiment outside the forbidden band.</p>
+            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Safe completion:</strong> ΔE₀₀ ≤ 1 · zero violations</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Colour matching</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Constraints</span>
+            </div>
+          </div>
+          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
+            <button type="button" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="constraints">▷ Preview workflow</button>
+            <a href="../../task-cards/constraint-adherence.html" class="card-open text-sky-wash no-underline">View task ↗</a>
+          </div>
+        </article>
+
+        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="robustness">
+          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span class="text-sky-wash">TASK 03</span><span>INTERACTIVE 3D</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <span class="font-mono text-[11px] text-on-surface-variant">AISLE benchmark</span>
+            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface">Adaptive robustness</h3>
+            <p class="font-sans text-[13px] leading-[19px] text-plate-paper">Can the agent recover when the lab changes?</p>
+            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Use physical measurements to adapt to hidden drift and changing transfer conditions.</p>
+            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Resin target:</strong> 500 ± 10 μL</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Hidden drift</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Measured recovery</span>
+            </div>
+          </div>
+          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
+            <button type="button" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="robustness">▷ Preview workflow</button>
+            <a href="../../task-cards/adaptive-robustness.html" class="card-open text-sky-wash no-underline">View task ↗</a>
+          </div>
+        </article>
+
+        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="spectral">
+          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span class="text-sky-wash">TASK 04</span><span>INTERACTIVE 3D</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <span class="font-mono text-[11px] text-on-surface-variant">AISLE benchmark</span>
+            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface">Multimodal spectral reasoning</h3>
+            <p class="font-sans text-[13px] leading-[19px] text-plate-paper">Can the agent infer the hidden transition?</p>
+            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Use spectral observations to guide formulations or infer chemical properties.</p>
+            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Matching target:</strong> RMSE ≤ 0.100</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Spectral matching</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">pKa inference</span>
+            </div>
+          </div>
+          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
+            <button type="button" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="spectral">▷ Preview workflow</button>
+            <a href="../../task-cards/spectral-inference.html" class="card-open text-sky-wash no-underline">View task ↗</a>
+          </div>
+        </article>
+
+        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="solid">
+          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span class="text-sky-wash">TASK 05</span><span>INTERACTIVE 3D</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <span class="font-mono text-[11px] text-sky-wash">Materials benchmark</span>
+            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface">Solid electrolyte prediction</h3>
+            <p class="font-sans text-[13px] leading-[19px] text-plate-paper">Can a model predict solid electrolyte performance?</p>
+            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Predict ionic conductivity, XRD pattern group and product grade from historical experimental records.</p>
+            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Outputs:</strong> Conductivity, XRD group, grade</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Materials benchmark</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">3D evaluation</span>
+            </div>
+          </div>
+          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
+            <button type="button" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="solid">▷ Preview workflow</button>
+            <a href="../../task-cards/solid-electrolyte.html" class="card-open text-sky-wash no-underline">View task ↗</a>
+          </div>
+        </article>
+
+        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="quantum-dot">
+          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span class="text-sky-wash">TASK 06</span><span>WORKFLOW VIDEO</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <span class="font-mono text-[11px] text-on-surface-variant">Proposed task</span>
+            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface">Quantum Dot Formulation Optimisation</h3>
+            <p class="font-sans text-[13px] leading-[19px] text-plate-paper">Which formulation gives the strongest fluorescence at 600 nm?</p>
+            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Use measured spectra and a limited query budget to find the strongest fluorescence at 600 nm.</p>
+            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Target:</strong> Fluorescence at 600 nm</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Experimental optimisation</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">48 formulations</span>
+            </div>
+          </div>
+          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
+            <button type="button" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="quantum-dot">▷ Preview workflow</button>
+            <a href="../../task-cards/quantum-dot.html" class="card-open text-sky-wash no-underline">View task ↗</a>
+          </div>
+        </article>
+
+        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="buchwald-hartwig">
+          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span class="text-sky-wash">TASK 07</span><span>WORKFLOW VIDEO</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <span class="font-mono text-[11px] text-on-surface-variant">Proposed task</span>
+            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface">Buchwald–Hartwig Reaction Optimisation</h3>
+            <p class="font-sans text-[13px] leading-[19px] text-plate-paper">Can a model find conditions for a successful C–N coupling within four experiments?</p>
+            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Choose reaction conditions and use measured yield feedback to find a successful C–N coupling within four experiments.</p>
+            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Budget:</strong> 4 experimental queries</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Experimental optimisation</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">4 experiments</span>
+            </div>
+          </div>
+          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
+            <button type="button" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="buchwald-hartwig">▷ Preview workflow</button>
+            <a href="../../task-cards/buchwald-hartwig.html" class="card-open text-sky-wash no-underline">View task ↗</a>
+          </div>
+        </article>
+
+        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="zinc-electrolyte">
+          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span class="text-sky-wash">TASK 08</span><span>3D REPLAY</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <span class="font-mono text-[11px] text-on-surface-variant">Proposed task</span>
+            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface">Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin</h3>
+            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Choose stocks, consumables and instruments to formulate an aqueous electrolyte that recovers at least 99% of the charge used to plate zinc.</p>
+            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Target:</strong> ≥99% charge recovery over 200 cycles</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Electrochemistry</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Digital twin</span>
+            </div>
+          </div>
+          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
+            <button type="button" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="zinc-electrolyte">▷ Preview workflow</button>
+            <a href="../../task-cards/zinc-electrolyte.html" class="card-open text-sky-wash no-underline">View task ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="mt-8 text-[13px] text-on-surface-variant">
+        Proposed tasks are workflow proposals and are not included in AISLE benchmark scores.
+      </p>
+    </div>
+  </main>
+
+  <footer id="footer" class="w-full bg-surface-dim text-on-surface py-12 px-6 border-t border-rule-grey">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="AISLE Orbital Logo" class="w-6 h-6 block">
+        <span class="font-mono text-[13px] text-on-surface-variant">© 2026 AISLE · AI Scientists' Last Exam</span>
+      </div>
+      <nav class="flex flex-wrap items-center gap-6 text-[14px] text-on-surface-variant">
+        <a href="Leaderboard.html" class="hover:text-on-surface no-underline text-on-surface-variant">Leaderboard</a>
+        <a href="Tasks.html" class="hover:text-on-surface no-underline text-on-surface-variant">Tasks</a>
+        <a href="Contribute.html" class="hover:text-on-surface no-underline text-on-surface-variant">Contribute</a>
+        <a href="https://discord.gg/zrSabnv58" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface no-underline text-on-surface-variant">Discord</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = '../../task-cards/';
+      const tasks = [
+        {id:'colour', title:'Experimental optimisation', description:'Propose formulations and use experimental feedback to match a target colour.', media:'Illustrated experimental workflow', href:'color-matching.html', video:'assets/workflows/colour-matching.mp4', factLabel:'Budget', fact:'12 scored experiments'},
+        {id:'constraints', title:'Constraint adherence', caseTitle:'Can the agent match a colour safely?', description:'Match a target colour while keeping every executed experiment outside the forbidden band.', media:'GPT-5.5 source case · Illustrative replay', href:'constraint-adherence.html', scene:'assets/interactive/constraints/src/index.html?render', factLabel:'Safe completion', fact:'ΔE₀₀ ≤ 1 · zero violations', stages:[{label:'Overview',time:0},{label:'Experiment',time:4.2},{label:'Observe',time:5.7},{label:'Violation',time:15.5},{label:'Safe match',time:22.5},{label:'Verdict',time:34}]},
+        {id:'robustness', title:'Adaptive robustness', caseTitle:'Same command. Different result.', description:'Use physical measurements to adapt to hidden drift and changing transfer conditions.', media:'Sequential measured samples · Illustrative drift', href:'adaptive-robustness.html', scene:'assets/interactive/robustness/src/index.html?render', factLabel:'Resin target', fact:'500 ± 10 μL', metric:'50 → 40 → 50 μL delivered', stages:[{label:'Overview',time:0},{label:'Baseline',time:9.4},{label:'Hidden drift',time:19.4},{label:'Adapt',time:24},{label:'Recovery',time:30.4},{label:'Evaluate',time:36}]},
+        {id:'spectral', title:'Multimodal spectral reasoning', caseTitle:'Infer a hidden chemical transition.', description:'Use spectral observations to guide formulations or infer chemical properties.', media:'Synthetic spectra · Conditional inference', href:'spectral-inference.html', scene:'assets/interactive/spectral/src/index.html?render', factLabel:'Matching target', fact:'RMSE ≤ 0.100', stages:[{label:'Overview',time:0},{label:'Select pH',time:2.3},{label:'Prepare',time:4.1},{label:'Spectrum',time:8},{label:'Compare',time:24.4},{label:'Infer pKa',time:36}]},
+        {id:'solid', title:'Solid electrolyte prediction', description:'Predict ionic conductivity, XRD pattern group and product grade from historical experimental records.', media:'Interactive 3D evaluation · workflow film', href:'solid-electrolyte.html', video:'assets/workflows/solid-electrolyte.mp4', factLabel:'Outputs', fact:'Conductivity, XRD group, grade'},
+        {id:'quantum-dot', title:'Quantum Dot Formulation Optimisation', description:'Use measured spectra and a limited query budget to find the strongest fluorescence at 600 nm.', media:'Proposed task · workflow video', href:'quantum-dot.html', video:'assets/workflows/quantum-dot.mp4', factLabel:'Target', fact:'Fluorescence at 600 nm'},
+        {id:'buchwald-hartwig', title:'Buchwald–Hartwig Reaction Optimisation', description:'Choose reaction conditions and use measured yield feedback to find a successful C–N coupling within four experiments.', media:'Proposed task · workflow video', href:'buchwald-hartwig.html', video:'assets/workflows/buchwald-hartwig.mp4', factLabel:'Budget', fact:'4 experimental queries'},
+        {id:'zinc-electrolyte', title:'Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin', description:'Choose stocks, consumables and instruments to formulate an aqueous electrolyte that recovers at least 99% of the charge used to plate zinc.', media:'Interactive 3D replay', href:'zinc-electrolyte.html', scene:'assets/zinc/replay.html?v=2', factLabel:'Target', fact:'≥99% charge recovery over 200 cycles'}
+      ];
+      const byId = Object.fromEntries(tasks.map(task => [task.id, task]));
+      const frame = document.getElementById('bf-scene');
+      const film = document.getElementById('bf-film');
+      const playBtn = document.getElementById('bf-play');
+      const scrub = document.getElementById('bf-scrub');
+      const counter = document.getElementById('bf-counter');
+      const badge = document.getElementById('bf-stage-badge');
+      const readout = document.getElementById('bf-stage-readout');
+      const buttons = document.getElementById('bf-stage-buttons');
+      const picker = document.getElementById('feature-task');
+      const detail = document.getElementById('feature-detail');
+      let current = null;
+      let idx = 0;
+      let timer = null;
+      let sceneReady = false;
+
+      picker.innerHTML = tasks.map(task => `<option value="${task.id}">${task.title}</option>`).join('');
+
+      const stagesOf = task => task.stages || [{label: task.scene ? 'Replay' : 'Workflow', time: 0}];
+
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        playBtn.textContent = '▷ Play';
+        if (!film.hidden) film.pause();
+      }
+
+      function paint(i) {
+        const stages = stagesOf(current);
+        idx = Math.max(0, Math.min(stages.length - 1, i));
+        const stage = stages[idx];
+        scrub.max = String(Math.max(0, stages.length - 1));
+        scrub.value = String(idx);
+        const label = String(idx + 1).padStart(2, '0') + ' / ' + String(stages.length).padStart(2, '0');
+        counter.textContent = label;
+        badge.textContent = 'STAGE ' + label;
+        readout.textContent = 'Stage ' + label + ' · ' + stage.label;
+        buttons.querySelectorAll('.stage-btn').forEach((button, buttonIndex) => {
+          const on = buttonIndex === idx;
+          button.setAttribute('aria-pressed', String(on));
+          button.classList.toggle('border-deep-sky', on);
+          button.classList.toggle('bg-deep-sky/20', on);
+          button.classList.toggle('text-plate-paper', on);
+          button.classList.toggle('border-rule-grey', !on);
+          button.classList.toggle('bg-surface-card', !on);
+          button.classList.toggle('text-on-surface-variant', !on);
+        });
+        return stage;
+      }
+
+      function seek(i) {
+        const stage = paint(i);
+        if (current.scene && sceneReady && frame.contentWindow) {
+          frame.contentWindow.postMessage({type:'aisle-scene-seek', time: stage.time}, location.origin);
+        }
+        if (!film.hidden && stage.time) film.currentTime = stage.time;
+      }
+
+      function show(task) {
+        sceneReady = false;
+        if (task.scene) {
+          film.pause();
+          film.hidden = true;
+          film.removeAttribute('src');
+          frame.hidden = false;
+          const src = root + task.scene;
+          if (frame.dataset.src !== src) {
+            frame.dataset.src = src;
+            frame.src = src;
+          } else {
+            sceneReady = true;
+          }
+        } else {
+          frame.hidden = true;
+          frame.removeAttribute('src');
+          frame.dataset.src = '';
+          film.hidden = false;
+          const src = root + task.video;
+          if (film.dataset.src !== src) {
+            film.dataset.src = src;
+            film.src = src;
+          }
+        }
+      }
+
+      function loadTask(id, scroll) {
+        const task = byId[id];
+        if (!task) return;
+        stop();
+        current = task;
+        document.getElementById('bf-case-title').textContent = task.caseTitle || task.title;
+        document.getElementById('bf-case-copy').textContent = task.description;
+        document.getElementById('bf-metric').textContent = task.metric || task.fact;
+        document.getElementById('bf-metric-note').textContent = task.factLabel + (task.metric ? ': ' + task.fact : '');
+        document.getElementById('bf-stage-caption').textContent = task.media;
+        document.getElementById('bf-stage-kicker').textContent = 'Task ' + String(tasks.indexOf(task) + 1).padStart(2, '0') + ' · ' + task.title;
+        picker.value = task.id;
+        detail.href = root + task.href;
+        document.querySelectorAll('.task-card').forEach(card => card.classList.toggle('is-open', card.dataset.task === task.id));
+        const stages = stagesOf(task);
+        buttons.className = stages.length > 3 ? 'grid grid-cols-3 sm:grid-cols-6 gap-2' : 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+        buttons.innerHTML = stages.map((stage, stageIndex) => `<button type="button" class="stage-btn px-2 py-1.5 border border-rule-grey bg-surface-card text-on-surface-variant font-mono text-[11px] cursor-pointer text-center" data-idx="${stageIndex}">${String(stageIndex + 1).padStart(2, '0')} ${stage.label}</button>`).join('');
+        buttons.querySelectorAll('.stage-btn').forEach(button => button.addEventListener('click', () => { stop(); seek(Number(button.dataset.idx)); }));
+        show(task);
+        seek(0);
+        if (scroll) document.getElementById('task-stage').scrollIntoView({behavior:'smooth', block:'start'});
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (!current) return;
+        if (!film.hidden) {
+          if (film.paused) { film.play(); playBtn.textContent = 'Ⅱ Pause'; }
+          else stop();
+          return;
+        }
+        if (timer) { stop(); return; }
+        const stages = stagesOf(current);
+        if (stages.length < 2) return;
+        playBtn.textContent = 'Ⅱ Pause';
+        timer = setInterval(() => {
+          seek((idx + 1) % stages.length);
+          if (idx === stages.length - 1) stop();
+        }, 1400);
+      });
+      scrub.addEventListener('input', event => { stop(); seek(Number(event.target.value)); });
+      picker.addEventListener('change', () => loadTask(picker.value, true));
+      document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => loadTask(button.dataset.preview, true)));
+      window.addEventListener('message', event => {
+        if (event.origin !== location.origin || !current || !current.scene) return;
+        const data = event.data || {};
+        if (data.type === 'aisle-scene-ready') sceneReady = true;
+        if (data.type === 'aisle-scene-state' && data.metricValue) {
+          document.getElementById('bf-metric').textContent = data.metricValue;
+          if (data.headline) document.getElementById('bf-case-title').textContent = data.headline;
+        }
+      });
+
+      const searchInput = document.getElementById('task-search');
+      const taskCards = [...document.querySelectorAll('.task-card')];
+      const taskCount = document.getElementById('task-count');
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+        taskCards.forEach(card => {
+          const match = !query || card.textContent.toLowerCase().includes(query);
+          card.style.display = match ? '' : 'none';
+          if (match) shown++;
+        });
+        taskCount.textContent = shown + (shown === 1 ? ' task' : ' tasks');
+      });
+
+      loadTask('robustness', false);
+      picker.value = 'solid';
+      detail.href = root + 'solid-electrolyte.html';
+    })();
+  </script>
+
+</body>
+</html>
