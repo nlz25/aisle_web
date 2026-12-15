@@ -40,7 +40,7 @@ def workspace_moved(url):
   <p class="contribute-kicker">AISLE · Contribute</p>
   <h1>Open the contribution workspace</h1>
   <p>The workspace has a new address.</p>
-  <a class="contribute-button" href="{url}">Continue to workspace</a>
+  <a class="contribute-button" data-workspace-destination href="{url}">Continue to workspace</a>
 </main>'''
 
 

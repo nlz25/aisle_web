@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contribute — AISLE · BenchFlow-4</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../dist/assets/brand/aisle-orbital-static.svg">
+  <link rel="stylesheet" href="../../dist/assets/benchflow/field.css">
+  <script defer src="../../dist/assets/benchflow/field-motion.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -18,7 +18,7 @@
             'surface-card': '#111111',
             'plate-paper': '#d8d6d0',
             'on-surface': '#d8d6d0',
-            'on-surface-variant': '#8f8e88',
+            'on-surface-variant': '#aaa9a4',
             'rule-grey': '#2b2b2b',
             'warm-ink': '#1c1b1a',
             'void-black': '#050505',
@@ -39,21 +39,20 @@
   </script>
   <style>
     html, body { margin: 0; background: #050505; color: #d8d6d0; -webkit-font-smoothing: antialiased; }
-    .intaglio-field {
-      background-color: #080808;
-      background-image:
-        radial-gradient(rgba(216, 214, 208, 0.065) 1px, transparent 0),
-        repeating-linear-gradient(-45deg, rgba(216, 214, 208, 0.022) 0px, rgba(216, 214, 208, 0.022) 1px, transparent 1px, transparent 7px);
-      background-size: 10px 10px, auto;
-    }
+    .skip { position: fixed; left: 16px; top: 0; z-index: 80; transform: translateY(-130%); background: #d8d6d0; color: #050505; padding: 10px 14px; font: 500 14px/20px "DM Sans", sans-serif; text-decoration: none; }
+    .skip:focus { transform: none; }
+    :focus-visible { outline: 2px solid #7496ad; outline-offset: 2px; }
+    main:focus:not(:focus-visible) { outline: none; }
+    #paths { scroll-margin-top: 80px; }
   </style>
 </head>
 <body class="font-sans text-[16px] leading-[24px] bg-surface text-on-surface min-h-screen flex flex-col">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="w-full bg-surface border-b border-rule-grey px-6 sticky top-0 z-40">
     <div class="max-w-[1280px] mx-auto h-16 flex items-center justify-between gap-4">
       <a href="Home.html" class="flex items-center gap-3 text-on-surface no-underline shrink-0">
-        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="AISLE Orbital Logo" class="w-7 h-7 block">
-        <span class="font-sans font-medium text-[15px] tracking-[-0.01em] text-on-surface hidden sm:inline">AI Scientists' Last Exam</span>
+        <img src="../../dist/assets/brand/aisle-orbital.svg" alt="" class="w-7 h-7 block">
+        <span class="font-sans font-medium text-[15px] tracking-[-0.01em] text-on-surface sr-only sm:not-sr-only sm:inline">AI Scientists' Last Exam</span>
       </a>
       <nav class="flex items-center gap-4 md:gap-7 text-[13px] md:text-[14px] font-medium min-w-0" aria-label="Primary">
         <a href="Home.html" class="text-on-surface-variant hover:text-on-surface no-underline whitespace-nowrap">Home</a>
@@ -63,27 +62,22 @@
       </nav>
       <div class="flex items-center gap-1 shrink-0">
         <a href="https://discord.gg/zrSabnv58" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.107 13.107 0 0 0-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-        <a href="https://github.com/MasterAI-EAM/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+        <a href="https://github.com/ZiChenWang114514/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 intaglio-field py-14 px-6">
+  <main id="main" tabindex="-1" class="flex-1 intaglio-field py-14 px-6">
     <div class="max-w-[1280px] mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="max-w-[640px]">
+        <div class="max-w-[640px] page-intro">
           <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">AISLE · Contribute</span>
           <h1 class="font-serif font-semibold text-[32px] leading-[38px] tracking-[-0.48px] text-on-surface mb-3">Contribute an experiment</h1>
           <p class="font-sans text-[16px] leading-[24px] text-on-surface-variant mb-4">
             Help us test scientific reasoning against reproducible experiments. Share a computational task or submit the complete package from a physical experiment.
           </p>
-          <a href="#paths" class="inline-block font-mono text-[13px] text-plate-paper border-b border-deep-sky pb-0.5 no-underline hover:text-sky-wash">
-            Choose a contribution path
-          </a>
         </div>
-        <pre aria-hidden="true" class="hidden md:block font-mono text-[11px] leading-[14px] text-[#3a3936] select-none pointer-events-none">
-[ DRY ] ---> ( PR  ) ---> [ AISLE ]
-[ WET ] ---> ( ZIP ) ---> [ WORKCELL ]</pre>
+        <img class="page-engraving" src="../../dist/assets/benchflow/trajectory.svg" width="600" height="260" alt="">
       </div>
 
       <!-- Two-Path Editorial Grid -->
@@ -94,16 +88,14 @@
             <div>
               <span class="font-mono text-[12px] text-sky-wash block mb-2">01 · Computational</span>
               <h3 class="font-serif font-normal text-[28px] leading-[34px] tracking-[-0.28px] text-on-surface mb-3">Dry Lab</h3>
-              <p class="font-sans text-[15px] leading-[23px] text-on-surface-variant mb-6 max-w-[460px]">
-                Create an AISLE task, include its ID in your GitHub pull request, and link the PR in your workspace.
-              </p>
-              <div class="bg-void-black border border-rule-grey text-plate-paper font-mono text-[13px] leading-[22px] p-4 mb-6">
-                <div><span class="text-sky-wash">aisle</span> new task-id --dry-lab</div>
-                <div><span class="text-sky-wash">aisle</span> link-pr --id <span class="text-sky-wash">"PR-042"</span></div>
-              </div>
+              <ol class="path-steps">
+                <li>Create a task in your workspace.</li>
+                <li>Include its ID in your GitHub pull request.</li>
+                <li>Link the pull request and submit for review.</li>
+              </ol>
             </div>
             <div>
-              <a href="Tasks.html" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium px-5 h-10 no-underline hover:bg-white">Start a Dry Lab task</a>
+              <a href="contributor.html?kind=dry" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium px-5 h-10 no-underline hover:bg-white">Start a Dry Lab task</a>
             </div>
           </article>
 
@@ -111,16 +103,14 @@
             <div>
               <span class="font-mono text-[12px] text-sky-wash block mb-2">02 · Physical</span>
               <h3 class="font-serif font-normal text-[28px] leading-[34px] tracking-[-0.28px] text-on-surface mb-3">Wet Lab</h3>
-              <p class="font-sans text-[15px] leading-[23px] text-on-surface-variant mb-6 max-w-[460px]">
-                Upload your entire experiment package as one ZIP. Track review and update the lab availability and notices for each task.
-              </p>
-              <div class="bg-void-black border border-rule-grey text-plate-paper font-mono text-[13px] leading-[22px] p-4 mb-6">
-                <div><span class="text-sky-wash">aisle</span> pack ./experiment-package.zip</div>
-                <div><span class="text-sky-wash">aisle</span> submit --lab <span class="text-sky-wash">"wetlab-node"</span></div>
-              </div>
+              <ol class="path-steps">
+                <li>Create a task and upload one ZIP archive.</li>
+                <li>Submit the package for review.</li>
+                <li>Keep lab availability and notices up to date.</li>
+              </ol>
             </div>
             <div>
-              <a href="Leaderboard.html" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium px-5 h-10 no-underline hover:bg-white">Start a Wet Lab task</a>
+              <a href="contributor.html?kind=wet" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium px-5 h-10 no-underline hover:bg-white">Start a Wet Lab task</a>
             </div>
           </article>
         </div>
@@ -128,7 +118,7 @@
 
       <!-- Quiet Links Row -->
       <div class="mt-12 pt-8 border-t border-rule-grey flex flex-wrap items-center gap-8 text-[14px] font-medium">
-        <a href="#paths" class="text-on-surface no-underline hover:text-sky-wash inline-flex items-center gap-1">Open your workspace <span aria-hidden="true">→</span></a>
+        <a href="contributor.html" class="text-on-surface no-underline hover:text-sky-wash inline-flex items-center gap-1">Open your workspace <span aria-hidden="true">→</span></a>
         <a href="Tasks.html" class="text-on-surface no-underline hover:text-sky-wash inline-flex items-center gap-1">Explore existing tasks <span aria-hidden="true">→</span></a>
         <a href="mailto:aisle.science@gmail.com" class="text-on-surface-variant no-underline hover:text-on-surface">Contact the AISLE team (aisle.science@gmail.com)</a>
       </div>
@@ -149,5 +139,11 @@
       </nav>
     </div>
   </footer>
+  <script>
+    document.querySelector('a.skip')?.addEventListener('click', () => {
+      const target = document.getElementById('main');
+      if (target) requestAnimationFrame(() => target.focus());
+    });
+  </script>
 </body>
 </html>

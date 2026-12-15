@@ -468,8 +468,10 @@ async function initWorkspace() {
   const profileForm = byId('profile-form');
   const newTask = byId('new-task');
   const tasks = byId('my-tasks');
-  const preferredKind = new URLSearchParams(location.search).get('kind');
-  if (['dry', 'wet'].includes(preferredKind)) newTask.elements.kind.value = preferredKind;
+  const query = new URLSearchParams(location.search);
+  const kind = query.get('kind');
+  const preferredKind = ['dry', 'wet'].includes(kind) ? kind : null;
+  if (preferredKind) newTask.elements.kind.value = preferredKind;
 
   const refresh = async (message = '', focusTask) => {
     const { tasks: records } = await api('/tasks');
@@ -490,6 +492,7 @@ async function initWorkspace() {
       : user.email;
     byId('admin-link').hidden = !complete || !adminEligible;
     if (complete) {
+      byId('new-task-panel').open = Boolean(preferredKind);
       await refresh();
     } else {
       profileForm.elements.email.value = user.email;
@@ -508,7 +511,7 @@ async function initWorkspace() {
   bindForm(newTask, async form => {
     const { id } = await api('/tasks', { method: 'POST', data: Object.fromEntries(form) });
     newTask.reset();
-    if (['dry', 'wet'].includes(preferredKind)) newTask.elements.kind.value = preferredKind;
+    if (preferredKind) newTask.elements.kind.value = preferredKind;
     byId('new-task-panel').open = false;
     await refresh('Draft created.', id);
   });
@@ -525,7 +528,6 @@ async function initWorkspace() {
     }
   });
 
-  const query = new URLSearchParams(location.search);
   const issue = query.get('auth');
   if (issue) {
     query.delete('auth');
@@ -534,6 +536,12 @@ async function initWorkspace() {
   try {
     await openWorkspace(await api('/me'));
   } catch (error) {
+    if (error.status === 404 && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      loginPanel.hidden = false;
+      const track = { dry: 'Dry Lab', wet: 'Wet Lab' }[preferredKind];
+      showMessage((track ? track + ' · ' : '') + 'Local preview. GitHub sign-in requires the contribution API.');
+      return;
+    }
     if (error.status !== 401) throw error;
     loginPanel.hidden = false;
     const messages = {
@@ -736,4 +744,16 @@ async function initAdmin() {
 if (root) {
   const init = root.dataset.contributeView === 'admin' ? initAdmin : initWorkspace;
   init().catch(error => showMessage(error.message, true));
+}
+
+// Preserve the selected track when a deployment explicitly configures a hosted workspace.
+const destination = document.querySelector('[data-workspace-destination]');
+if (destination) {
+  const target = new URL(destination.href);
+  const kind = new URLSearchParams(location.search).get('kind');
+  if (target.pathname === '/contributor.html' && ['wet', 'dry'].includes(kind)) {
+    target.searchParams.set('kind', kind);
+  }
+  destination.href = target.href;
+  if (target.origin !== location.origin) location.replace(target.href);
 }

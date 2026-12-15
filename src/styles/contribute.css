@@ -1,15 +1,15 @@
 body.contribute-page {
-  --contribute-fg: #f5f5f7;
-  --contribute-muted: #b7becb;
-  --contribute-line: #353c49;
-  --contribute-card: #101216;
-  --contribute-accent: #9ec2ff;
-  background: #000;
+  --contribute-fg: #d8d6d0;
+  --contribute-muted: #aaa9a4;
+  --contribute-line: #2b3439;
+  --contribute-card: #101214;
+  --contribute-accent: #8daec2;
+  background: #050505;
   color: var(--contribute-fg);
 }
 
 .contribute-page .site-footer {
-  background: #000;
+  background: #050505;
   color: var(--contribute-muted);
   border-color: var(--contribute-line);
 }
@@ -26,7 +26,7 @@ body.contribute-page {
 }
 
 .contribute h1 {
-  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-size: clamp(2rem, 4vw, 3.25rem);
   margin-block: .25em;
 }
 
@@ -162,3 +162,11 @@ body.contribute-page {
   .contribute-grid { grid-template-columns: minmax(0, 1fr); }
   .contribute { padding-block: 2.5rem; }
 }
+
+.contribute-page .site-header .brand-logo { width:28px; height:28px }
+.contribute-page .brand-full-name { font:500 15px "DM Sans",sans-serif }
+.contribute-page .site-header .header-inner { min-height:64px }
+.contribute-page .nav-links { font-size:14px }
+.contribute-page .site-footer .wordmark { font-size:15px }
+.contribute-workspace .contribute-kicker { font:12px "JetBrains Mono",monospace; margin-top:32px }
+.contribute-workspace .contribute-message { max-width:620px; line-height:1.6 }
