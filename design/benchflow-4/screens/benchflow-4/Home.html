@@ -49,9 +49,10 @@
     .logo-track {
       display: flex;
       align-items: center;
-      gap: 2.5rem;
+      gap: 1rem;
+      padding-right: 1rem;
       width: max-content;
-      animation: logoRoll 34s linear infinite;
+      animation: logoRoll 50s linear infinite;
     }
     .logo-marquee:hover .logo-track { animation-play-state: paused; }
     .lab-banner { display: grid; align-items: center; min-height: 380px; }
@@ -474,41 +475,41 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="border border-rule-grey bg-surface/90 p-5">
-            <div class="flex items-center justify-between mb-3">
+            <div class="team-affiliation">
+              <img src="../../dist/assets/institutions/UNSW.webp" alt="UNSW" class="team-mark">
               <span class="font-mono text-[12px] text-sky-wash">UNSW</span>
-              <img src="../../dist/assets/institutions/UNSW.webp" alt="UNSW" class="h-5 w-auto object-contain opacity-80">
             </div>
             <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Tong Xie (lead)</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">Hubert He</p>
           </div>
           <div class="border border-rule-grey bg-surface/90 p-5">
-            <div class="flex items-center justify-between mb-3">
+            <div class="team-affiliation">
+              <img src="../../dist/assets/institutions/EPFL.webp" alt="EPFL" class="team-mark">
               <span class="font-mono text-[12px] text-sky-wash">EPFL</span>
-              <img src="../../dist/assets/institutions/EPFL.webp" alt="EPFL" class="h-5 w-auto object-contain opacity-80">
             </div>
             <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Philippe Schwaller (lead)</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">David Ming Segura, Gabriel Pescia, Matt Hart</p>
           </div>
           <div class="border border-rule-grey bg-surface/90 p-5">
-            <div class="flex items-center justify-between mb-3">
+            <div class="team-affiliation">
+              <img src="../../dist/assets/institutions/BEARS.webp" alt="BEARS" class="team-mark">
               <span class="font-mono text-[12px] text-sky-wash">BEARS</span>
-              <img src="../../dist/assets/institutions/BEARS.webp" alt="BEARS" class="h-5 w-auto object-contain opacity-80">
             </div>
             <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Zekun Ren (lead)</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">JiaEn Yee</p>
           </div>
           <div class="border border-rule-grey bg-surface/90 p-5">
-            <div class="flex items-center justify-between mb-3">
+            <div class="team-affiliation">
+              <img src="../../dist/assets/institutions/UCBerkeley.webp" alt="UC Berkeley" class="team-mark">
               <span class="font-mono text-[12px] text-sky-wash">UC Berkeley</span>
-              <img src="../../dist/assets/institutions/UCBerkeley.webp" alt="UC Berkeley" class="h-5 w-auto object-contain opacity-80">
             </div>
             <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Xu Huang (lead)</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">Gerbrand Ceder</p>
           </div>
           <div class="border border-rule-grey bg-surface/90 p-5">
-            <div class="flex items-center justify-between mb-3">
+            <div class="team-affiliation">
+              <img src="../../dist/assets/institutions/UofT.webp" alt="UofT" class="team-mark">
               <span class="font-mono text-[12px] text-sky-wash">UofT</span>
-              <img src="../../dist/assets/institutions/UofT.webp" alt="UofT" class="h-5 w-auto object-contain opacity-80">
             </div>
             <strong class="block font-serif font-semibold text-[16px] text-on-surface mb-1">Alán Aspuru Guzik (lead)</strong>
             <p class="font-sans text-[13px] text-on-surface-variant">Han Hao, Yang Bai, Zijian Zhang</p>
@@ -556,13 +557,13 @@
         </div>
         <div class="grid gap-5 md:grid-cols-2">
           <a href="../../task-cards/zinc-electrolyte.html?view=list" class="block bg-surface border border-rule-grey hover:border-deep-sky p-6">
-            <span class="font-mono text-xs text-sky-wash">TASK 08 · PROPOSED TASK</span>
+            <span class="font-mono text-xs text-sky-wash">TASK 01 · PROPOSED TASK</span>
             <h3 class="font-serif text-2xl mt-3 mb-2">Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin</h3>
             <p class="text-sm text-on-surface-variant">Explore the 12-round zinc electrolyte experiment ↗</p>
           </a>
           <a href="../../task-cards/lab-replay.html?view=list" class="block bg-surface border border-rule-grey hover:border-deep-sky p-6">
-            <span class="font-mono text-xs text-sky-wash">TASK 09 · EXPERIMENT REPLAY</span>
-            <h3 class="font-serif text-2xl mt-3 mb-2">AISLE 3D Lab Replay</h3>
+            <span class="font-mono text-xs text-sky-wash">TASK 02 · EXPERIMENT REPLAY</span>
+            <h3 class="font-serif text-2xl mt-3 mb-2">Closed-Loop Experimentation with AI Agents</h3>
             <p class="text-sm text-on-surface-variant">Follow the robotic arm and inspect measurements across 50 runs ↗</p>
           </a>
         </div>
@@ -578,33 +579,33 @@
         <!-- Rolling Institution Logos -->
         <div class="logo-marquee border-t border-b border-rule-grey py-6 mb-6 bg-surface-dim/60">
           <div class="logo-track">
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/BEARS.webp" alt="BEARS" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/UNSW.webp" alt="UNSW Sydney" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/EPFL.webp" alt="EPFL" class="h-6 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/NTU.webp" alt="Nanyang Technological University" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/UCBerkeley.webp" alt="UC Berkeley" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/UofT.webp" alt="University of Toronto" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/AIML-updated.png" alt="Australian Institute for Machine Learning" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/AdelaideUniversity.png" alt="Adelaide University" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/UCL.png" alt="UCL" class="h-6 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/Oxford.png" alt="University of Oxford" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/GreenDynamics.webp" alt="GreenDynamics" class="h-6 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/NVIDIA.png" alt="NVIDIA" class="h-6 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center"><img src="../../dist/assets/institutions/MicrosoftResearch.png" alt="Microsoft Research" class="h-6 w-auto object-contain"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/BEARS.webp" alt="BEARS" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/UNSW.webp" alt="UNSW Sydney" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/EPFL.webp" alt="EPFL" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/NTU.webp" alt="Nanyang Technological University" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/UCBerkeley.webp" alt="UC Berkeley" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/UofT.webp" alt="University of Toronto" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/AIML-updated.png" alt="Australian Institute for Machine Learning" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/AdelaideUniversity.png" alt="Adelaide University" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/UCL.png" alt="UCL" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/Oxford.png" alt="University of Oxford" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/GreenDynamics.webp" alt="GreenDynamics" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/NVIDIA.png" alt="NVIDIA" class="institution-mark"></div>
+            <div class="institution-tile"><img src="../../dist/assets/institutions/MicrosoftResearch.png" alt="Microsoft Research" class="institution-mark"></div>
             <!-- Duplicate track for seamless loop -->
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/BEARS.webp" alt="" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/UNSW.webp" alt="" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/EPFL.webp" alt="" class="h-6 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/NTU.webp" alt="" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/UCBerkeley.webp" alt="" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/UofT.webp" alt="" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/AIML-updated.png" alt="" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/AdelaideUniversity.png" alt="" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/UCL.png" alt="" class="h-6 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/Oxford.png" alt="" class="h-7 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/GreenDynamics.webp" alt="" class="h-6 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/NVIDIA.png" alt="" class="h-6 w-auto object-contain"></div>
-            <div class="bg-plate-paper/95 border border-rule-grey px-4 py-2 shrink-0 flex items-center justify-center" aria-hidden="true"><img src="../../dist/assets/institutions/MicrosoftResearch.png" alt="" class="h-6 w-auto object-contain"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/BEARS.webp" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/UNSW.webp" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/EPFL.webp" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/NTU.webp" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/UCBerkeley.webp" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/UofT.webp" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/AIML-updated.png" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/AdelaideUniversity.png" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/UCL.png" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/Oxford.png" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/GreenDynamics.webp" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/NVIDIA.png" alt="" class="institution-mark"></div>
+            <div class="institution-tile" aria-hidden="true"><img src="../../dist/assets/institutions/MicrosoftResearch.png" alt="" class="institution-mark"></div>
           </div>
         </div>
 

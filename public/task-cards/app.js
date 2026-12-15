@@ -12,7 +12,7 @@ const taskEntries = [
  {id:'quantum-dot',cardId:'task-quantum-dot',title:'Quantum Dot Formulation Optimisation',description:'Use measured spectra and a limited query budget to find the strongest fluorescence at 600 nm.',tags:["Experimental optimisation", "48 formulations"],media:"PROPOSED TASK · WORKFLOW VIDEO",href:'quantum-dot.html',poster:'quantum-dot-workflow-card.webp?v=labels-1'},
  {id:'buchwald-hartwig',cardId:'task-buchwald-hartwig',title:'Buchwald–Hartwig Reaction Optimisation',description:'Choose reaction conditions and use measured yield feedback to find a successful C–N coupling within four experiments.',tags:["Experimental optimisation", "4 experiments"],media:"PROPOSED TASK · WORKFLOW VIDEO",href:'buchwald-hartwig.html',poster:'buchwald-hartwig-workflow-card.webp'},
  {id:'zinc-electrolyte',title:'Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin',description:'Choose stocks, consumables and instruments to formulate an aqueous electrolyte that recovers at least 99% of the charge used to plate zinc.',tags:['Electrochemistry','Digital twin'],media:'INTERACTIVE 3D REPLAY',href:'zinc-electrolyte.html',poster:'zinc/workcell.webp'},
- {id:'lab-replay',title:'AISLE 3D Lab Replay',description:'Follow the robotic arm and liquid handler through colour matching, spectral measurements and pKa estimation.',tags:['Robotics','3D replay'],media:'INTERACTIVE 3D REPLAY',href:'lab-replay.html',poster:'lab-replay.jpg'}
+ {id:'lab-replay',title:'Closed-Loop Experimentation with AI Agents',description:'Follow the robotic arm and liquid handler through colour matching, spectral measurements and pKa estimation.',tags:['Robotics','3D replay'],media:'INTERACTIVE 3D REPLAY',href:'lab-replay.html',poster:'lab-replay.jpg'}
 ];
 // Catalogue facts describe the task protocol, rather than parameters in its film.
 const catalogueFacts = {
@@ -27,9 +27,9 @@ const catalogueFacts = {
  'zinc-electrolyte': { collection: 'proposed', status: 'Proposed task', environment: 'Simulated laboratory', label: 'Target', value: '≥99% charge recovery over 200 cycles', plate: '3D REPLAY' },
 };
 taskEntries.forEach((task, index) => Object.assign(task, catalogueFacts[task.id], { number: String(index + 1).padStart(2, '0') }));
-// Filter after numbering so archived task links and detail pages stay intact.
 const visibleTaskIds = new Set(['zinc-electrolyte', 'lab-replay']);
-const catalogueTasks = taskEntries.filter(task => visibleTaskIds.has(task.id));
+const catalogueTasks = taskEntries.filter(task => visibleTaskIds.has(task.id))
+ .map((task, index) => ({ ...task, number: String(index + 1).padStart(2, '0') }));
 const defaultFeature = catalogueTasks[0];
 function catalogueStateWindow() {
  if (!embedded) return window;

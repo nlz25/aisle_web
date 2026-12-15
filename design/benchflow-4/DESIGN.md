@@ -126,4 +126,4 @@ Stages that belong on the plate, not new copy:
 - Task 05 map: Crystal, Records, Model setup, Predictions, Sealed labels, Scoring. Stations: Input, Environment, Output, Verification.
 - Task 06 sections: Experimental loop, Formulation space, Observations, Interaction rules, Evaluation.
 - Task 07 sections: From molecular target to measured yield, Molecular target, Experimental feedback, Interaction rules, Evaluation.
-- Task 08 sections: Inside a 12-round experiment, Experiment log, What the model decides, How the chemical state evolves, One experiment two views of the lab, How recovery is scored.
+- Task 01 sections: Inside a 12-round experiment, Experiment log, What the model decides, How the chemical state evolves, One experiment two views of the lab, How recovery is scored.

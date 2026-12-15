@@ -107,7 +107,7 @@ catalogue = (ROOT / "tasks.html").read_text()
 homepage = (ROOT / "index.html").read_text()
 active_tasks = ["zinc-electrolyte", "lab-replay"]
 if re.findall(r'<article [^>]*data-task="([^"]+)"', catalogue) != active_tasks:
-    errors.append("Expected only Task 08 and Task 09 in the public catalogue")
+    errors.append("Expected only Task 01 and Task 02 in the public catalogue")
 for task in active_tasks:
     detail = (ROOT / "task-cards" / (task + ".html")).read_text()
     title = re.search(r"<h1[^>]*>([^<]+)</h1>", detail)
