@@ -30,7 +30,8 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, values):
         a = dict(values)
         if "film-card" in a.get("class", "").split():
-            self.films.append((a.get("data-topic"), a.get("data-desc"), a.get("data-video")))
+            video = a.get("data-video", "").partition("?")[0]
+            self.films.append((a.get("data-topic"), a.get("data-desc"), video))
         if tag == "html":
             self.html_lang = a.get("lang")
         if "id" in a:

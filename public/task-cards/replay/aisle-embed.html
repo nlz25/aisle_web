@@ -762,6 +762,32 @@ select:hover, button:hover, #followLabel:has(input:checked) {
 #chart text, #optical text { fill:#b1c3cf }
 #chart, #optical { color:var(--muted) }
 .ledgerSheet { color:#152643; color-scheme:light }
+#model option { color:var(--ink); background:#101519; font:400 13px/1.35 "DM Sans",system-ui,sans-serif }
+@supports (appearance:base-select) {
+  #model, #model::picker(select) { appearance:base-select }
+  #model { width: 190px }
+  #model::picker-icon { color:var(--accent); font-size:11px }
+  #selectors #model:is(:hover, :open) { border-color:var(--accent); background:#17222a }
+  #model::picker(select) {
+    background:#101519;
+    border:1px solid var(--edge);
+    border-radius:5px;
+    padding:4px;
+    margin-block:4px;
+    min-width:min(190px, 94vw);
+    max-width:94vw;
+    max-height:min(320px, 75dvh);
+    box-shadow:0 8px 24px #0007;
+    scrollbar-width:thin;
+  }
+  #model option { padding:6px 9px; border-radius:3px; gap:8px }
+  #model option:checked { color:#c5e3f5; background:#233744 }
+  #model option::checkmark { order:1; margin-left:auto; color:#a3cde6 }
+  #model option:is(:hover, :focus-visible) { color:white; background:#314858; outline:none }
+  @media (pointer:coarse) {
+    #model option { min-height:40px }
+  }
+}
 </style>
 <body>
 <header>

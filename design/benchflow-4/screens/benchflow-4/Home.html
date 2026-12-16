@@ -55,6 +55,27 @@
       animation: logoRoll 50s linear infinite;
     }
     .logo-marquee:hover .logo-track { animation-play-state: paused; }
+    #copy-email {
+      position: relative;
+      width: 36px;
+      height: 40px;
+      color: #8daec2;
+    }
+    #copy-email::before, #copy-email::after {
+      content: "";
+      position: absolute;
+      top: 11px;
+      left: 13px;
+      width: 11px;
+      height: 13px;
+      border: 1.5px solid currentColor;
+      border-radius: 2px;
+    }
+    #copy-email::after {
+      transform: translate(-4px, 4px);
+      background: #0a0a0a;
+    }
+    #copy-email:hover, #copy-email:focus-visible { color: #fff; }
     .map-plate {
       display: grid;
       place-items: center;
@@ -328,7 +349,7 @@
                 <span id="inspector-plate" class="text-on-surface-variant">Film 1 of 6</span>
               </div>
               <div class="border border-rule-grey bg-void-black mb-4 overflow-hidden">
-                <video id="inspector-video" class="w-full aspect-video object-cover block etching-filter" controls playsinline preload="none" poster="../../dist/assets/experiments/colour-matching.webp"></video>
+                <video id="inspector-video" class="w-full aspect-video object-contain block etching-filter" controls playsinline preload="none" poster="../../dist/assets/experiments/colour-matching.webp"></video>
               </div>
               <h3 id="inspector-title" class="font-serif font-semibold text-[22px] leading-[28px] text-on-surface mb-1">Colour matching</h3>
               <p id="inspector-desc" class="font-sans text-[14px] leading-[21px] text-on-surface-variant">
@@ -356,12 +377,12 @@
             </div>
           </article>
 
-          <article tabindex="0" role="button" data-region="Asia" data-topic="Colour matching &amp; resin transfer" data-desc="Colour formulation and resin-transfer experiments." data-meta="Asia · 00:25" data-img="../../dist/assets/experiments/bears.webp" data-video="../../dist/assets/experiments/bears.mp4" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
+          <article tabindex="0" role="button" data-region="Asia" data-topic="Colour matching &amp; resin transfer" data-desc="Colour formulation and resin-transfer experiments." data-meta="Asia · 06:41" data-img="../../dist/assets/experiments/bears.webp" data-video="../../dist/assets/experiments/bears.mp4?v=366735a75c71" class="film-card border border-rule-grey bg-surface p-4 cursor-pointer hover:border-deep-sky transition-colors">
             <div class="flex gap-3.5 items-start">
               <img src="../../dist/assets/experiments/bears.webp" alt="" class="w-24 h-16 object-cover border border-rule-grey shrink-0 etching-filter">
               <div class="min-w-0">
                 <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-sky-wash mb-1">
-                  <span>Asia</span><span>00:25</span>
+                  <span>Asia</span><span>06:41</span>
                 </div>
                 <h4 class="font-serif font-semibold text-[16px] leading-[20px] text-on-surface mb-1">Colour matching &amp; resin transfer</h4>
                 <p class="font-sans text-[13px] leading-[18px] text-on-surface-variant">Colour formulation and resin-transfer experiments.</p>
@@ -602,11 +623,9 @@
             <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer" class="text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Join our Slack ↗</a>
             <a href="https://discord.gg/SacfUdeyYq" target="_blank" rel="noopener noreferrer" class="text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Join our Discord ↗</a>
           </div>
-          <div class="relative">
-            <div class="inline-flex items-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium">
-              <a id="join-email" href="mailto:aisle.science@gmail.com" class="inline-flex items-center h-11 pl-4 pr-3 rounded-l-full hover:bg-white select-all">aisle.science@gmail.com</a>
-              <button id="copy-email" type="button" aria-label="Copy email address" class="h-11 px-3 rounded-r-full hover:bg-white border-l border-void-black/20">Copy</button>
-            </div>
+          <div class="relative flex items-center">
+            <a id="join-email" href="mailto:aisle.science@gmail.com" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5 select-all">aisle.science@gmail.com</a>
+            <button id="copy-email" type="button" aria-label="Copy email address" title="Copy email address"></button>
             <p id="email-status" role="status" class="absolute top-full left-0 mt-1 text-[13px] leading-5 text-on-surface-variant"></p>
           </div>
         </div>
@@ -746,7 +765,7 @@
     const emailLink = document.getElementById('join-email');
     const emailStatus = document.getElementById('email-status');
     emailLink.addEventListener('click', () => {
-      emailStatus.textContent = 'No email app? Use Copy.';
+      emailStatus.textContent = 'No email app? Use the copy icon.';
     });
     document.getElementById('copy-email').addEventListener('click', async () => {
       try {
