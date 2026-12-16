@@ -872,7 +872,7 @@ body {
 }
 
 /* Community and repository shortcuts; show their labels in the expanded mobile menu. */
-.nav-social { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 28px; min-height: 32px; }
+.nav-social { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px; }
 .nav-social svg { flex: none; }
 .nav-social-label { display: none; }
 @media (max-width: 780px) {
