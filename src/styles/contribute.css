@@ -163,8 +163,6 @@ body.contribute-page {
   .contribute { padding-block: 2.5rem; }
 }
 
-.contribute-page .site-header .brand-logo { width: clamp(48px, 10vw, 80px); height: auto; }
-.contribute-page .brand-full-name { font:500 15px "DM Sans",sans-serif }
 .contribute-page .site-header .header-inner { min-height:64px }
 .contribute-page .nav-links { font-size:14px }
 .contribute-page .site-footer .wordmark { font-size:15px }

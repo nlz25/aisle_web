@@ -141,7 +141,7 @@ main:focus:not(:focus-visible) {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
@@ -1784,18 +1784,18 @@ main:focus:not(:focus-visible) {
   flex-wrap: nowrap;
 }
 
-/* Project wordmark, with a compact mobile treatment. */
-
-.brand {
-  gap: 8px;
-}
-
 .brand-logo {
   display: block;
-  width: 150px;
-  height: auto;
+  width: 80px;
+  height: 60px;
   object-fit: contain;
   flex: none;
+}
+
+.brand span {
+  font: 600 30px/1 "Source Serif 4", Georgia, serif;
+  letter-spacing: 0.06em;
+  color: #d8d6d0;
 }
 
 .header-inner {
@@ -1919,20 +1919,12 @@ main:focus:not(:focus-visible) {
   }
 }
 
-@media (max-width:780px) {
-  .brand-logo {
-    width: 132px;
-  }
-
-  .brand {
-    gap: 6px;
-  }
+@media (min-width:768px) and (max-width:959px) {
+  .brand span { display: none; }
 }
-
-@media (max-width:390px) {
-  .brand-logo {
-    width: 120px;
-  }
+@media (max-width:767px) {
+  .brand-logo { width: 44px; height: 36px; }
+  .brand span { font-size: 24px; }
 }
 
 /* Anchor the brand and navigation to the viewport edges on every page. */
@@ -1969,7 +1961,3 @@ main:focus:not(:focus-visible) {
   border: 0;
   background: #050505;
 }
-
-/* Supplied orbital mark: keep the existing navigation height. */
-.brand-logo.brand-logo-orbital { width: 100px; height: 76px; }
-@media (max-width: 780px) { .brand-logo.brand-logo-orbital { width: 82px; height: 64px; } }

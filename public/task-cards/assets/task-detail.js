@@ -12,9 +12,9 @@
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="task-skip" href="#main">Skip to content</a>
     <header class="task-site-header">
-      <a class="task-brand" href="${home}">
-        <img src="${logo}" alt="" width="28" height="28">
-        <span>AI Scientists' Last Exam</span>
+      <a class="task-brand" aria-label="AISLE – AI Scientists' Last Exam" href="${home}">
+        <img src="${logo}" alt="" width="80" height="60">
+        <span>AISLE</span>
       </a>
       <nav aria-label="Main navigation">
         <a href="${home}">Home</a>

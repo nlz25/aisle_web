@@ -17,7 +17,6 @@ body.task-detail-page {
   border-bottom: 1px solid #28445c;
   background: #0c1018f2;
 }
-.task-site-header img { display: block; width: clamp(125px, 11vw, 181px); height: auto; }
 .task-site-header nav { display: flex; flex-wrap: wrap; gap: 5px clamp(16px, 2.2vw, 40px); }
 .task-site-header a { color: #b8c4d5; font-size: 15px; text-decoration: none; }
 .task-site-header nav a { padding: 7px 0; }
@@ -174,16 +173,13 @@ body.task-detail-page {
   position: sticky;
   top: 0;
   z-index: 20;
-  min-height: 64px;
+  min-height: 76px;
   background: #050505;
   border-bottom: 1px solid #2b2b2b;
 }
 .task-detail-page .task-detail-main :is(h1, h2, h3, section, [id]) {
   scroll-margin-top: 80px;
 }
-.task-brand { display: inline-flex; align-items: center; gap: 12px; color: #d8d6d0; }
-.task-brand img { width: clamp(48px, 10vw, 80px); height: auto; }
-.task-brand span { font: 500 15px/1 "DM Sans", sans-serif; letter-spacing: -0.01em; }
 .task-site-header nav a { color: #aaa9a4; font-size: 14px; }
 .task-site-header nav a[aria-current] { color: #d8d6d0; box-shadow: none; }
 .task-site-header nav a[aria-current]::before {
@@ -200,7 +196,6 @@ body.task-detail-page {
 
 @media (max-width: 650px) {
   .task-site-header { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 14px; gap: 8px; min-height: 58px; }
-  .task-brand span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .task-site-header nav { gap: 3px clamp(8px, 3vw, 15px); }
   .task-site-header nav a { font-size: 13px; }
   .task-detail-page .task-detail-main,
