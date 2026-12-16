@@ -2,7 +2,7 @@
 
 The Tasks page embeds the catalogue in `public/task-cards/`. It contains eight task detail pages and a cross-task 3D replay (card 02), workflow maps, and interactive scenes. Card/list browsing, search, and deep links work in the embedded and standalone catalogue.
 
-The catalogue currently shows only Task 01 and Task 02. Edit `visibleTaskIds` in `public/task-cards/app.js` to restore other entries. The public catalogue uses its own numbering. Direct links to archived detail pages still work.
+The homepage and both catalogues show Task 02. The standalone catalogue uses `publishedNumbers` in `public/task-cards/app.js`. The build redirects the archived Task 01 detail page to Tasks and excludes its experiment assets.
 
 Task 01 adds the zinc-ion electrolyte digital twin. Its browser replay reads the public device events from one 12-round run and renders the layout-3 workcell with the Three.js runtime already bundled for Task 04. The [asset and run notes](../public/task-cards/assets/zinc/provenance.html) document the source, time compression, and geometry credits. The catalogue opens the task overview without loading the 3D scene.
 

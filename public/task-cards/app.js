@@ -27,9 +27,10 @@ const catalogueFacts = {
  'zinc-electrolyte': { collection: 'proposed', status: 'Proposed task', environment: 'Simulated laboratory', label: 'Target', value: '≥99% charge recovery over 200 cycles', plate: '3D REPLAY' },
 };
 taskEntries.forEach((task, index) => Object.assign(task, catalogueFacts[task.id], { number: String(index + 1).padStart(2, '0') }));
-const visibleTaskIds = new Set(['zinc-electrolyte', 'lab-replay']);
-const catalogueTasks = taskEntries.filter(task => visibleTaskIds.has(task.id))
- .map((task, index) => ({ ...task, number: String(index + 1).padStart(2, '0') }));
+const publishedNumbers = { 'lab-replay': '02' };
+const catalogueTasks = taskEntries
+ .filter(task => publishedNumbers[task.id])
+ .map(task => ({ ...task, number: publishedNumbers[task.id] }));
 const defaultFeature = catalogueTasks[0];
 function catalogueStateWindow() {
  if (!embedded) return window;
@@ -107,12 +108,11 @@ const catalog = `<main class="wrap catalogue-main">
    <div id="task-results" hidden>
    <div class="catalog-toolbar">
      <label class="task-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="task-search" type="search" placeholder="Search tasks…" aria-label="Search tasks" autocomplete="off" maxlength="160"></label>
-     <span id="task-result-count" role="status" aria-atomic="true">${catalogueTasks.length} tasks</span>
+     <span id="task-result-count" role="status" aria-atomic="true">${catalogueTasks.length} ${catalogueTasks.length === 1 ? 'task' : 'tasks'}</span>
    </div>
    <section id="visual-panel" aria-labelledby="visual-tab" hidden><div class="card-grid">${renderCards()}</div></section>
    <section id="list-panel" aria-labelledby="list-tab" hidden>${renderTaskList()}</section>
    <div class="catalog-empty" id="task-empty" hidden><h3>No tasks found</h3><p>Try a different keyword or browse all tasks.</p><button type="button" id="clear-task-search">Clear search</button></div>
-   <p class="catalog-footnote">Proposed tasks are workflow proposals and are not included in AISLE benchmark scores.</p>
    </div>
  </section>
 </main>`;
@@ -263,7 +263,7 @@ if(document.body.dataset.page==='catalog'){
  markPreview();
  // The featured map listens for change, and its first paint can run after this
  // script. Re-apply the URL task once that listener exists so select, map, and
- // preview agree on first load, including when task is absent (zinc).
+ // preview agree on first load, including when a task is hidden.
  const initialFeature=selected;
  const publishFeaturedTask=()=>{
   selected=initialFeature;

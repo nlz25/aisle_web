@@ -24,7 +24,7 @@ from sitegen.pages.contribute import contribute, contributor, contribute_admin, 
 DESCRIPTION = "AISLE (AI Scientists' Last Exam) benchmarks AI scientists through real wet-lab experiments and simulations. Explore tasks, scores and the leaderboard."
 PAGE_DESCRIPTIONS = {
     "leaderboard.html": "Compare AI scientists on AISLE's wet- and dry-experiment leaderboards, covering optimization, safety, robustness and multimodal reasoning.",
-    "tasks.html": "Explore zinc-ion electrolyte formulation in a digital twin and replay AISLE experiments in a 3D lab.",
+    "tasks.html": "Replay AISLE laboratory experiments and explore how AI agents use measurements to plan their next steps.",
     "contribute.html": "Contribute experiments and connect your laboratory to AISLE, the AI Scientists' Last Exam benchmark for scientific agents.",
 }
 WORKSPACE_OUTPUT = ROOT / "services/contribute/.wrangler/workspace"
@@ -163,7 +163,14 @@ def main():
 
     if DIST.exists():
         shutil.rmtree(DIST)
-    shutil.copytree(PUBLIC, DIST)
+    # Keep the archived experiment in source control and send old bookmarks to Tasks.
+    shutil.copytree(PUBLIC, DIST, ignore=shutil.ignore_patterns("zinc-electrolyte.html", "zinc"))
+    (DIST / "task-cards/zinc-electrolyte.html").write_text(
+        '<!doctype html><html lang="en"><meta charset="utf-8"><title>Scientific Tasks — AISLE</title>'
+        '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../tasks.html">'
+        '<a href="../tasks.html">View AISLE tasks</a></html>',
+        encoding="utf-8",
+    )
     write_site_assets(DIST, version)
     workspace_prefix = origin + "/" if origin else ""
     pages = [

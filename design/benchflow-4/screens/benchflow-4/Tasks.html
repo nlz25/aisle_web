@@ -99,7 +99,7 @@
           <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">AISLE · Benchmark Suite</span>
           <h1 class="font-serif font-semibold text-[32px] leading-[38px] tracking-[-0.48px] text-on-surface mb-2">Scientific Tasks</h1>
           <p class="font-sans text-[16px] leading-[24px] text-on-surface-variant">
-            Explore a zinc-ion digital twin and replay experiments from the AISLE robotic lab.
+            Replay 50 experimental runs and see how AI agents use measurements to plan their next steps.
           </p>
         </div>
         <img class="page-engraving" src="../../dist/assets/benchflow/phases.svg" width="600" height="260" alt="">
@@ -110,7 +110,7 @@
         <div class="flex items-center flex-wrap gap-3">
           <label class="sr-only" for="task-search">Search tasks</label>
           <input id="task-search" type="search" placeholder="Search tasks…" class="text-sm w-56">
-          <span id="task-count" role="status" class="font-mono text-xs text-on-surface-variant">2 tasks</span>
+          <span id="task-count" role="status" class="font-mono text-xs text-on-surface-variant">1 task</span>
           <div role="group" aria-label="Task layout" class="flex">
             <button type="button" data-view-mode="cards" aria-controls="task-cards-grid" aria-pressed="false">Cards</button>
             <button type="button" data-view-mode="list" aria-controls="task-cards-grid" aria-pressed="true">List</button>
@@ -118,28 +118,7 @@
         </div>
       </section>
       <p id="task-empty" hidden class="py-6 text-on-surface-variant">No matching tasks. Try a different term or clear the search.</p>
-      <div id="task-cards-grid" data-view="list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="zinc-electrolyte" data-replay="../../task-cards/assets/zinc/replay.html" id="task-zinc-electrolyte">
-          <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
-            <span class="text-sky-wash">TASK 01</span><span>3D REPLAY</span>
-          </div>
-          <img src="../../task-cards/assets/zinc/workcell.webp" alt="Zinc electrolyte digital workcell" class="w-full h-36 object-cover bg-void-black block">
-          <div class="p-4 flex-1 flex flex-col gap-2">
-            <span class="font-mono text-[11px] text-on-surface-variant">Proposed task</span>
-            <h3 class="font-serif font-semibold text-[17px] leading-[22px] text-on-surface"><a class="card-title text-on-surface no-underline" href="../../task-cards/zinc-electrolyte.html">Zinc-Ion Electrolyte Formulation Optimisation in a Digital Twin</a></h3>
-            <p class="font-sans text-[13px] leading-[19px] text-on-surface-variant">Choose stocks, consumables and instruments to formulate an aqueous electrolyte that recovers at least 99% of the charge used to plate zinc.</p>
-            <p class="font-mono text-[11px] text-on-surface-variant mt-auto pt-2"><strong class="text-on-surface">Target:</strong> ≥99% charge recovery over 200 cycles</p>
-            <div class="task-tags flex flex-wrap gap-1.5 pt-1">
-              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Electrochemistry</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 border border-rule-grey bg-surface-card text-on-surface-variant">Digital twin</span>
-            </div>
-          </div>
-          <div class="px-4 py-2.5 border-t border-rule-grey flex justify-between font-mono text-[11px]">
-            <button type="button" aria-controls="task-stage" aria-expanded="false" class="card-preview text-sky-wash bg-transparent cursor-pointer" data-preview="zinc-electrolyte"><span aria-hidden="true">▷</span> Load 3D replay</button>
-            <a href="../../task-cards/zinc-electrolyte.html" class="card-open text-sky-wash no-underline">View task ↗</a>
-          </div>
-        </article>
-
+      <div id="task-cards-grid" data-view="list" class="grid grid-cols-1 gap-5">
         <article class="task-card border border-rule-grey bg-surface flex flex-col" data-task="lab-replay" data-replay="../../task-cards/replay/aisle-embed.html?lang=en&amp;v=5" id="task-lab-replay">
           <div class="p-3.5 border-b border-rule-grey bg-surface-card flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
             <span class="text-sky-wash">TASK 02</span><span>3D REPLAY</span>
@@ -171,9 +150,6 @@
         </div>
         <p role="status" id="replay-status" class="text-sm text-on-surface-variant"></p>
       </section>
-      <p class="mt-8 text-[13px] text-on-surface-variant">
-        Proposed tasks are workflow proposals and are not included in AISLE benchmark scores.
-      </p>
     </div>
   </main>
 

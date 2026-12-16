@@ -105,12 +105,18 @@ for path, page in pages.items():
     if path.name in {"index.html", "leaderboard.html"} and path.read_text().count("data-ranking-panel ") != 7:
         errors.append(f"{path}: expected 7 wet/dry category views")
 
-# Keep the preview catalogue aligned with the two published detail pages.
+# Keep task numbers stable when other entries are archived.
 catalogue = (ROOT / "tasks.html").read_text()
 homepage = (ROOT / "index.html").read_text()
-active_tasks = ["zinc-electrolyte", "lab-replay"]
+active_tasks = ["lab-replay"]
 if re.findall(r'<article [^>]*data-task="([^"]+)"', catalogue) != active_tasks:
-    errors.append("Expected only Task 01 and Task 02 in the public catalogue")
+    errors.append("Expected only Task 02 in the public catalogue")
+for surface in (homepage, catalogue):
+    if "TASK 02" not in surface or "zinc-electrolyte" in surface or "TASK 01" in surface:
+        errors.append("Only Task 02 should appear on the homepage and Tasks page")
+for path in ROOT.rglob("*.html"):
+    if re.search(r"<title[^>]*>[^<]*BenchFlow", path.read_text(), re.I):
+        errors.append(f"Design name in page title: {path}")
 for task in active_tasks:
     detail = (ROOT / "task-cards" / (task + ".html")).read_text()
     title = re.search(r"<h1[^>]*>([^<]+)</h1>", detail)
