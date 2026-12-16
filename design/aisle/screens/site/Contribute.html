@@ -43,6 +43,11 @@
     .skip:focus { transform: none; }
     :focus-visible { outline: 2px solid #7496ad; outline-offset: 2px; }
     main:focus:not(:focus-visible) { outline: none; }
+    #main h1 { font-size: clamp(38px, 4.6vw, 62px); }
+    #main .page-engraving { width: 100%; max-width: 580px; }
+    @media (min-width: 1024px) {
+      #main .page-engraving { width: 48%; max-width: 620px; }
+    }
   </style>
 </head>
 <body class="font-sans text-[16px] leading-[24px] bg-surface text-on-surface min-h-screen flex flex-col">
@@ -67,25 +72,21 @@
     </div>
   </header>
 
-  <main id="main" tabindex="-1" class="flex-1 intaglio-field py-14 px-6">
-    <div class="max-w-[1280px] mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="max-w-[640px] page-intro">
-          <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">AISLE · Contribute</span>
-          <h1 class="font-serif font-semibold text-[32px] leading-[38px] tracking-[-0.48px] text-on-surface mb-3">Want to contribute a task?</h1>
-          <p class="font-sans text-[16px] leading-[24px] text-on-surface-variant mb-6">
-            Join our Slack and message <strong class="font-semibold text-on-surface whitespace-nowrap">Xu Huang</strong> with your background and a rough idea. We’ll help you shape it and guide you through the next steps.
-          </p>
+  <main id="main" tabindex="-1" class="flex-1 flex items-center intaglio-field py-14 px-6">
+    <div class="w-full max-w-[1280px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
+      <section class="w-full max-w-[580px] min-w-0" aria-labelledby="contribute-title">
+        <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-3">AISLE · Contribute</span>
+        <h1 id="contribute-title" class="font-serif font-semibold text-on-surface mb-5">Want to contribute a task?</h1>
+        <p class="text-[17px] lg:text-[18px] leading-[1.6] text-balance text-on-surface-variant mb-7">
+          Join our Slack and message <strong class="font-semibold text-on-surface whitespace-nowrap">Xu Huang</strong> with your background and a rough idea. We’ll help you shape it and guide you through the next steps.
+        </p>
+        <div class="flex flex-wrap items-center gap-x-5 lg:gap-x-7 gap-y-1">
           <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#8daec2] text-void-black text-[15px] font-semibold px-6 h-11 no-underline transition-colors hover:bg-[#a9c9db]">Join Slack <span aria-hidden="true">↗</span></a>
+          <a href="Tasks.html" class="text-[14px] font-medium text-on-surface no-underline hover:text-sky-wash inline-flex items-center gap-1 h-11">Explore existing tasks <span aria-hidden="true">→</span></a>
         </div>
-        <img class="page-engraving" src="../../dist/assets/aisle/trajectory.svg" width="600" height="260" alt="">
-      </div>
-
-      <!-- Quiet Links Row -->
-      <div class="pt-8 border-t border-rule-grey flex flex-wrap items-center gap-x-8 gap-y-4 text-[14px] font-medium">
-        <a href="Tasks.html" class="text-on-surface no-underline hover:text-sky-wash inline-flex items-center gap-1">Explore existing tasks <span aria-hidden="true">→</span></a>
-        <a href="mailto:aisle.science@gmail.com" class="text-on-surface-variant no-underline hover:text-on-surface">Contact the AISLE team (aisle.science@gmail.com)</a>
-      </div>
+        <a href="mailto:aisle.science@gmail.com" class="inline-block mt-4 text-[14px] text-on-surface-variant hover:text-on-surface hover:underline underline-offset-4">aisle.science@gmail.com</a>
+      </section>
+      <img class="page-engraving" src="../../dist/assets/aisle/trajectory.svg" width="600" height="260" alt="">
     </div>
   </main>
 

@@ -610,15 +610,17 @@
       </div>
     </section>
 
-    <!-- Join the network (#join) -->
-    <section id="join" class="py-16 px-6 bg-surface-dim">
-      <div class="max-w-[1280px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div>
-          <h2 class="font-serif font-normal text-[28px] leading-[34px] text-on-surface mb-2">Join the network</h2>
-          <p class="font-sans text-[15px] text-on-surface-variant">Contribute experiments, connect your lab, or collaborate on AI evaluation.</p>
+    <!-- Task contributions (#join) -->
+    <section id="join" aria-labelledby="join-title" class="py-16 px-6 bg-surface-dim">
+      <div class="max-w-[1280px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-[680px]">
+          <h2 id="join-title" class="font-serif font-semibold text-[30px] md:text-[36px] leading-[1.15] tracking-[-0.025em] text-on-surface mb-3">Want to contribute a task?</h2>
+          <p class="font-sans text-[16px] leading-[1.6] text-pretty text-on-surface-variant">
+            Join our Slack and message <strong class="font-semibold text-on-surface whitespace-nowrap">Xu Huang</strong> with your background and a rough idea. We’ll help you shape it and guide you through the next steps.
+          </p>
         </div>
-        <div class="flex flex-wrap items-center gap-5 lg:shrink-0">
-          <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Join our Slack ↗</a>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-4 lg:shrink-0">
+          <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#8daec2] text-void-black text-[15px] font-semibold px-6 h-11 no-underline transition-colors hover:bg-[#a9c9db]">Join Slack <span aria-hidden="true">↗</span></a>
           <div class="relative flex items-center">
             <a id="join-email" href="mailto:aisle.science@gmail.com" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5 select-all">aisle.science@gmail.com</a>
             <button id="copy-email" type="button" aria-label="Copy email address" title="Copy email address"></button>
