@@ -145,10 +145,6 @@ def publish_benchflow(dist, workspace_prefix):
         text = text.replace('href="Leaderboard.html"', 'href="leaderboard.html"')
         text = text.replace('href="Tasks.html"', 'href="tasks.html"')
         text = text.replace('href="Contribute.html"', 'href="contribute.html"')
-        text = text.replace(
-            "https://github.com/MasterAI-EAM/ai-scientists-last-exam",
-            "https://github.com/ZiChenWang114514/ai-scientists-last-exam",
-        )
         (dist / dest_name).write_text(text, encoding="utf-8")
 
 

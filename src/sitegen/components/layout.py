@@ -6,7 +6,7 @@ from .hand import HAND_ATLAS
 
 DISCORD_URL = "https://discord.gg/SacfUdeyYq"
 
-GITHUB_URL = "https://github.com/ZiChenWang114514/ai-scientists-last-exam"
+GITHUB_URL = "https://github.com/MasterAI-EAM/ai-scientists-last-exam"
 
 CONTRIBUTE_PAGES = {"contribute.html", "contributor.html", "contribute-admin.html"}
 
