@@ -24,7 +24,7 @@ DESCRIPTION = "AISLE (AI Scientists' Last Exam) benchmarks AI scientists through
 PAGE_DESCRIPTIONS = {
     "leaderboard.html": "Compare AI scientists on AISLE's wet- and dry-experiment leaderboards, covering optimization, safety, robustness and multimodal reasoning.",
     "tasks.html": "Replay AISLE laboratory experiments and explore how AI agents use measurements to plan their next steps.",
-    "contribute.html": "Contribute experiments and connect your laboratory to AISLE, the AI Scientists' Last Exam benchmark for scientific agents.",
+    "contribute.html": "Join AISLE on Slack to share your idea and work with our team to develop a scientific task.",
 }
 WORKSPACE_OUTPUT = ROOT / "services/contribute/.wrangler/workspace"
 
@@ -167,7 +167,7 @@ def main():
         ("index.html", "AI Scientists' Last Exam", home),
         ("leaderboard.html", "Experimental results", leaderboard),
         ("tasks.html", "Tasks", tasks),
-        ("contribute.html", "Contribute an experiment", lambda: contribute(workspace_prefix)),
+        ("contribute.html", "Contribute a task", contribute),
         ("contributor.html", "Contributor workspace", contributor),
         ("contribute-admin.html", "Contribution review", contribute_admin),
     ]

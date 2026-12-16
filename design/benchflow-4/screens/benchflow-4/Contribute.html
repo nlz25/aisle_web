@@ -43,7 +43,6 @@
     .skip:focus { transform: none; }
     :focus-visible { outline: 2px solid #7496ad; outline-offset: 2px; }
     main:focus:not(:focus-visible) { outline: none; }
-    #paths { scroll-margin-top: 80px; }
   </style>
 </head>
 <body class="font-sans text-[16px] leading-[24px] bg-surface text-on-surface min-h-screen flex flex-col">
@@ -73,53 +72,17 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="max-w-[640px] page-intro">
           <span class="font-mono text-[12px] text-sky-wash uppercase tracking-[0.08em] block mb-2">AISLE · Contribute</span>
-          <h1 class="font-serif font-semibold text-[32px] leading-[38px] tracking-[-0.48px] text-on-surface mb-3">Contribute an experiment</h1>
-          <p class="font-sans text-[16px] leading-[24px] text-on-surface-variant mb-4">
-            Help us test scientific reasoning against reproducible experiments. Share a computational task or submit the complete package from a physical experiment.
+          <h1 class="font-serif font-semibold text-[32px] leading-[38px] tracking-[-0.48px] text-on-surface mb-3">Want to contribute a task?</h1>
+          <p class="font-sans text-[16px] leading-[24px] text-on-surface-variant mb-6">
+            Join our Slack and message <strong class="font-semibold text-on-surface whitespace-nowrap">Xu Huang</strong> with your background and a rough idea. We’ll help you shape it and guide you through the next steps.
           </p>
+          <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#8daec2] text-void-black text-[15px] font-semibold px-6 h-11 no-underline transition-colors hover:bg-[#a9c9db]">Join Slack <span aria-hidden="true">↗</span></a>
         </div>
         <img class="page-engraving" src="../../dist/assets/benchflow/trajectory.svg" width="600" height="260" alt="">
       </div>
 
-      <!-- Two-Path Editorial Grid -->
-      <section id="paths" class="border-t border-rule-grey pt-10">
-        <h2 class="font-serif font-normal text-[28px] leading-[34px] text-on-surface mb-6">Choose a contribution path</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <article class="border border-rule-grey bg-surface-card p-8 flex flex-col justify-between">
-            <div>
-              <span class="font-mono text-[12px] text-sky-wash block mb-2">01 · Computational</span>
-              <h3 class="font-serif font-normal text-[28px] leading-[34px] tracking-[-0.28px] text-on-surface mb-3">Dry Lab</h3>
-              <ol class="path-steps">
-                <li>Create a task in your workspace.</li>
-                <li>Include its ID in your GitHub pull request.</li>
-                <li>Link the pull request and submit for review.</li>
-              </ol>
-            </div>
-            <div>
-              <a href="contributor.html?kind=dry" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium px-5 h-10 no-underline hover:bg-white">Start a Dry Lab task</a>
-            </div>
-          </article>
-
-          <article class="border border-rule-grey bg-surface-card p-8 flex flex-col justify-between">
-            <div>
-              <span class="font-mono text-[12px] text-sky-wash block mb-2">02 · Physical</span>
-              <h3 class="font-serif font-normal text-[28px] leading-[34px] tracking-[-0.28px] text-on-surface mb-3">Wet Lab</h3>
-              <ol class="path-steps">
-                <li>Create a task and upload one ZIP archive.</li>
-                <li>Submit the package for review.</li>
-                <li>Keep lab availability and notices up to date.</li>
-              </ol>
-            </div>
-            <div>
-              <a href="contributor.html?kind=wet" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium px-5 h-10 no-underline hover:bg-white">Start a Wet Lab task</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <!-- Quiet Links Row -->
-      <div class="mt-12 pt-8 border-t border-rule-grey flex flex-wrap items-center gap-8 text-[14px] font-medium">
-        <a href="contributor.html" class="text-on-surface no-underline hover:text-sky-wash inline-flex items-center gap-1">Open your workspace <span aria-hidden="true">→</span></a>
+      <div class="pt-8 border-t border-rule-grey flex flex-wrap items-center gap-x-8 gap-y-4 text-[14px] font-medium">
         <a href="Tasks.html" class="text-on-surface no-underline hover:text-sky-wash inline-flex items-center gap-1">Explore existing tasks <span aria-hidden="true">→</span></a>
         <a href="mailto:aisle.science@gmail.com" class="text-on-surface-variant no-underline hover:text-on-surface">Contact the AISLE team (aisle.science@gmail.com)</a>
       </div>

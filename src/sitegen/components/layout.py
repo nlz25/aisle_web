@@ -6,6 +6,8 @@ from .hand import HAND_ATLAS
 
 GITHUB_URL = "https://github.com/MasterAI-EAM/ai-scientists-last-exam"
 
+SLACK_URL = "https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw"
+
 CONTRIBUTE_PAGES = {"contribute.html", "contributor.html", "contribute-admin.html"}
 
 
@@ -26,7 +28,7 @@ def header(page, site_prefix="", version=""):
     <header class="site-header"><div class="wrap header-inner">
       <a class="brand" aria-label="AISLE – AI Scientists' Last Exam" href="{site_prefix}index.html"><img class="brand-logo" src="assets/brand/aisle-orbital.svg?v={version}" alt="" width="80" height="60"><span>AISLE</span></a>
       <nav class="nav-links" id="main-navigation" aria-label="Main navigation">{nav}</nav>
-      <a class="workspace-slack" href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer" aria-label="Join AISLE on Slack" title="Join AISLE on Slack"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/brand/slack.svg#mark"/></svg></a>
+      <a class="workspace-slack" href="{SLACK_URL}" target="_blank" rel="noopener noreferrer" aria-label="Join AISLE on Slack" title="Join AISLE on Slack"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/brand/slack.svg#mark"/></svg></a>
       <div class="nav-side">
       <button class="menu-toggle" aria-controls="main-navigation" aria-expanded="false">Menu +</button></div>
     </div></header>'''

@@ -1,35 +1,19 @@
 """Public contribution entry and the two authenticated workspaces."""
 
 from ..components.contact import CONTACT_MAILTO
+from ..components.layout import SLACK_URL
 
 
-def contribute(workspace_prefix=""):
+def contribute():
     return f'''
 <main id="main" tabindex="-1" class="wrap contribute">
   <section class="contribute-hero">
     <p class="contribute-kicker">AISLE · Contribute</p>
-    <h1>Contribute an experiment</h1>
-    <p>Help us test scientific reasoning against reproducible experiments. Share a computational task or submit the complete package from a physical experiment.</p>
-    <a class="contribute-button" href="#paths">Choose a contribution path</a>
+    <h1>Want to contribute a task?</h1>
+    <p>Join our Slack and message <strong>Xu Huang</strong> with your background and a rough idea. We’ll help you shape it and guide you through the next steps.</p>
+    <a class="contribute-button" href="{SLACK_URL}" target="_blank" rel="noopener noreferrer">Join Slack <span aria-hidden="true">↗</span></a>
   </section>
-  <section id="paths" aria-labelledby="paths-title">
-    <h2 id="paths-title">Choose a contribution path</h2>
-    <div class="contribute-grid">
-      <article class="contribute-card">
-        <p class="contribute-kicker">01 · Computational</p>
-        <h3>Dry Lab</h3>
-        <p>Create an AISLE task, include its ID in your GitHub pull request, and link the PR in your workspace.</p>
-        <a class="contribute-button secondary" href="{workspace_prefix}contributor.html?kind=dry">Start a Dry Lab task</a>
-      </article>
-      <article class="contribute-card">
-        <p class="contribute-kicker">02 · Physical</p>
-        <h3>Wet Lab</h3>
-        <p>Upload your entire experiment package as one ZIP. Track review and update the lab availability and notices for each task.</p>
-        <a class="contribute-button secondary" href="{workspace_prefix}contributor.html?kind=wet">Start a Wet Lab task</a>
-      </article>
-    </div>
-  </section>
-  <p class="contribute-links"><a href="{workspace_prefix}contributor.html">Open your workspace</a><a href="tasks.html">Explore existing tasks</a><a href="{CONTACT_MAILTO}">Contact the AISLE team</a></p>
+  <p class="contribute-links"><a href="tasks.html">Explore existing tasks</a><a href="{CONTACT_MAILTO}">Contact the AISLE team</a></p>
 </main>'''
 
 
