@@ -224,7 +224,7 @@ body[data-page="catalog"] .header {
   width: 100%;
   gap: 16px;
   justify-content: space-between;
-  height: 76px;
+  height: 65px;
   padding: 0 24px;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -364,7 +364,7 @@ body[data-page="catalog"] .header nav a.active { color: var(--ink); box-shadow: 
 
 .catalog-slack { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; }
 @media (max-width: 767px) {
-  body[data-page="catalog"] .header { height: 58px; gap: 10px; padding-inline: 16px; }
+  body[data-page="catalog"] .header { height: 53px; gap: 10px; padding-inline: 16px; }
 }
 @media (max-width: 600px) {
   body[data-page="catalog"] .header { height: auto; flex-wrap: wrap; gap: 0; }

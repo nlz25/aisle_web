@@ -156,7 +156,7 @@ body {
 }
 
 .site-header .header-inner {
-  height: 76px;
+  height: 64px;
   padding-inline: 24px;
 }
 
@@ -455,7 +455,7 @@ body {
 
 @media (max-width:780px) {
   .site-header .header-inner {
-    height: 70px;
+    height: 52px;
   }
 
   .nav-links {
@@ -856,9 +856,10 @@ body {
 
 /* Community and repository shortcuts; show their labels in the expanded mobile menu. */
 .nav-social { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px; }
-.nav-social svg { flex: none; }
+.nav-social svg, .workspace-slack svg { flex: none; width: 30px; height: 30px; }
 .nav-social-label { display: none; }
 @media (max-width: 780px) {
+  .nav-social svg, .workspace-slack svg { width: 27px; height: 27px; }
   .nav-social { justify-content: flex-start; }
   .nav-social-label { display: inline; }
 }

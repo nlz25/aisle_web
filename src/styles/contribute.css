@@ -163,7 +163,6 @@ body.contribute-page {
   .contribute { padding-block: 2.5rem; }
 }
 
-.contribute-page .site-header .header-inner { min-height:64px }
 .contribute-page .site-footer .wordmark { font-size:15px }
 .contribute-workspace .contribute-kicker { font:12px "JetBrains Mono",monospace; margin-top:32px }
 .contribute-workspace .contribute-message { max-width:620px; line-height:1.6 }

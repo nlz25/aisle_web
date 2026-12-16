@@ -171,6 +171,7 @@
   :is(.catalogue-main, .task-detail-main) .task-map-seek { flex-basis: auto; }
 }
 
+:is(.catalog-slack, .task-slack) svg { width: 30px; height: 30px; }
 header a.task-brand {
   display: inline-flex;
   align-items: center;
@@ -179,14 +180,15 @@ header a.task-brand {
   text-decoration: none;
   color: #d8d6d0;
 }
-.task-brand img { display: block; width: 80px; height: 60px; object-fit: contain; }
-.task-brand span { font: 600 30px/1 "Source Serif 4", Georgia, serif; letter-spacing: 0.06em; }
+.task-brand img { display: block; width: 64px; height: 48px; object-fit: contain; }
+.task-brand span { font: 600 26px/1 "Source Serif 4", Georgia, serif; letter-spacing: 0.06em; }
 @media (min-width: 768px) and (max-width: 959px) {
   .task-brand span { display: none; }
 }
 @media (max-width: 767px) {
-  .task-brand img { width: 44px; height: 36px; }
-  .task-brand span { font-size: 24px; }
+  :is(.catalog-slack, .task-slack) svg { width: 27px; height: 27px; }
+  .task-brand img { width: 40px; height: 32px; }
+  .task-brand span { font-size: 22px; }
 }
 
 body[data-page="catalog"] .header nav,
@@ -223,5 +225,5 @@ body[data-page="catalog"] .header nav a,
     order: 1;
   }
   body[data-page="catalog"] .header nav a,
-  .task-site-header nav a { min-height: 40px; }
+  .task-site-header nav a { min-height: 40px; font-size: clamp(12px, 3.7vw, 16px); }
 }

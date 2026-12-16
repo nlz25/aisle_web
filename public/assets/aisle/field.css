@@ -83,10 +83,9 @@ body .page-intro { align-self:center; max-width:650px }
 }
 @media(max-width:767px) {
   body > header, body > footer, #main.intaglio-field, #main > section:not(.lab-banner) { padding-inline:16px }
-  body > header > div:last-child { gap:10px; height:58px }
-  body > header > div > div:last-child { display:none }
+  body > header > div:last-child { gap:10px }
   body > header nav[aria-label] { gap:clamp(6px,2vw,14px); overflow-x:auto }
-  body > header nav a { font-size:16px }
+  body > header nav a { font-size:clamp(14px, calc(4vw - 10px), 16px) }
   body > footer nav { gap:14px }
   body > footer > div { flex-direction:column; align-items:flex-start }
   #main.intaglio-field, #main > section:not(.lab-banner) { padding-block:44px }
@@ -201,8 +200,9 @@ button.field-view[aria-pressed=true] { cursor:zoom-out }
 
 @media (max-width: 767px) {
   #community-links { display: flex; margin-left: auto; }
-  #community-links a:not(.slack-invite) { display: none; }
+  #community-links svg { width: 27px; height: 27px; }
 }
 @media (max-width: 600px) {
   header nav[aria-label="Primary"] { order: 1; }
+  body > header nav a { font-size: clamp(12px, 3.7vw, 16px); }
 }

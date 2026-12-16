@@ -727,7 +727,7 @@ main:focus:not(:focus-visible) {
   .nav-links {
     display: none;
     position: absolute;
-    top: 69px;
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--paper);
@@ -1786,14 +1786,14 @@ main:focus:not(:focus-visible) {
 
 .brand-logo {
   display: block;
-  width: 80px;
-  height: 60px;
+  width: 64px;
+  height: 48px;
   object-fit: contain;
   flex: none;
 }
 
 .brand span {
-  font: 600 30px/1 "Source Serif 4", Georgia, serif;
+  font: 600 26px/1 "Source Serif 4", Georgia, serif;
   letter-spacing: 0.06em;
   color: #d8d6d0;
 }
@@ -1923,8 +1923,8 @@ main:focus:not(:focus-visible) {
   .brand span { display: none; }
 }
 @media (max-width:767px) {
-  .brand-logo { width: 44px; height: 36px; }
-  .brand span { font-size: 24px; }
+  .brand-logo { width: 40px; height: 32px; }
+  .brand span { font-size: 22px; }
 }
 
 /* Anchor the brand and navigation to the viewport edges on every page. */
