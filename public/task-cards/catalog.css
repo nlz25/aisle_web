@@ -357,3 +357,5 @@ body[data-page="catalog"] .header nav a.active { color: var(--ink); box-shadow: 
 .catalogue-main .list-row:hover { background: #111111; }
 .catalogue-main .small-link { color: var(--ink); border-bottom: 1px solid var(--accent); text-decoration: none; }
 .catalogue-main .small-link:hover { color: var(--wash); }
+
+.catalog-slack { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; }

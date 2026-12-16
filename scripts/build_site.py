@@ -46,6 +46,7 @@ def asset_version():
         PUBLIC / "assets/hand-rig" / HAND_ATLAS,
         PUBLIC / "assets/brand/aisle-orbital.svg",
         PUBLIC / "assets/brand/aisle-orbital-static.svg",
+        PUBLIC / "assets/brand/slack.svg",
     ] + sorted(
         (PUBLIC / "assets/globe/base").glob("*.webp")
     )
@@ -87,7 +88,7 @@ def build_worker_assets(origin, version):
     write_site_assets(WORKSPACE_OUTPUT, version, workspace_only=True)
     for path in (
         "favicon.png", "apple-touch-icon.png", "assets/brand/aisle-orbital.svg",
-        "assets/brand/aisle-orbital-static.svg",
+        "assets/brand/aisle-orbital-static.svg", "assets/brand/slack.svg",
         "assets/fonts/source-serif-4-latin-variable.woff2", "assets/fonts/dancing-script.woff2",
         "assets/fonts/sourceserif4-OFL.txt", "assets/fonts/OFL-DancingScript.txt",
     ):

@@ -22,6 +22,7 @@
         <a href="${tasks}" aria-current="page">Tasks</a>
         <a href="${contribute}">Contribute</a>
       </nav>
+      <a class="task-slack" href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer" aria-label="Join AISLE on Slack" title="Join AISLE on Slack"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/brand/slack.svg#mark"/></svg></a>
     </header>`);
   if (plate) {
     document.querySelectorAll('a[href*="tasks.html"]').forEach(link => { link.href = tasks; });

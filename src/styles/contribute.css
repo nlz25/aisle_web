@@ -170,3 +170,9 @@ body.contribute-page {
 .contribute-page .site-footer .wordmark { font-size:15px }
 .contribute-workspace .contribute-kicker { font:12px "JetBrains Mono",monospace; margin-top:32px }
 .contribute-workspace .contribute-message { max-width:620px; line-height:1.6 }
+
+.workspace-slack { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; }
+@media (max-width: 780px) {
+  .workspace-slack { margin-left: auto; }
+  .header-inner .workspace-slack + .nav-side { margin-left: 0; }
+}

@@ -207,3 +207,10 @@ body.task-detail-page {
   .task-detail-page .site-footer { width: calc(100% - 30px); }
   .task-detail-main .qd-target { flex-wrap: wrap; }
 }
+
+.task-slack { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; }
+@media (max-width: 650px) {
+  .task-site-header { flex-flow: row wrap; }
+  .task-site-header nav { order: 1; width: 100%; }
+  .task-site-header .task-slack { margin-left: auto; }
+}
