@@ -359,3 +359,8 @@ body[data-page="catalog"] .header nav a.active { color: var(--ink); box-shadow: 
 .catalogue-main .small-link:hover { color: var(--wash); }
 
 .catalog-slack { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; }
+@media (max-width: 560px) {
+  body[data-page="catalog"] .header { height: auto; flex-wrap: wrap; gap: 0; padding-block: 4px; }
+  body[data-page="catalog"] .header nav { order: 1; width: 100%; justify-content: space-between; }
+  .catalog-slack { margin-left: auto; }
+}
