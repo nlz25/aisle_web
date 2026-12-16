@@ -2,10 +2,10 @@
   const main = document.querySelector('.task-detail-main');
   if (!main) return;
   const plate = location.port === '9880';
-  const home = plate ? '../screens/benchflow-4/Home.html' : '../index.html';
-  const leaderboard = plate ? '../screens/benchflow-4/Leaderboard.html' : '../leaderboard.html';
-  const tasks = plate ? '../screens/benchflow-4/Tasks.html' : '../tasks.html';
-  const contribute = plate ? '../screens/benchflow-4/Contribute.html' : '../contribute.html';
+  const home = plate ? '../screens/site/Home.html' : '../index.html';
+  const leaderboard = plate ? '../screens/site/Leaderboard.html' : '../leaderboard.html';
+  const tasks = plate ? '../screens/site/Tasks.html' : '../tasks.html';
+  const contribute = plate ? '../screens/site/Contribute.html' : '../contribute.html';
   const logo = plate ? '../dist/assets/brand/aisle-orbital.svg' : '../assets/brand/aisle-orbital.svg';
   main.id = 'main';
   main.tabIndex = -1;

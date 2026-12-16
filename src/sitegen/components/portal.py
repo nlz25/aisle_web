@@ -1,4 +1,4 @@
-"""BenchFlow-4 home: the copperplate hero replaces the globe entrance."""
+"""AISLE home: the copperplate hero replaces the globe entrance."""
 
 
 def entrance():
@@ -18,7 +18,7 @@ def entrance():
           <p class="bf4-cite"><a href="https://www.gutenberg.org/files/30775/30775-h/30775-h.htm">— Antoine Lavoisier · 1790</a></p>
         </div>
         <div class="bf4-player">
-          <video id="hero-inline-video" controls playsinline preload="metadata" poster="assets/benchflow/bf3_alchemy_hero.jpg">
+          <video id="hero-inline-video" controls playsinline preload="metadata" poster="assets/aisle/bf3_alchemy_hero.jpg">
             <source src="assets/experiments/aisle-intro.mp4?v=5520858942d6" type="video/mp4">
           </video>
           <div class="bf4-player-caption">
@@ -32,7 +32,7 @@ def entrance():
       </div>
     </section>
     <section class="bf4-banner" aria-labelledby="bf4-banner-title">
-      <img src="assets/benchflow/bf3_alchemy_banner.jpg" alt="Dark copperplate intaglio of alchemical charts and a lunar landscape">
+      <img src="assets/aisle/bf3_alchemy_banner.jpg" alt="Dark copperplate intaglio of alchemical charts and a lunar landscape">
       <div class="bf4-banner-copy">
         <p class="bf4-kicker">Nature as the Verifier</p>
         <h2 id="bf4-banner-title">Real wet-lab verification across four continents</h2>

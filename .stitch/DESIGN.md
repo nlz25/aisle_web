@@ -122,20 +122,20 @@ Corners stay small. Score bars are 3px, logo tiles 7px, buttons and inputs 6–8
 
 Do keep the page dark, editorial, and sparse. Do let the globe and the hand be the only large images on Home. Do set scores in tabular serif figures.
 
-Do not switch this system to the light paper tokens in `base.css`. Do not add a mint-and-peach playground palette. Do not use 1px solid bright borders to separate sections. Shipped interface text stays in Source Serif 4. A later screen pass may borrow BenchFlow's split — serif for the sentence, sans for the chrome — without adding a second brand hue.
+Do not switch this system to the light paper tokens in `base.css`. Do not add a mint-and-peach playground palette. Do not use 1px solid bright borders to separate sections. Shipped interface text stays in Source Serif 4. A later screen pass may use a type pairing — serif for the sentence, sans for the chrome — without adding a second brand hue.
 
 ## References
 
 Borrowed on 12 Dec 2026 from one local desktop render each (1920×1080). These notes say what to take. They do not replace the palette or the type above. Full extractions:
 
-- `design/references/benchflow/DESIGN.md` — primary visual and product reference
+- `design/references/scientific-gallery/DESIGN.md` — primary visual and product reference
 - `design/references/self-building-labs/DESIGN.md` — laboratory exhibit
 - `design/references/sciences-last-exam/DESIGN.md` — sibling benchmark, night editorial
 - `design/references/gdpx/DESIGN.md` — leaderboard instrument
 
 `elvarofficial/teardown` has no design document here. The GitHub page is a repository index, not a designed site, and the README publishes no demo URL. What it describes is still the 3D capability we want later: one machine in the center, panels of real numbers around it, a control that opens the part doing the work, and an idle tour when nobody is touching it. Integration waits. Do not treat GitHub's own chrome as a visual source.
 
-### BenchFlow — primary
+### Scientific gallery — primary
 
 A black gallery. One scientific plate, one deep-sky mark, then a short serif sentence. Chrome is a thin header and a white pill. This is the reference to borrow first.
 

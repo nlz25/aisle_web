@@ -107,18 +107,18 @@ def build_worker_assets(origin, version):
     print(f"Built two contribution workspace pages into {WORKSPACE_OUTPUT}.")
 
 
-def publish_benchflow(dist, workspace_prefix):
-    """Replace the generated brochure pages with the current BenchFlow-4 screens."""
-    source = ROOT / "design/benchflow-4/screens/benchflow-4"
+def publish_aisle_pages(dist, workspace_prefix):
+    """Replace the generated brochure pages with the current AISLE screens."""
+    source = ROOT / "design/aisle/screens/site"
     names = {
         "Home.html": "index.html",
         "Leaderboard.html": "leaderboard.html",
         "Tasks.html": "tasks.html",
         "Contribute.html": "contribute.html",
     }
-    for folder in (ROOT / "public/assets/benchflow", dist / "assets/benchflow"):
+    for folder in (ROOT / "public/assets/aisle", dist / "assets/aisle"):
         folder.mkdir(parents=True, exist_ok=True)
-        for image in (ROOT / "design/benchflow-4/images").glob("bf3_*.jpg"):
+        for image in (ROOT / "design/aisle/images").glob("bf3_*.jpg"):
             shutil.copy2(image, folder / image.name)
     for src_name, dest_name in names.items():
         text = (source / src_name).read_text(encoding="utf-8")
@@ -131,7 +131,7 @@ def publish_benchflow(dist, workspace_prefix):
             text = text.replace("</body>", '<script type="module" src="assets/js/research.js"></script>\n</body>')
         text = text.replace('href="contributor.html', f'href="{workspace_prefix}contributor.html')
         text = text.replace("../../dist/assets/", "assets/")
-        text = text.replace("../../images/", "assets/benchflow/")
+        text = text.replace("../../images/", "assets/aisle/")
         text = text.replace("../../task-cards/", "task-cards/")
         text = text.replace('href="Home.html#', 'href="index.html#')
         text = text.replace('href="Home.html"', 'href="index.html"')
@@ -179,7 +179,7 @@ def main():
         (DIST / filename).write_text(
             shell(filename, title, PAGE_DESCRIPTIONS.get(filename, DESCRIPTION), content, version), encoding="utf-8"
         )
-    publish_benchflow(DIST, workspace_prefix)
+    publish_aisle_pages(DIST, workspace_prefix)
     public_urls = ["https://aisle.science/", "https://aisle.science/leaderboard.html", "https://aisle.science/tasks.html", "https://aisle.science/contribute.html"]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in public_urls) + '</urlset>\n')
     (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://aisle.science/sitemap.xml\n")

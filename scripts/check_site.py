@@ -116,8 +116,8 @@ for surface in (homepage, catalogue):
     if re.findall(r"\bTASK [0-9]{2}\b", surface) != ["TASK 01"] or "zinc-electrolyte" in surface:
         errors.append("Only Task 01 should appear on the homepage and Tasks page")
 for path in ROOT.rglob("*.html"):
-    if re.search(r"<title[^>]*>[^<]*BenchFlow", path.read_text(), re.I):
-        errors.append(f"Design name in page title: {path}")
+    if "benchflow" in path.read_text().lower():
+        errors.append(f"Design reference in published HTML: {path}")
 for task in active_tasks:
     detail = (ROOT / "task-cards" / (task + ".html")).read_text()
     if "Task 01 · Experiment replay" not in detail:

@@ -12,7 +12,7 @@ The previous pass failed because this handoff left out the original requirements
 
 ## File
 
-`design/benchflow-4/screens/benchflow-4/Home.html`
+`design/aisle/screens/site/Home.html`
 
 Touch only the network plate: CSS for `.map-plate`, `.blend-globe`, `.globe-map`, `.globe-wire`, `.globe-field`, `.orbit`, `.meridian-spin`, `.map-arcs`, `.flow`, `.node-dot`, and the HTML inside `.map-plate`.
 
@@ -23,7 +23,7 @@ Do not change the header, hero, film cards, inspector copy, tasks page, or `scri
 These are the requirements. Do not replace them with a quieter interpretation.
 
 1. Visual style of the cyber-defense globe, in our colors. User: “use visual style like this image, keep our color theme.”
-   Reference file: `design/benchflow-4/references/network-cyber-defense.png`
+   Reference file: `design/aisle/references/network-cyber-defense.png`
    Take from it: a round wireframe globe, a field of nodes on the sphere, and curved routes with bright packets traveling between nodes. The globe should read as a live network, not an empty diagram.
    Leave out: the side HUD panels, the red/white alarm chrome, the corner brackets, the square background grid, and the red color.
 
@@ -34,7 +34,7 @@ These are the requirements. Do not replace them with a quieter interpretation.
    Nodes sit on the land. Routes are curves, not straight chords. A short packet travels each route.
 
 4. Orbital background like the Pinterest pin, in our colors. User: “add something in the globe background [https://au.pinterest.com/pin/939141328553772554/] need to let the lines alive move. let the globe lines round. the circles move.”
-   Reference file: `design/benchflow-4/references/network-orbits.jpg`
+   Reference file: `design/aisle/references/network-orbits.jpg`
    Pin: https://au.pinterest.com/pin/939141328553772554/
    Take from it: several thin concentric circles behind the globe, small circles riding those rings, lines that feel alive because they move.
    Leave out: the gold ink, the poster title, the geometry diagrams, the staff lines, and the sacred-geometry layout. This is a background for the globe, not a poster.

@@ -68,4 +68,4 @@ The entrance title remains a single line with a straight apostrophe. Branding st
 
 ## Visual references
 
-Borrowed patterns are recorded in `.stitch/DESIGN.md` under References. Per-site extractions live in `design/references/`. BenchFlow is the primary visual reference. Self-Building Labs supplies the laboratory exhibit. GDPx supplies leaderboard structure. Science's Last Exam supplies night editorial patterns. The teardown repository is a desired 3D capability, not a captured design system. The typography and editing rules above still describe the pages as they ship.
+Borrowed patterns are recorded in `.stitch/DESIGN.md` under References. Per-site extractions live in `design/references/`. Self-Building Labs supplies the laboratory exhibit. GDPx supplies leaderboard structure. Science's Last Exam supplies night editorial patterns. The teardown repository is a desired 3D capability, not a captured design system. The typography and editing rules above still describe the pages as they ship.

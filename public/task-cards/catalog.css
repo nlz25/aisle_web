@@ -218,7 +218,7 @@
   .catalogue-main .list-arrow { grid-column: 3; grid-row: 1; }
 }
 
-/* BenchFlow-4 plates. Squared rules, serif titles, mono assay labels. */
+/* AISLE plates. Squared rules, serif titles, mono assay labels. */
 body[data-page="catalog"] .header {
   margin: 0;
   width: 100%;

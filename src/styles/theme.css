@@ -95,7 +95,7 @@ html:has(#team:target) {
 .team-details p {margin:0;color:var(--muted);font-size:14px;line-height:1.6}
 @media(max-width:780px){.team-cluster{grid-template-columns:1fr;gap:20px}.team-logo{width:160px}.team-names{gap:10px 24px}}
 
-/* AISLE BenchFlow-4. Void black field, plate-paper type, one instrument blue. */
+/* AISLE. Void black field, plate-paper type, one instrument blue. */
 
 @font-face {
   font-family: "DM Sans";
@@ -863,7 +863,7 @@ body {
   .nav-social-label { display: inline; }
 }
 
-/* BenchFlow-4 home. The copperplate hero is the first screen. */
+/* AISLE home. The copperplate hero is the first screen. */
 .bf4-hero {
   background-color: #080808;
   background-image:

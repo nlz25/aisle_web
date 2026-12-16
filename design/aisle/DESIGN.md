@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: AISLE BenchFlow-4
+name: AISLE
 description: Copperplate field for AI Scientists' Last Exam. A black plate, one muted instrument blue, serif evidence, and sans chrome.
 colors:
   surface: "#050505"
@@ -49,7 +49,7 @@ spacing:
   wrap: 1280px
 ---
 
-# Design System: AISLE BenchFlow-4
+# Design System: AISLE
 
 **Project ID:** 5651829908432464859
 

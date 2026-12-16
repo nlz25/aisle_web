@@ -26,7 +26,7 @@ Account and review actions are audited.
 
 ## Local verification
 
-See the [open Backend Engineering handoff](../design/benchflow-4/BACKEND-HANDOFF.md) for the local workspace and API integration issue on port 4280.
+See the [open Backend Engineering handoff](../design/aisle/BACKEND-HANDOFF.md) for the local workspace and API integration issue on port 4280.
 
 From the repository root:
 
