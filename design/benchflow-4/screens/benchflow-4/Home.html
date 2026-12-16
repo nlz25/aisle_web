@@ -55,22 +55,6 @@
       animation: logoRoll 50s linear infinite;
     }
     .logo-marquee:hover .logo-track { animation-play-state: paused; }
-    .lab-banner { display: grid; align-items: center; min-height: 380px; }
-    .lab-banner img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: 68% 62%;
-      mask-image: linear-gradient(90deg, transparent, #0003 35%, black 65%);
-    }
-    @media (min-width: 768px) and (max-width: 1023px) {
-      .lab-banner .lab-copy { max-width: 48vw; }
-    }
-    @media (max-width: 767px) {
-      .lab-banner { padding: 36px 0 clamp(165px, 40vw, 250px); }
-      .lab-banner img {
-        top: auto; height: clamp(195px, 47vw, 300px); object-position: right 62%;
-        mask-image: linear-gradient(transparent, black 35%);
-      }
-    }
     .map-plate {
       display: grid;
       place-items: center;
@@ -206,25 +190,6 @@
           <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-t border-rule-grey font-mono text-[12px]">
             <span class="text-sky-wash">AISLE · Introduction</span>
             <a href="#network" class="text-plate-paper hover:text-sky-wash">Explore the network ↓</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Laboratory experiments -->
-    <section class="lab-banner w-full bg-void-black relative overflow-hidden border-b border-rule-grey">
-      <img alt="Illustration of automated pipettes dispensing coloured liquid into a microplate" src="../../dist/assets/benchflow/liquid-handling.webp">
-      <div class="relative">
-        <div class="max-w-[1280px] w-full mx-auto px-6">
-          <div class="lab-copy max-w-[480px]">
-            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-sky-wash block mb-2">Nature as the Verifier</span>
-            <h2 class="font-serif font-normal text-[32px] leading-[38px] tracking-[-0.32px] text-plate-paper mb-3">Real wet-lab verification across four continents</h2>
-            <p class="font-sans text-[15px] leading-[24px] text-on-surface-variant mb-5">
-              Watch robotic colour matching, quantum dot experiments and other work from the AISLE network.
-            </p>
-            <a href="#network" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[13px] font-medium px-5 h-9 no-underline hover:bg-white">
-              Explore Global Network ↓
-            </a>
           </div>
         </div>
       </div>
