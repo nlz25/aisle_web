@@ -27,7 +27,7 @@ const catalogueFacts = {
  'zinc-electrolyte': { collection: 'proposed', status: 'Proposed task', environment: 'Simulated laboratory', label: 'Target', value: '≥99% charge recovery over 200 cycles', plate: '3D REPLAY' },
 };
 taskEntries.forEach((task, index) => Object.assign(task, catalogueFacts[task.id], { number: String(index + 1).padStart(2, '0') }));
-const publishedNumbers = { 'lab-replay': '02' };
+const publishedNumbers = { 'lab-replay': '01' };
 const catalogueTasks = taskEntries
  .filter(task => publishedNumbers[task.id])
  .map(task => ({ ...task, number: publishedNumbers[task.id] }));

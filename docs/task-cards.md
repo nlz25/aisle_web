@@ -1,12 +1,12 @@
 # Task catalogue
 
-The Tasks page embeds the catalogue in `public/task-cards/`. It contains eight task detail pages and a cross-task 3D replay (card 02), workflow maps, and interactive scenes. Card/list browsing, search, and deep links work in the embedded and standalone catalogue.
+The Tasks page embeds the catalogue in `public/task-cards/`. It contains eight task detail pages and a cross-task 3D replay (card 01), workflow maps, and interactive scenes. Card/list browsing, search, and deep links work in the embedded and standalone catalogue.
 
-The homepage and both catalogues show Task 02. The standalone catalogue uses `publishedNumbers` in `public/task-cards/app.js`. The build redirects the archived Task 01 detail page to Tasks and excludes its experiment assets.
+The homepage and both catalogues show Task 01. The standalone catalogue uses `publishedNumbers` in `public/task-cards/app.js`. The build redirects the archived zinc electrolyte detail page to Tasks and excludes its experiment assets.
 
-Task 01 adds the zinc-ion electrolyte digital twin. Its browser replay reads the public device events from one 12-round run and renders the layout-3 workcell with the Three.js runtime already bundled for Task 04. The [asset and run notes](../public/task-cards/assets/zinc/provenance.html) document the source, time compression, and geometry credits. The catalogue opens the task overview without loading the 3D scene.
+The zinc-ion electrolyte digital twin is archived. Its browser replay reads the public device events from one 12-round run and renders the layout-3 workcell with the Three.js runtime already bundled for Task 04. The [asset and run notes](../public/task-cards/assets/zinc/provenance.html) document the source, time compression, and geometry credits. The catalogue opens the task overview without loading the 3D scene.
 
-### Task 02 · Closed-Loop Experimentation with AI Agents
+### Task 01 · Closed-Loop Experimentation with AI Agents
 
 The 2026-12-13 17:49 AISLE-Web package contains 58 runs across six tasks. The site retains 50 runs (32 measured, 18 simulated) for the nine models in `data/results.json` and the BO-EI and BO-LCB baselines. It includes 525 measurements, 451 measurement summaries and seven final pKa submissions. The 72 baseline measurements and two drift measurements without submitted explanations retain their empty annotation slots.
 

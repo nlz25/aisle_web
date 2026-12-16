@@ -110,15 +110,17 @@ catalogue = (ROOT / "tasks.html").read_text()
 homepage = (ROOT / "index.html").read_text()
 active_tasks = ["lab-replay"]
 if re.findall(r'<article [^>]*data-task="([^"]+)"', catalogue) != active_tasks:
-    errors.append("Expected only Task 02 in the public catalogue")
+    errors.append("Expected only Task 01 in the public catalogue")
 for surface in (homepage, catalogue):
-    if "TASK 02" not in surface or "zinc-electrolyte" in surface or "TASK 01" in surface:
-        errors.append("Only Task 02 should appear on the homepage and Tasks page")
+    if re.findall(r"\bTASK [0-9]{2}\b", surface) != ["TASK 01"] or "zinc-electrolyte" in surface:
+        errors.append("Only Task 01 should appear on the homepage and Tasks page")
 for path in ROOT.rglob("*.html"):
     if re.search(r"<title[^>]*>[^<]*BenchFlow", path.read_text(), re.I):
         errors.append(f"Design name in page title: {path}")
 for task in active_tasks:
     detail = (ROOT / "task-cards" / (task + ".html")).read_text()
+    if "Task 01 · Experiment replay" not in detail:
+        errors.append("Expected Task 01 on the experiment replay detail page")
     title = re.search(r"<h1[^>]*>([^<]+)</h1>", detail)
     if not title or any(title.group(1) not in surface for surface in (homepage, catalogue)):
         errors.append(f"Task title missing or inconsistent: {task}")
