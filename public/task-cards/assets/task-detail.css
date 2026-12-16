@@ -11,15 +11,13 @@ body.task-detail-page {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px 30px;
+  gap: 16px;
   padding: 0 clamp(24px, 4vw, 72px);
   min-height: 85px;
   border-bottom: 1px solid #28445c;
   background: #0c1018f2;
 }
-.task-site-header nav { display: flex; flex-wrap: wrap; gap: 5px clamp(16px, 2.2vw, 40px); }
 .task-site-header a { color: #b8c4d5; font-size: 15px; text-decoration: none; }
-.task-site-header nav a { padding: 7px 0; }
 .task-site-header nav a:is(:hover, [aria-current]) { color: var(--ink); }
 .task-site-header nav a[aria-current] { box-shadow: 0 1px 0 #9bbed7; }
 .task-site-header a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -180,7 +178,7 @@ body.task-detail-page {
 .task-detail-page .task-detail-main :is(h1, h2, h3, section, [id]) {
   scroll-margin-top: 80px;
 }
-.task-site-header nav a { color: #aaa9a4; font-size: 14px; }
+.task-site-header nav a { color: #aaa9a4; }
 .task-site-header nav a[aria-current] { color: #d8d6d0; box-shadow: none; }
 .task-site-header nav a[aria-current]::before {
   content: ""; display: inline-block; vertical-align: middle;
@@ -194,18 +192,18 @@ body.task-detail-page {
 }
 .task-detail-label, .task-detail-main .task-detail-label { color: #7496ad; }
 
+@media (max-width: 767px) {
+  .task-site-header { padding: 0 16px; gap: 10px; min-height: 58px; }
+}
+@media (max-width: 600px) {
+  .task-site-header { flex-wrap: wrap; gap: 0; }
+  .task-site-header .task-slack { margin-left: auto; }
+  .task-detail-page .task-detail-main :is(h1, h2, h3, section, [id]) { scroll-margin-top: 94px; }
+}
 @media (max-width: 650px) {
-  .task-site-header { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 14px; gap: 8px; min-height: 58px; }
-  .task-site-header nav { gap: 3px clamp(8px, 3vw, 15px); }
-  .task-site-header nav a { font-size: 13px; }
   .task-detail-page .task-detail-main,
   .task-detail-page .site-footer { width: calc(100% - 30px); }
   .task-detail-main .qd-target { flex-wrap: wrap; }
 }
 
 .task-slack { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; }
-@media (max-width: 650px) {
-  .task-site-header { flex-flow: row wrap; }
-  .task-site-header nav { order: 1; width: 100%; }
-  .task-site-header .task-slack { margin-left: auto; }
-}

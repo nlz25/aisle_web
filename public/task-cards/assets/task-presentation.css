@@ -188,9 +188,40 @@ header a.task-brand {
   .task-brand img { width: 44px; height: 36px; }
   .task-brand span { font-size: 24px; }
 }
-body[data-page="catalog"] .header nav a { display:inline-flex }
-@media (max-width:480px) {
-  body[data-page="catalog"] .header { gap:6px; padding:0 4px }
-  body[data-page="catalog"] .header nav { gap:9px }
-  body[data-page="catalog"] .header nav a { font-size:12px }
+
+body[data-page="catalog"] .header nav,
+.task-site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-width: 0;
+}
+body[data-page="catalog"] .header nav a,
+.task-site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font: 500 18px/1.25 "DM Sans", Arial, sans-serif;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  body[data-page="catalog"] .header nav,
+  .task-site-header nav {
+    gap: clamp(6px, 2vw, 14px);
+    overflow-x: auto;
+  }
+  body[data-page="catalog"] .header nav a,
+  .task-site-header nav a { font-size: 16px; }
+}
+@media (max-width: 600px) {
+  body[data-page="catalog"] .header nav,
+  .task-site-header nav {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 6px;
+    order: 1;
+  }
+  body[data-page="catalog"] .header nav a,
+  .task-site-header nav a { min-height: 40px; }
 }

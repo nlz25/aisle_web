@@ -193,7 +193,7 @@ button.field-view[aria-pressed=true] { cursor:zoom-out }
 @media (min-width:768px) and (max-width:959px) {
   body > header > div > a:first-child span { display:none }
 }
-@media (max-width:560px) {
+@media (max-width:600px) {
   body > header > div:last-child { height:auto; flex-wrap:wrap; gap:0 }
   body > header nav[aria-label] { flex:1 0 100%; flex-wrap:wrap; justify-content:space-between; column-gap:6px }
   body > header nav a { min-height:40px }
@@ -203,6 +203,6 @@ button.field-view[aria-pressed=true] { cursor:zoom-out }
   #community-links { display: flex; margin-left: auto; }
   #community-links a:not(.slack-invite) { display: none; }
 }
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   header nav[aria-label="Primary"] { order: 1; }
 }

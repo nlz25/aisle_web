@@ -162,9 +162,7 @@ body {
 
 .nav-links {
   gap: 28px;
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 500;
+  font: 500 18px/1.25 var(--sans);
   color: #8f8e88;
 }
 
@@ -461,6 +459,8 @@ body {
   }
 
   .nav-links {
+    font-size: 16px;
+    gap: clamp(6px, 2vw, 14px);
     background: #10171e;
   }
 
@@ -853,9 +853,6 @@ body {
 
 .tasks-page .notice { border-left-color: #87504a; }
 
-@media (min-width: 781px) and (max-width: 1100px) {
-  .header-inner .nav-links { gap: 18px; }
-}
 
 /* Community and repository shortcuts; show their labels in the expanded mobile menu. */
 .nav-social { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px; }
@@ -864,9 +861,6 @@ body {
 @media (max-width: 780px) {
   .nav-social { justify-content: flex-start; }
   .nav-social-label { display: inline; }
-}
-@media (min-width: 781px) and (max-width: 1000px) {
-  .header-inner .nav-links { gap: 12px; font-size: 15px; }
 }
 
 /* BenchFlow-4 home. The copperplate hero is the first screen. */
