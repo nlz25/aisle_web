@@ -95,7 +95,7 @@ def shell(page, title, description, body, version, *, site_prefix="", origin="ht
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{url}">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/brand/aisle-orbital-static.svg?v={version}">
+  <link rel="icon" type="image/png" href="assets/brand/aisle-favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="canonical" href="{url}">
   {preload}
