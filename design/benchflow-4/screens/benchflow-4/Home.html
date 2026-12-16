@@ -534,7 +534,6 @@
           </div>
           <a href="Tasks.html" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Explore tasks ↗</a>
         </div>
-        <!-- task-families -->
         <div>
           <a href="../../task-cards/lab-replay.html?view=list" class="block bg-surface border border-rule-grey hover:border-deep-sky p-6">
             <span class="font-mono text-xs text-sky-wash">TASK 01 · EXPERIMENT REPLAY</span>
@@ -593,15 +592,23 @@
 
     <!-- Join the network (#join) -->
     <section id="join" class="py-16 px-6 bg-surface-dim">
-      <div class="max-w-[1280px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="max-w-[1280px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <h2 class="font-serif font-normal text-[28px] leading-[34px] text-on-surface mb-2">Join the network</h2>
           <p class="font-sans text-[15px] text-on-surface-variant">Contribute experiments, connect your lab, or collaborate on AI evaluation.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="https://discord.gg/SacfUdeyYq" target="_blank" rel="noopener noreferrer" class="font-mono text-[13px] text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Join our Discord ↗</a>
-          <a href="mailto:aisle.science@gmail.com" class="inline-flex items-center justify-center rounded-full bg-plate-paper text-void-black text-[13px] font-medium px-4 h-9 no-underline hover:bg-white">Email us</a>
-          <span class="font-mono text-[13px] text-on-surface-variant">aisle.science@gmail.com</span>
+        <div class="flex flex-wrap items-center gap-5 lg:shrink-0">
+          <div class="flex flex-wrap items-center gap-4 font-mono text-[13px]">
+            <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer" class="text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Join our Slack ↗</a>
+            <a href="https://discord.gg/SacfUdeyYq" target="_blank" rel="noopener noreferrer" class="text-plate-paper hover:text-sky-wash no-underline border-b border-deep-sky pb-0.5">Join our Discord ↗</a>
+          </div>
+          <div class="relative">
+            <div class="inline-flex items-center rounded-full bg-plate-paper text-void-black text-[14px] font-medium">
+              <a id="join-email" href="mailto:aisle.science@gmail.com" class="inline-flex items-center h-11 pl-4 pr-3 rounded-l-full hover:bg-white select-all">aisle.science@gmail.com</a>
+              <button id="copy-email" type="button" aria-label="Copy email address" class="h-11 px-3 rounded-r-full hover:bg-white border-l border-void-black/20">Copy</button>
+            </div>
+            <p id="email-status" role="status" class="absolute top-full left-0 mt-1 text-[13px] leading-5 text-on-surface-variant"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -736,6 +743,21 @@
     })();
   </script>
   <script>
+    const emailLink = document.getElementById('join-email');
+    const emailStatus = document.getElementById('email-status');
+    emailLink.addEventListener('click', () => {
+      emailStatus.textContent = 'No email app? Use Copy.';
+    });
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailLink.textContent);
+        emailStatus.textContent = 'Email address copied.';
+      } catch {
+        window.getSelection().selectAllChildren(emailLink);
+        emailStatus.textContent = 'Address selected. Copy it manually.';
+      }
+    });
+
     document.querySelector('a.skip')?.addEventListener('click', () => {
       const target = document.getElementById('main');
       if (target) requestAnimationFrame(() => target.focus());
