@@ -4,10 +4,10 @@
 
 | Content | Edit |
 | --- | --- |
-| Homepage sections | `src/sitegen/pages/home.py` |
-| Leaderboard page | `src/sitegen/pages/leaderboard.py` |
-| Task protocols/scoring | `src/sitegen/pages/tasks.py` |
-| Shared header/footer/metadata | `src/sitegen/components/layout.py` |
+| Homepage and its Slack invitation (`#join`) | [Home.html](../design/aisle/screens/site/Home.html) |
+| Public Contribute page | [Contribute.html](../design/aisle/screens/site/Contribute.html) |
+| Public leaderboard and task catalogue | [Leaderboard.html](../design/aisle/screens/site/Leaderboard.html) and [Tasks.html](../design/aisle/screens/site/Tasks.html) |
+| Contributor and administrator workspaces | [Workspace templates](../src/sitegen/pages/contribute.py) and [shared layout](../src/sitegen/components/layout.py) |
 | Entrance markup | `src/sitegen/components/portal.py` |
 | Results/chart markup | `src/sitegen/components/results.py` |
 | Study scores and model names | `data/results.json` |
@@ -18,6 +18,15 @@
 | Browser interactions | `src/scripts/` |
 
 The site is English only. Keep the original study scores and task claims intact. Seven models share three categories; five have full coverage. Unmeasured results stay N/A. The network's institution counts are independent of benchmark coverage.
+
+## Task invitations
+
+Keep the [homepage invitation](https://aisle.science/index.html#join) and
+[Contribute page](https://aisle.science/contribute.html) in sync. Both should
+invite visitors to join Slack and message **Xu Huang** with their background
+and a rough experiment idea. Check that both **Join Slack** buttons use the
+same invitation. For submission instructions, refer to the
+[private repository pull request process](contribute.md#submit-a-task).
 
 ## Typography
 

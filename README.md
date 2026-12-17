@@ -46,13 +46,13 @@ public/             # files copied into the deployed website
 data/               # study scores and research-network metadata
 scripts/            # build, validation and optional asset tools
 services/           # Cloudflare Workers for the counter and Contribute API
-design/             # originals, authoring previews/intermediates and archives
+design/             # public page templates, originals, previews and archives
 docs/               # architecture, content and media provenance
 .github/workflows/  # validation, Pages deployment and Contribute Worker deployment
 dist/               # generated output; ignored by Git
 ```
 
-Edit `src/`, `public/` and `data/`. Never edit `dist/`. Every build starts from a clean output directory; only that output is deployed. Original media and design experiments are excluded from publication.
+Edit the [public page templates](design/aisle/screens/site/), `src/`, `public/` or `data/` as appropriate. The build regenerates `dist/` from these sources. Only `dist/` is deployed to GitHub Pages.
 
 Keep only current browser assets in `public/`. Optional asset tools use explicit
 recipes in `scripts/optimize_assets.py`; archived originals are not regenerated
@@ -61,51 +61,19 @@ in `design/generated/`. See [editing content](docs/content-guide.md) for regener
 
 ## Contribute
 
-The public [Contribute page](https://aisle.science/contribute.html) runs on GitHub
-Pages and links to the contributor workspace (`/contributor.html`). The
-Contribute Worker serves that workspace and the administrator workspace
-(`/contribute-admin.html`).
+Have an experiment in mind? [Join AISLE on Slack](https://aisle.science/index.html#join)
+and send **Xu Huang** a direct message. Briefly describe your background
+and your initial experiment idea. The AISLE team will help you refine it.
 
-| Component | Responsibility |
-| --- | --- |
-| Site generator and browser UI | Python renders the public page and both workspaces. Vanilla JavaScript calls the API and displays tasks, ZIPs, and comments. See [page templates](src/sitegen/pages/contribute.py), [browser code](src/scripts/contribute.js), and [styles](src/styles/contribute.css). |
-| Cloudflare Worker | Serves the workspaces and the `/api/contribute` API. Checks identity, task ownership, reviewer permissions, uploads, and quotas. See [Worker code](services/contribute/worker.js). |
-| Cloudflare D1 | Stores contributor profiles, sessions, task records, comments, review history, and quota usage. See [database migrations](services/contribute/migrations/). |
-| Supabase Auth | Handles GitHub sign-in and authenticator app verification. Administrator access requires an approved Supabase user ID and recent MFA verification. |
-| Supabase Storage | Holds Wet Lab archives in the private `aisle-contribute-private` bucket. The Worker controls upload and download access. |
+Once you have access to **your team's private task repository**, clone it and
+create a branch. Follow its `CONTRIBUTING.md` to develop and check your task.
+Push your branch and open a pull request against **`main` in that same private
+repository**. This applies to every task. Keep task files out of the website
+and template repositories.
 
-Contributors sign in with GitHub, complete their profile, and create a task
-draft. The workspace tracks review status and lets contributors discard their
-own unsubmitted drafts after confirmation.
-
-- **Dry Lab.** The draft provides a copyable Markdown PR description with the
-  full AISLE Task ID, title, and experiment description. Contributors open a
-  GitHub PR with their task files, save its URL in the workspace, and submit
-  for review.
-- **Wet Lab.** Contributors attach one ZIP of up to 25 MiB. **Manage ZIP**
-  groups replacement, removal, and file comments. Contributors can update lab
-  availability and notices per task. ZIP comments identify the version they
-  refer to, even after a replacement.
-- **Review.** Contributors and reviewers share a task discussion. Verified
-  administrators can switch between cards and a compact list, edit submitted
-  task details, change review status, lock or unlock ZIP changes, and delete
-  tasks after confirmation.
-- **Submission limits.** Each account can submit up to five tasks for review
-  and attempt up to ten Wet Lab uploads totaling 100 MiB in a rolling 24-hour
-  window. ZIP replacements count toward upload usage, and deleting a task or
-  file does not restore quota. The workspace shows when a contributor can retry
-  if they reach a limit.
-
-Run the Contribute integration tests with local D1 and simulated Supabase
-services from the repository root.
-
-```sh
-npm ci --prefix services/contribute
-npm test --prefix services/contribute
-```
-
-See the [Contribute service and deployment guide](docs/contribute.md) for
-configuration, reviewer setup, and production checks.
+See the [task contribution guide](docs/contribute.md#submit-a-task) for what
+to include in your pull request. The [public Contribute page](https://aisle.science/contribute.html)
+also links to Slack.
 
 ## Publication
 
@@ -113,7 +81,8 @@ A push or merge to `main` runs [Build and deploy AISLE](.github/workflows/pages.
 to build, validate, and publish the public site to GitHub Pages at
 `aisle.science`. Pull requests run the build and validation checks.
 
-To publish Contribute workspace or API changes, run
+Maintainers can follow the [workspace and API guide](docs/contribute.md#for-workspace-maintainers)
+to configure and test the service. To publish workspace or API changes, run
 [Deploy Contribute API](.github/workflows/contribute.yml) manually from `main`
 after merging. It builds the workspace assets for the standalone Worker,
 applies D1 migrations, and deploys the Worker.
@@ -126,7 +95,7 @@ applies D1 migrations, and deploys the Worker.
 - [Research films](docs/network-media.md)
 - [Entrance artwork](docs/portal-art.md)
 - [Portal click counter](docs/counter.md)
-- [Contribute service and deployment](docs/contribute.md)
+- [Task contributions](docs/contribute.md) and [workspace maintenance](docs/contribute.md#for-workspace-maintainers)
 - [Roadmap](docs/roadmap.md)
 
 Scores describe an evaluated research cohort, not a live ranking of current models. The research network's four regions and supplied films do not describe coverage of the scored benchmark. Original logos and laboratory footage retain their respective owners' rights.

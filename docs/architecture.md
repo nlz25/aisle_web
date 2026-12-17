@@ -2,9 +2,16 @@
 
 ## Build boundary
 
-The Python entry point `scripts/build_site.py` imports independent page renderers from `src/sitegen/pages/`. Shared layout and UI live under `components/`; score and network metadata remain in `data/`. The generator uses only the Python standard library. The home page loads `network.css` after the shared theme and entrance styles, keeping the research map's layout and responsive rules together.
+The [site builder](../scripts/build_site.py) copies static assets from `public/`
+into a clean `dist/` and renders pages using `src/sitegen/`. Its final
+`publish_aisle_pages` step uses the [site templates](../design/aisle/screens/site/)
+for Home, Leaderboard, Tasks and Contribute. The public Home and Contribute
+pages direct visitors to [Slack](https://aisle.science/index.html#join).
 
-`public/` contains delivery-ready static assets. The build copies these into a clean `dist/`, combines the base/theme CSS, copies the entrance CSS and browser modules, and renders three English pages. A content-derived version updates stylesheet and module URLs, including dynamic imports. `dist/build.json` records that version.
+The contributor and administrator workspaces have separate routes. See
+[workspace maintenance](contribute.md#for-workspace-maintainers) for the Worker,
+API and standalone deployment options. The build records its asset version
+in `dist/build.json`.
 
 Only current browser assets belong in `public/`. Optional asset regeneration
 uses explicit recipes in `scripts/optimize_assets.py`, excluding archived
