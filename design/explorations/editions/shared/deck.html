@@ -1,0 +1,22 @@
+<h1 class="visually-hidden">Scientific tasks</h1>
+<div id="switcher">
+  <div class="index-label"><strong>Task 01</strong><span> / 06 variants</span></div>
+  <div role="group" id="variants" aria-label="Select experiment"></div>
+  <button id="display" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M7 4h11M7 10h11M7 16h11M2 4h2M2 10h2M2 16h2"/></svg><span>List</span></button>
+</div>
+<section id="library" hidden>
+  <div class="index-heading">
+    <div><p>Task 01　/　Robotics　·　3D replay</p><h2>Closed-Loop Experimentation with AI Agents</h2></div>
+    <button id="return">Return to card ↩</button>
+  </div>
+  <div class="index-tools">
+    <input type="search" placeholder="Search by task or agent" aria-label="Search experiments and agents">
+    <div role="group" aria-label="Filter runs" id="filters">
+      <button data-filter="" aria-pressed="true">All</button>
+      <button data-filter="measured">Measured</button>
+      <button data-filter="simulation">Simulation</button>
+    </div>
+    <output id="total" aria-live="polite"></output>
+  </div>
+  <div id="listing"></div>
+</section>

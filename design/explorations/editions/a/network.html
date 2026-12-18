@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f2">
+<title>Research network — AISLE</title>
+<link rel="icon" href="assets/brand/aisle-favicon.png">
+<link rel="stylesheet" href="edition.css">
+<script defer src="edition.js"></script>
+<link rel="stylesheet" href="network.css">
+<script defer src="network.js"></script>
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="type.css">
+</head>
+<body class="edition-a ea-network">
+<a class="ea-skip" href="#main">Skip to content</a>
+<header class="ea-ui ea-header">
+  <div class="ea-wrap ea-top">
+    <a class="ea-brand" href="index.html" aria-label="AISLE home"><img src="assets/brand/aisle-ink.svg" width="62" height="48" alt="">AISLE</a>
+    <nav aria-label="Primary"><a href="index.html">Home</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="tasks.html">Tasks</a>
+    <a href="network.html" aria-current="page">Research network</a>
+    <a href="team.html">Team</a>
+</nav>
+    <div class="ea-external">
+      <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" aria-label="Join AISLE on Slack" title="Join AISLE on Slack" target="_blank" rel="noopener noreferrer"><img src="assets/brand/slack.svg" width="21" height="21" alt=""></a>
+      <a href="https://github.com/MasterAI-EAM/ai-scientists-last-exam" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg width="30" height="30" viewBox="1.5 1.5 21 21" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section id="network" class="ea-wrap" aria-labelledby="network-title">
+ <div class="bf-head">
+  <h1 id="network-title">Global research network</h1>
+  <dl class="bf-metrics"><div><dt>Physical experiments</dt><dd>4,303</dd></div><div><dt>Agent runtime (min)</dt><dd>49,033</dd></div><div><dt>Laboratories</dt><dd>12</dd></div></dl>
+ </div>
+ <div class="bf-stage">
+  <div class="bf-locator">
+   <div class="bf-globe" role="group" aria-label="Research regions">
+    <canvas width="720" height="720" aria-hidden="true"></canvas>
+    <button type="button" hidden data-pin="north-america" aria-label="North America" title="North America" data-lat="43.66" data-lon="-79.4" aria-pressed="false" tabindex="-1"></button>
+    <button type="button" hidden data-pin="europe" aria-label="Europe" title="Europe" data-lat="46.52" data-lon="6.57" aria-pressed="false" tabindex="-1"></button>
+    <button type="button" hidden data-pin="asia" aria-label="Asia" title="Asia" data-lat="35" data-lon="90" aria-pressed="false" tabindex="-1"></button>
+    <button type="button" hidden data-pin="oceania" aria-label="Oceania" title="Oceania" data-lat="-33.92" data-lon="151.23" aria-pressed="false" tabindex="-1"></button>
+   </div>
+   <div class="bf-region" aria-live="polite"><span>Region</span><strong>Asia</strong></div>
+  </div>
+  <div class="bf-library">
+   <div id="region-filters" role="group" aria-label="Filter laboratory films">
+    <button type="button" data-filter="all" aria-pressed="true">All films<sup>06</sup></button>
+    <button type="button" data-filter="north-america" aria-pressed="false">North America<sup>01</sup></button>
+    <button type="button" data-filter="europe" aria-pressed="false">Europe<sup>01</sup></button>
+    <button type="button" data-filter="asia" aria-pressed="false">Asia<sup>03</sup></button>
+    <button type="button" data-filter="oceania" aria-pressed="false">Oceania<sup>01</sup></button>
+   </div>
+   <div class="bf-shelf">
+    <div class="bf-films" role="group" aria-label="Select a laboratory film">
+     <button class="b-film" type="button" data-film="colour-matching" data-region="asia" data-name="Colour matching" data-description="Robotic liquid handling and experimental colour matching." data-src="assets/experiments/colour-matching.mp4" aria-pressed="true" aria-controls="inspector-video">
+      <img src="assets/experiments/colour-matching.webp" alt="" loading="lazy" width="90" height="60">
+      <span>Colour matching</span><small>Asia · 00:19</small>
+     </button>
+     <button class="b-film" type="button" data-film="bears" data-region="asia" data-name="Colour matching &amp; resin transfer" data-description="Colour formulation and resin-transfer experiments." data-src="assets/experiments/bears.mp4" aria-pressed="false" aria-controls="inspector-video">
+      <img src="assets/experiments/bears.webp" alt="" loading="lazy" width="90" height="60">
+      <span>Colour matching &amp; resin transfer</span><small>Asia · 06:41</small>
+     </button>
+     <button class="b-film" type="button" data-film="unsw" data-region="oceania" data-name="Coloured photovoltaics" data-description="Experimental research on coloured photovoltaic devices." data-src="assets/experiments/unsw.mp4" aria-pressed="false" aria-controls="inspector-video">
+      <img src="assets/experiments/unsw.webp" alt="" loading="lazy" width="90" height="60">
+      <span>Coloured photovoltaics</span><small>Oceania · 00:25</small>
+     </button>
+     <button class="b-film" type="button" data-film="copper-alloy-heat-treatment" data-region="asia" data-name="Copper-alloy heat treatment" data-description="Experimental heat treatment of copper-based alloys." data-src="assets/experiments/copper-alloy-heat-treatment.mp4" aria-pressed="false" aria-controls="inspector-video">
+      <img src="assets/experiments/copper-alloy-heat-treatment.webp" alt="" loading="lazy" width="90" height="60">
+      <span>Copper-alloy heat treatment</span><small>Asia · 00:07</small>
+     </button>
+     <button class="b-film" type="button" data-film="uoft-cds-mpa" data-region="north-america" data-name="CdS-MPA quantum dots" data-description="CdS-MPA quantum-dot experiments." data-src="assets/experiments/uoft-cds-mpa.mp4" aria-pressed="false" aria-controls="inspector-video">
+      <img src="assets/experiments/uoft-cds-mpa.webp" alt="" loading="lazy" width="90" height="60">
+      <span>CdS-MPA quantum dots</span><small>North America · 00:23</small>
+     </button>
+     <button class="b-film" type="button" data-film="epfl-buchwald-hartwig" data-region="europe" data-name="Buchwald–Hartwig cross-coupling" data-description="Buchwald–Hartwig cross-coupling reaction." data-src="assets/experiments/epfl-buchwald-hartwig.mp4" aria-pressed="false" aria-controls="inspector-video">
+      <img src="assets/experiments/epfl-buchwald-hartwig.webp" alt="" loading="lazy" width="90" height="60">
+      <span>Buchwald–Hartwig cross-coupling</span><small>Europe · 00:18</small>
+     </button>
+    </div>
+    <div class="b-inspector">
+     <div class="b-screen">
+      <video id="inspector-video" preload="none" playsinline poster="assets/experiments/colour-matching.webp" src="assets/experiments/colour-matching.mp4" aria-labelledby="inspector-title"></video>
+      <button type="button" id="inspector-play" aria-label="Play experiment film"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 1v14l12-7Z"/></svg></button>
+     </div>
+     <div class="bf-film-info">
+      <div class="b-meta"><span id="inspector-meta">Asia · 00:19</span><span id="inspector-plate" aria-live="polite">Film 1 of 6</span></div>
+      <h2 id="inspector-title">Colour matching</h2><p id="inspector-desc">Robotic liquid handling and experimental colour matching.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer id="footer" class="site-footer">
+ <div class="ea-wrap">
+  <div class="foot-main">
+   <a class="foot-brand" href="index.html" aria-label="AISLE home">
+    <img src="assets/brand/aisle-ink.svg" width="45" height="36" alt="">
+    AISLE
+    <span class="foot-title">AI Scientists' Last Exam</span>
+   </a>
+   <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="tasks.html">Tasks</a>
+    <a href="network.html" aria-current="page">Research network</a>
+    <a href="team.html">Team</a>
+   </nav>
+  </div>
+  <div class="foot-meta">
+   <small>© 2026 AISLE</small>
+   <div class="foot-resources">
+    <a href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer">Paper <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg></a>
+    <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" target="_blank" rel="noopener noreferrer">Slack <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg></a>
+    <a href="https://github.com/MasterAI-EAM/ai-scientists-last-exam" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg></a>
+   </div>
+   <a class="foot-mail" href="mailto:aisle.science@gmail.com">aisle.science@gmail.com</a>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

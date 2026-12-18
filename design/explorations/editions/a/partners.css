@@ -1,0 +1,80 @@
+#institutions{padding-top:clamp(28px,2.5vw,42px)}
+#institutions h2{margin:0 0 24px}
+.partners-window{
+ overflow-x:auto;border-top:1px solid var(--partner-rule);padding:24px 0;
+ overscroll-behavior-x:contain;scrollbar-width:thin
+}
+.partners-window:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.partners-window.is-rolling{
+ overflow:clip;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
+ mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)
+}
+.partners-window.is-rolling:active{cursor:grabbing}
+.partners-track{display:flex;width:max-content}
+/* Include the final gap in each half so the loop boundary is one regular step. */
+.partners-track ul{display:flex;flex:none;gap:16px;list-style:none;margin:0;padding:0 16px 0 0}
+.partners-track li{
+ display:grid;place-items:center;grid-template-columns:minmax(0,1fr);
+ flex:none;box-sizing:border-box;width:clamp(152px,18vw,192px);height:84px;
+ padding:12px 16px;border-radius:4px;background:var(--partner-card)
+}
+.partners-track img{display:block;width:100%;height:60px;object-fit:contain}
+@media(max-width:600px){
+ #institutions h2{margin-bottom:18px}
+ .partners-window{padding-block:18px}
+}
+
+/* Use the same margins and heading scale as the institutions immediately above. */
+.edition-a .invitation{
+ --rule:var(--ea-rule);--ink:var(--ea-black);--copy:var(--ea-sub);--link:var(--ea-red);
+ --action:var(--ea-red);--paper:#fff;--corner:3px;
+ font:400 clamp(17px,1.35vw,21px)/1.45 var(--ea-serif)
+}
+.edition-b .invitation{
+ --rule:#343432;--ink:#f3f2ed;--copy:#c6c3bd;--link:#ff936f;
+ --action:var(--ink);--paper:#0d0d0c;--corner:32px;
+ background:#0d0d0c;font:400 clamp(16px,1.21vw,19px)/1.5 var(--b-sans)
+}
+.invite-row{
+ border-top:1px solid var(--rule);color:var(--ink);padding-block:clamp(30px,3.4vw,58px);
+ display:grid;grid-template-columns:1fr max-content;align-items:center;gap:6vw
+}
+.invitation h2,.invitation p{margin:0}
+.edition-a .invitation h2{font:400 clamp(32px,2.7vw,44px)/1.08 var(--ea-title);letter-spacing:-.025em}
+.edition-b .invitation h2{font:400 clamp(30px,2.55vw,40px)/1.1 var(--b-display);letter-spacing:-.04em}
+.invitation p{color:var(--copy);margin-top:14px;max-width:71ch;text-wrap:pretty}
+.invitation strong{color:var(--ink);white-space:nowrap}
+.invite-actions,.invite-actions .ea-email,.invite-actions :is(a,button){
+ display:flex;align-items:center;justify-content:center
+}
+.invite-actions{gap:clamp(18px,2.4vw,44px)}
+.invite-actions :is(a,button){
+ color:inherit;background:none;cursor:pointer;font:inherit;white-space:nowrap;
+ border:0;padding:0;min-height:44px;text-decoration:none;touch-action:manipulation
+}
+.invite-actions .invite-slack{
+ gap:14px;min-height:48px;padding-inline:24px;border-radius:var(--corner);
+ color:var(--paper);background:var(--action);font-weight:500;transition:background .18s
+}
+.invite-slack svg{width:17px;height:17px}
+.invite-actions .ea-email{font:inherit;font-size:.93em;position:relative}
+.invite-actions #join-email{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--rule)}
+.invite-actions #copy-email{width:44px;margin-right:-10px}
+.invite-actions #email-status{position:absolute;top:100%;left:0;bottom:auto;font:400 14px/1.2 var(--ea-serif,var(--b-sans));color:var(--copy);white-space:nowrap}
+.invite-actions :focus-visible{outline:2px solid var(--link);outline-offset:4px}
+@media(hover:hover){
+ .invite-actions .invite-slack:hover{background:var(--ea-black,var(--link))}
+ .invite-actions .ea-email :is(a,button):hover{color:var(--link)}
+}
+@media(max-width:1120px){
+ .invite-actions{flex-direction:column;align-items:start;gap:6px}
+}
+@media(max-width:760px){
+ .invite-row{grid-template-columns:1fr;gap:20px;padding-block:26px 34px}
+ .invite-actions{flex-direction:row;align-items:center;justify-content:start;gap:8px 20px;flex-wrap:wrap}
+ .invite-actions .invite-slack{min-height:44px;padding-inline:17px;gap:10px}
+}
+@media(max-width:430px){
+ .invite-actions{flex-direction:column;align-items:start;gap:4px}
+}

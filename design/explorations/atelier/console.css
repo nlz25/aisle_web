@@ -1,0 +1,338 @@
+/* Task 01 • the workcell, measurements and recorded decisions */
+#task {
+  --red: var(--accent);
+  --quiet: color-mix(in srgb,var(--ink) 73%,var(--panel));
+  --line: color-mix(in srgb,var(--ink) 21%,var(--base));
+  --pad: clamp(15px, 1.65vw, 30px);
+  --gutter: clamp(14px, 1.4vw, 24px);
+  --inset: clamp(12px, 1.25vw, 22px);
+  --track: clamp(10px, .86vw, 13px);
+  --text: clamp(13px, 1.05vw, 16px);
+  color: var(--ink);
+  background: var(--base);
+  font-size: var(--text);
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+#instrument {
+  width: min(100%, 1860px);
+  min-height: clamp(670px, (100svh - var(--bar)), 1030px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: clamp(69px, 6.15vw, 98px) 1fr clamp(64px, 5.85vw, 94px) auto;
+}
+#task button, #task a, #task select {color: inherit; cursor: pointer}
+#task button, #task a {transition: color .16s, border-color .16s, background .16s}
+#task button:disabled {opacity: .32; cursor: default}
+#task .micro, #task .label, #task .axis, #task .legend, #task #timeline button,
+#task .footline, #task #recipe span, #task #recipe small, #task .reading b {
+  font: 400 var(--track)/1.37 Mono, monospace;
+  letter-spacing: .055em;
+}
+#task .micro, #task .label, #task .axis {text-transform: uppercase}
+#task .micro, #task .axis, #task .footline {color: var(--quiet)}
+#task .instrument-bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-right: var(--pad);
+  gap: clamp(15px, 1.6vw, 32px);
+}
+#task .instrument-bar .logo {
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .39em;
+  font-size: clamp(23px, 2.1vw, 35px);
+  flex: none;
+  width: clamp(119px, 11.3vw, 202px);
+  color: var(--logo);
+  background: var(--brand);
+}
+#task .instrument-bar .logo:hover {opacity:.92}
+#task .task-title {flex: 1; white-space: nowrap}
+#task .task-title h2 {
+  margin-top: 2px;
+  font: 600 clamp(23px, 2.19vw, 40px)/1.12 DM,sans-serif;
+  letter-spacing: -.055em;
+}
+#task .task-title h2 span {font-weight: 400; color: var(--quiet); padding-inline: .06em}
+#task .meta {
+  display: grid;
+  gap: .3em;
+  align-content: center;
+  padding-left: clamp(15px, 1.65vw, 28px);
+  min-width: 7.4%;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+#task .meta .micro {font-size: .76em; letter-spacing: .08em}
+#task .meta strong, #task .meta select {font: 550 1.075em/1.29 DM,sans-serif; letter-spacing: -.018em}
+#task .meta strong {display: flex; align-items: center}
+#task .mode strong i {width: .46em; height: .46em; border-radius: 50%; margin-right: .5em; background: var(--red)}
+#task .agent {min-width: clamp(161px, 15.5vw, 248px)}
+#task .select {position: relative; display: inline-flex; width: 100%}
+#task .select:after {
+  content: ""; width: 6px; height: 6px; border-bottom: 1.5px solid; border-right: 1.5px solid;
+  position: absolute; right: 3px; top: 45%; rotate: 45deg; translate: 0 -50%; pointer-events: none;
+}
+#task .select select {
+  display: block; border: 0; appearance: none; outline-offset: 4px; border-radius: 0;
+  width: 100%; max-width: clamp(158px, 15vw, 258px); padding: 0 19px 0 0;
+  background: transparent; text-overflow: ellipsis;
+}
+#task .select:hover, #task .task-title a:hover, #task .footline :is(a,button):hover, #scenefoot a:hover {color: var(--red)}
+#task .console {
+  margin: var(--gutter) var(--pad);
+  display: grid;
+  grid-template-columns: 18.6% minmax(0,1fr) 18.6%;
+  gap: var(--gutter);
+  min-height: clamp(444px, 36.5vw, 695px);
+}
+#task aside {
+  display: grid;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+#task #left {grid-template-rows: minmax(164px, 1.33fr) minmax(107px, .91fr) minmax(142px, 1fr)}
+#task #right {grid-template-rows: minmax(155px, 1.38fr) minmax(179px, 1.44fr) minmax(96px, .92fr)}
+#task .panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: calc(var(--inset) * .85) var(--inset);
+}
+#task .panel + .panel {border-top: 1px solid var(--line)}
+#task .label, #task .axis, #task .legend {display: flex; align-items: center; justify-content: space-between}
+#task .label {color: var(--chart); letter-spacing: .095em; font-weight: 500}
+#task .label span {color: var(--quiet); text-transform: none; letter-spacing: .02em}
+#task .bigrow {display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-block: .55em .65em}
+#task #value {font: 600 clamp(37px, 3.5vw, 66px)/1 DM,sans-serif; letter-spacing: -.065em}
+#task .limit {
+  font: 400 var(--track)/1.35 Mono,monospace;
+  white-space: nowrap;
+  color: var(--chart);
+}
+#task #history, #task #spectrum {width: 100%; height: 100%; min-height: 0; display: block; overflow: visible}
+#task #history {flex: 1 1 0}
+#task .axis {margin-top: .65em; font-size: calc(var(--track) - .3px)}
+#task #compare {margin-top: .6em; flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: .35em}
+#task #compare button {
+  display: flex; width: 100%; align-items: center; justify-content: space-between;
+  font-weight: 500; font-size: 1em; position: relative; letter-spacing: -.012em;
+}
+#task #compare button b {font: 600 clamp(20px, 1.85vw, 36px)/1 DM,sans-serif; letter-spacing: -.05em}
+#task #compare button.active b {color: var(--red)}
+#task #compare button:hover {color: var(--chart)}
+#task .mixture {display: flex; gap: 2px; margin: .8em 0; height: clamp(18px, 1.9vw, 36px)}
+#task .mixture i {display: block}
+#task .mixture i[style*="width:0%"], #task .mixture i[style*="width: 0%"] {display: none}
+#task #recipe {display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); column-gap: 4px; margin-top: auto}
+#task #recipe > div {display: flex; flex-direction: column; align-items: flex-start; gap: 2px}
+#task #recipe span, #task #recipe small {color: var(--quiet); letter-spacing: .02em}
+#task #recipe b {font-size: clamp(17px, 1.53vw, 28px); font-weight: 600; line-height: 1.1; letter-spacing: -.05em}
+#task #recipe small {color: var(--red); white-space: nowrap; min-height: 1.3em}
+#task #scene {
+  display: grid; position: relative;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  gap: .5em; align-items: stretch; min-width: 0; min-height: 0;
+}
+#task #scene.expanded {
+  position: fixed; inset: 0; z-index: 120; min-height: 0;
+  padding: var(--pad); background: var(--base);
+}
+body:has(#scene.expanded) {overflow: hidden}
+#task .camline, #scenefoot {display: flex; align-items: center; justify-content: space-between; gap: 7px}
+#task .viewtabs, #task .scenetools {display: flex; gap: clamp(2px, .45vw, 9px); align-items: center}
+#task .camline button, #task .segments button, #task .player .step button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.22em; border-radius: 3px; padding: .33em .69em;
+  font: 500 .93em/1.3 DM,sans-serif; letter-spacing: -.015em; white-space: nowrap;
+}
+#task .scenetools button {gap: 6px; padding-inline: .5em}
+#task .camline button:hover, #task .player .step button:not(:disabled):hover {background: var(--line)}
+#task .camline button.active, #task #rotate[aria-pressed=true] {background: var(--ink); color: var(--base)}
+#task #studio {display: grid; place-items: center; position: relative; min-width: 0; min-height: 0; isolation: isolate}
+#task #lab, #task #studio iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  border: 0; max-width: none;
+}
+#task #lab {filter: drop-shadow(0 13px 11px #140d091f); pointer-events: none}
+#task #studio iframe {z-index: 1}
+#task #sceneStatus {position: absolute; z-index: 2; bottom: 4%; padding: 8px 12px; background: var(--panel); box-shadow: 0 3px 18px #170d0313; font-size: 12px}
+#task #scenefoot {padding: 0 .45em}
+#task #scenefoot .external {font-size: .93em; font-weight: 500; gap: 6px; align-items: center}
+#task #scenefoot .external svg {width: 14px; height: 14px}
+#task .legend {color: var(--quiet); margin: .85em 0 .6em; letter-spacing: .015em}
+#task .legend span:last-child {color: var(--red)}
+#task #odwrap {position: relative; flex: 1 1 0; min-height: 0; cursor: crosshair}
+#task #tip {
+  position: absolute; z-index: 5; width: max-content; white-space: nowrap;
+  background: var(--ink); color: var(--base); padding: 6px 8px; font: 11px/1.45 Mono,monospace;
+  border-radius: 3px; pointer-events: none;
+}
+#task .segments {display: flex; gap: .5em; border-bottom: 1px solid var(--line); margin-bottom: .78em}
+#task .segments button {color: var(--quiet); padding: 0 .25em .44em; border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; min-height: 1.9em}
+#task .segments button.active {color: var(--ink); border-bottom-color: var(--red)}
+#task .segments button:hover {color: var(--red)}
+#task #summary {min-height: 0; flex: 1 1 0; overflow: auto; font-size: .99em; line-height: 1.42; letter-spacing: -.01em; scrollbar-width: thin}
+#task .reading {display: flex; align-items: center; justify-content: space-between; padding-block: .44em; gap: .25em}
+#task .reading span {display: inline-flex; align-items: center; gap: .45em}
+#task .reading i {display: inline-block; width: 1.15em; height: 1.15em; border: 1px solid var(--line); border-radius: 50%}
+#task #thumbnails {display: grid; grid-template-columns: repeat(3,1fr); gap: 6%; flex: 1 1 0; margin-top: .85em}
+#task #thumbnails button {position: relative; min-width: 0; min-height: 0; border: 1px solid var(--line)}
+#task #thumbnails button:hover {border-color: var(--chart)}
+#task #thumbnails button.active {border-color: var(--red); background: var(--base)}
+#task #thumbnails img {position: absolute; inset: 5%; height: 90%; width: 90%; object-fit: contain}
+#task .player {
+  display: flex; align-items: center;
+  background: var(--panel); box-shadow: 0 5px 18px #17130e08;
+  border: 1px solid var(--line); padding: 0 var(--gutter);
+  gap: var(--gutter); margin-inline: var(--pad);
+}
+#task #toggle {color: var(--panel); background: var(--red); width: clamp(37px,3.4vw,56px); height: auto; aspect-ratio: 1}
+#task #toggle:hover {background: var(--ink)}
+#task #toggle svg {width: 55%; height: 55%}
+#task #replayCount {white-space: nowrap; letter-spacing: .045em; line-height: 1.55; color: var(--ink)}
+#task #timeline {
+  display: grid; flex: 1; align-items: center;
+  grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: .4em;
+}
+#task #timeline button {
+  text-align: left; display: grid; gap: .25em; color: var(--quiet); padding: .55em 0 0;
+  border-top: 2px solid var(--line); letter-spacing: .02em;
+}
+#task #timeline button b {font-size: 1.18em; font-weight: 500}
+#task #timeline button:has(~ .active) {border-color: var(--quiet); color: var(--ink)}
+#task #timeline button:is(.active,:hover) {border-color: var(--red); color: var(--red)}
+#task #timeline button.active {box-shadow: 0 -1px var(--red)}
+#task .player .step {display: flex; align-items: center}
+#task .player .step button {padding: .5em; font-size: .95em}
+#task .step #rate {font-family: Mono,monospace; min-width: 3.25em; margin-right: 6px}
+#task .footline {display: flex; align-items: center; justify-content: space-between; padding: 1.03em var(--pad) 1.13em; font-size: var(--track); letter-spacing: .035em}
+#task .footline span {color: var(--quiet)}
+@media (min-width: 950px) and (max-width: 1100px) {
+  #task {--pad: 13px; --inset: 10px; --gutter: 12px}
+  #task .console {grid-template-columns: 191px minmax(0,1fr) 191px}
+  #task .meta {padding-left: 11px}
+  #task .instrument-bar {gap: 12px}
+  #task .camline button {padding-inline: .52em}
+  #task .segments button {font-size: 12px}
+}
+@media (max-width: 949px) {
+  #task {--inset: clamp(11px,2vw,16px); --gutter: 14px; --track: 10.5px}
+  #instrument {min-height: 0; grid-template-rows: auto auto auto auto}
+  #task .instrument-bar {display: grid; grid-template-columns: minmax(160px,1fr) repeat(3, auto); gap: 0; padding: 0}
+  #task .instrument-bar .logo {grid-area: 1/1; width: 113px; font-size: 22px}
+  #task .instrument-bar .task-title {grid-area: 1/1/2/-1; margin-left: 132px; padding-block: 13px}
+  #task .meta {border-top: 1px solid var(--line); gap: .16em; padding: 8px 3vw 9px}
+  #task .meta.agent {border-left: 0; padding-inline: var(--pad); display: flex; align-items: center; gap: 10px}
+  #task #model {max-width: 220px}
+  #task .select {width: auto}
+  #task .console {grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto 1fr; min-height: 0}
+  #task #scene {grid-column: 1/-1; grid-row: 1; min-height: 0}
+  #task #studio {height: min(55vw,485px)}
+  #task #scene.expanded #studio {height: auto}
+  #task #left {grid-template-rows: 188px 1fr 142px}
+  #task #right {grid-template-rows: 188px 1fr 121px}
+  #task #summary {flex: 1 0 auto; min-height: 88px; overflow: visible}
+  #task #value {font-size: 38px}
+  #task .player {min-height: 69px}
+  #task .player .step button {padding-inline: .25em}
+  #task .player #replayCount {display: none}
+}
+@media (max-width: 670px) {
+  #task {--pad: 12px; --inset: 11px; --gutter: 10px; --track: 9.75px}
+  #task .instrument-bar {grid-template-columns: minmax(0,1fr) repeat(3,auto)}
+  #task .meta.agent {display: grid; grid-template-columns: minmax(0,1fr); gap: .16em}
+  #task .meta {padding: 8px 2.5vw}
+  #task .meta strong, #task .meta select {font-size: clamp(11.5px,2.98vw,13px)}
+  #task .meta .micro {font-size: 9px}
+  #task .instrument-bar .logo {width: 94px; font-size: 20px; gap: 6px}
+  #task .logo .logomark {width: 22px; height: 18px; background-size: 5.5px 6px; background-image: radial-gradient(circle,currentColor 1.75px,transparent 1.91px)}
+  #task .instrument-bar .task-title {margin-left: 106px; padding-block: 11px}
+  #task .task-title h2 {font-size: clamp(17px,4.3vw,23px)}
+  #task .task-title .micro {font-size: clamp(8px,1.89vw,10px); letter-spacing: 0}
+  #task .console {gap: var(--gutter)}
+  #task #scene {gap: 6px}
+  #task #scene.expanded {padding: 11px}
+  #task .camline button {font-size: 11.5px; padding-inline: .53em; min-height: 30px}
+  #task .scenetools button {gap: 3px}
+  #task #scenefoot .external {font-size: 11px}
+  #task #left {grid-template-rows: 152px minmax(112px,1fr) 143px}
+  #task #right {grid-template-rows: 152px minmax(170px,auto) 90px}
+  #task .label {letter-spacing: .04em}
+  #task .label span {font-size: 9.5px}
+  #task #value {font-size: 31px}
+  #task .limit {font-size: 9px}
+  #task #compare button {font-size: 12px}
+  #task #compare button b {font-size: 19px}
+  #task .segments {gap: 10px}
+  #task .segments button {font-size: 12px; padding-inline: 0}
+  #task #summary {font-size: 12.5px; line-height: 1.39}
+  #task .reading {font-size: 12px}
+  #task #recipe {column-gap: 2px}
+  #task #recipe span, #task #recipe small {font-size: 9px; letter-spacing: -.025em}
+  #task #recipe b {font-size: 16px}
+  #task .player {display: grid; grid-template-columns: auto 1fr auto; margin: 0 var(--pad); padding: 12px}
+  #task #toggle {width: 33px}
+  #task .player #replayCount {display: block; font-size: 10px}
+  #task .player .step button {padding-inline: .65em}
+  #task #timeline {grid-column: 1/-1; grid-row: 2; gap: 3px}
+  #task #timeline button {text-align: center; min-height: 34px}
+  #task #timeline button span {font-size: 9px; letter-spacing: -.055em}
+  #task .footline {padding-block: 15px; font-size: 10px}
+  #task .footline span {display: none}
+}
+@media (max-width: 425px) {
+  #task {--pad: 9px; --inset: 9px; --gutter: 7px}
+  #task .meta {padding-inline: 2vw}
+  #task .instrument-bar .meta.agent {padding-inline: 9px}
+  #task .viewtabs, #task .scenetools {gap: 1px}
+  #task .camline {gap: 2px}
+  #task .camline button {font-size: 11px; padding-inline: 5px}
+  #task .instrument-bar .logo {width: 82px; font-size: 18px}
+  #task .instrument-bar .task-title {margin-left: 92px}
+  #task .segments {gap: 6px; justify-content: space-between}
+  #task #recipe b {font-size: 15px}
+  #task #compare button b {font-size: 17px}
+  #task #timeline button span {font-size: 8px}
+  #task .player {padding: 10px 8px}
+}
+@media (max-width: 369px) {
+  #task .instrument-bar .logo {width: 69px; font-size: 17px}
+  #task .instrument-bar .logo .logomark {display: none}
+  #task .instrument-bar .task-title {margin-left: 78px}
+  #task .task-title h2 {font-size: 15px}
+  #task .task-title .micro {font-size: 7.7px}
+  #task .meta.mode {display: none}
+  #task .instrument-bar {grid-template-columns: minmax(0,1fr) auto auto}
+  #task .meta {padding-inline: 4vw}
+  #task .camline button {padding-inline: 4px; font-size: 10.5px}
+  #task #recipe span, #task #recipe small {font-size: 8.2px}
+  #task #value {font-size: 26px}
+  #task #timeline button span {display: none}
+  #task .segments button {font-size: 11px}
+}
+
+#task #timeline em{font:400 .84em var(--mono);opacity:.78}
+#task .legend span:last-child{color:var(--chart)}
+#task #summary .reading i,#task .mode i{display:inline-block;vertical-align:middle}
+#task #history path,#task #spectrum path{vector-effect:non-scaling-stroke}
+#task #tip{top:0}
+#task #model option{color:var(--ink);background:var(--panel)}
+#task #studio iframe{opacity:0;transition:opacity .18s}
+#task #studio.ready iframe{opacity:1}
+#task #studio.ready #lab{visibility:hidden}
+#task #lab{object-position:center center}
+#task #studio{overflow:hidden}
+#task #modeLabel{font-size:clamp(9px,.8vw,13px);letter-spacing:.04em}
+#task .viewtabs{overflow-x:auto;scrollbar-width:none}
+#task .camline{min-width:0}
+#task .scenetools{flex-shrink:0}
+#task #toggle:hover{color:var(--base)}
+@media(max-width:670px){#task #timeline em{display:none}#task #modeLabel{max-width:65%}#task .camline button{padding-inline:4px}}
+@media(max-width:450px){#task .viewtabs{gap:0} #task .scenetools #rotate svg{display:none}#task .camline button{font-size:10.75px;padding-inline:4px}}

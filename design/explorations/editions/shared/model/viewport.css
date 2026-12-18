@@ -1,0 +1,27 @@
+/* Leave every control connected to its native handler, out of view. */
+html:root {
+  height: 100%;
+  width: 100%;
+  background: transparent;
+  color-scheme: light;
+}
+html body, html body main {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+body > :not(main), main > :not(#scene) { display: none !important; }
+body main #scene {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+#scene canvas { display: block; cursor: grab; touch-action: none; outline: none; }
+#scene canvas:active { cursor: grabbing; }

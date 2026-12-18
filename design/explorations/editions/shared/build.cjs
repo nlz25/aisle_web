@@ -1,0 +1,110 @@
+
+// Build two self-contained task components from the official replay and the silver instrument design.
+const fs = require('node:fs'), path=require('node:path'), zlib=require('node:zlib')
+process.chdir(__dirname)
+const read=p=>fs.readFileSync(p,'utf8'), write=(p,d)=>fs.writeFileSync(p,d)
+const atelier=p=>read('../../atelier/'+p)
+const json=o=>JSON.stringify(o).replaceAll('<','\\u003c')
+const master=read('../../../../public/task-cards/replay/aisle-embed.html')
+const decode=id=>JSON.parse(zlib.gunzipSync(Buffer.from(master.split('id="'+id+'">')[1].split('<')[0],'base64')))
+const runs=decode('run').runs
+const notes=decode('annotations')
+const records=JSON.parse(read('reasoning.en.json'))
+function annotate(r,edition){
+ const {task,model,rounds,submission}=r
+ let entries=notes[task]?.[model]||[]
+ if(edition==='a'){
+   const record=records[task+'/'+model]
+   // Reject stale translations even when a new experiment has the same number of rounds.
+   const digest=require('node:crypto').createHash('sha256').update(JSON.stringify(r)).digest('hex')
+   if(record?.digest!==digest || record.entries.length!==rounds.length+Number(!!submission))
+     throw Error('Check experiment records for '+task+'/'+model)
+   entries=record.entries
+ }
+ return {...r,finalNote:entries[rounds.length],rounds:rounds.map((d,i)=>({...d,note:entries[i]||''}))}
+}
+const icons=atelier('layout.html').match(/<svg aria-hidden="true" class="defs"[\s\S]*?<\/svg>/)[0]
+const instrument=atelier('layout.html').match(/<section id="task">[\s\S]*?<\/section>/)[0]
+ .replace(/<a class="logo".*?<\/a>/,'')
+ .replace(/<div class="meta agent">.*?<\/div><\/div>/,()=>read('agent-menu.html'))
+ .replace(/<h2>.*?<\/h2>/,'<h2 id="title"></h2>')
+ .replace('<div id="summary"></div>','<div id="summary"></div><button id="read-detail" hidden>Read full decision ↗</button>')
+ .replace('href="https://aisle.science/task-cards/lab-replay.html#replay" target="_blank" rel="noopener"','href="#methods" id="context"').replace('experimentation ↗','experimentation')
+ .replace('<strong><i></i>Measured</strong>','<strong id="source"></strong>')
+ .replace('<span>12</span>','<span id="end"></span>')
+ .replace(/<button id="reshow".*?<\/a>/,'<button id="allRuns">All 50 runs　↗</button>')
+ .replace('<span>Recorded measurements','<span id="record">Recorded measurements')
+ .replace('<div id="instrument">',()=>'<div id="instrument">'+read('theatre.html'))
+ .replace('<div id="scenefoot">',()=>read('steps.html'))
+ .replace(/<a id="liveLink"[^>]*>(.*?)<\/a>/,'<button id="liveLink" type="button" class="external">$1</button>')
+ .replace('class="player"','class="player" aria-label="Experiment replay"')
+const layout=icons+read('deck.html')+instrument+atelier('layout.html').match(/<dialog id="info".*?<\/dialog>/)[0]
+// In A the corner control opens the full replay directly.
+const layoutA=layout.replace(/<button id="liveLink".*?<\/button>/,'')
+ .replace(/<div class="index-label">.*?<\/div>/,'')
+ .replace(/(<button id="display"[^>]*>)<svg.*?<\/svg>/,'$1')
+ .replace(/<div class="footline">.*?<\/div>/,'')
+ .replace('3D reconstruction</div>','Replay time · 3D reconstruction</div>')
+ .replace('data-tab="decisions">Decisions','id="reasoning-tab" data-tab="reasoning">Reasoning')
+ .replace('data-tab="results"','id="results-tab" data-tab="results"')
+ .replace('<div id="summary">','<div id="summary" role="region">')
+ .replace('Read full decision','All results')
+ .replaceAll('Expand workcell','Full replay')
+const css=atelier('style.css').split('\n').filter(s=>/^\*\{|^button,|^a,button|^:focus-visible|^button svg|^\.defs|^\.logo,|^\.logo\{|^\.round-btn|^\.flip|^dialog|^\.dhead|^#method/.test(s)).join('\n')+'\n'+atelier('console.css')+'\n'+read('deck.css')+'\n'+read('theatre.css')
+const fonts=read('../../plates/frame.css').split('*{box-sizing')[0].split('\n').filter(s=>/family:(DM|Mono);/.test(s)).join('\n').replaceAll('../../../public/assets','assets')
+const mainCss=fonts+`\nmain#tasks{margin:0 auto;padding:0;max-width:none;width:100%;position:relative;isolation:isolate}\nbody.task-expanded {overflow:hidden}\nbody.task-expanded main#tasks{z-index:10000}`
+const images={bench:'assets/workcell/full.webp',arm:'assets/workcell/arm.webp'}
+// A separate classic script also works from file://, where fetch is restricted.
+// Keep srcdoc so keyboard controls in the lab can reach the parent card.
+const workcell='document.currentScript.viewerHTML='+json(read('model/viewer.html'))+';\n'
+const taskScript=(edition,markup,extraCSS='')=>`(()=>{\n'use strict'\nconst runs=JSON.parse(${json(JSON.stringify(runs.map(r=>annotate(r,edition))))}),images=${json(images)}
+const credits=${json(read('../../../../public/task-cards/replay/LICENSES.txt'))}
+const host=document.getElementById('tasks')
+if(document.body.classList.contains('edition-a'))host.classList.add('ivory')
+const root=host.attachShadow({mode:'open'})
+root.innerHTML=${json('<style>'+css+read('steps.css')+extraCSS+read('agent-menu.css')+'</style>'+markup)}
+${read('agent-menu.js')}
+${read('replay.js')}
+${edition==='a'?read('operation-log.js'):''}
+${read('steps.js')}
+${read('theatre.js')}
+host.replaceChildren()
+host.removeAttribute('aria-busy')
+})()`
+// All three navigation surfaces share the same ordered list of destinations.
+const outbound='<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg>'
+const footer=read('footer.html').trim().replaceAll('{{outbound}}',outbound)
+const invitation=read('invitation.html').trim().replace('{{outbound}}',outbound)
+ .replace('{{slack}}',footer.match(/href="(https:\/\/join\.slack\.com\/[^"]+)"/)[1])
+for(const key of process.argv[2]==='a'?['a']:['a','b']){
+ // A opens the proposal editor from Team. Keep contribute.html solely as an old-link redirect.
+ const template=key==='a'?footer.replace(/^[ \t]*<a href="contribute\.html">Contribute<\/a>\n/m,''):footer
+ for(const file of ['footer.css','cover.css'])fs.copyFileSync(file,'../'+key+'/'+file)
+ for(const page of ['index','tasks','leaderboard','network','contribute','team']){
+   if(key==='a' && page==='contribute')continue
+   const file='../'+key+'/'+page+'.html'
+   const previous=read(file)
+   const markup=template.replace('{{wrap}}',key==='a'?'ea-wrap':'b-wrap')
+     .replace('Scientists’',key==='a'?"Scientists'":'Scientists’')
+     .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/,nav=>nav.replace('href="'+page+'.html"','$& aria-current="page"'))
+   const links=markup.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1].trim()
+   const source=page==='index' ? previous.replace(/<section id="contribute" class="invitation"[^>]*>[\s\S]*?<\/section>\s*/,'')
+     .replace('</main>',()=>invitation.replace('{{wrap}}',key==='a'?'ea-wrap':'b-wrap')+'\n</main>') : previous
+   const html=source.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/,()=>markup)
+     .replace(/<header\b[^>]*>[\s\S]*?<\/header>/,header=>header.replace(
+       /(<nav\b[^>]*>(?:<div class="b-wrap">)?\s*)<a href="index\.html"[\s\S]*?>Team<\/a>/g,
+       (_,start)=>start+links))
+   if(!html.includes(markup)||!html.includes('href="footer.css"'))throw Error('Missing footer in '+file)
+   if(html!==previous)write(file,html)
+ }
+ fs.mkdirSync('../'+key+'/assets/workcell',{recursive:true})
+ for(const image of Object.values(images))fs.copyFileSync('../../atelier/posters/'+path.basename(image),'../'+key+'/'+image)
+ write('../'+key+'/workcell.js',workcell)
+ write('../'+key+'/instrument.js',key==='a'?taskScript(key,layoutA,read('instrument-a.css')):taskScript(key,layout))
+ write('../'+key+'/instrument.css',mainCss)
+ for(const part of ['rankings','team','network','partners','mount'])for(const ext of ['js','css']){
+   fs.copyFileSync(part+'.'+ext,'../'+key+'/'+part+'.'+ext)
+ }
+ fs.copyFileSync('../../../../public/task-cards/replay/LICENSES.txt','../'+key+'/LICENSES.txt')
+}
+console.log(runs.length,'runs /',runs.reduce((s,r)=>s+r.rounds.length,0),'rounds')

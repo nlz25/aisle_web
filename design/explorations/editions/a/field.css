@@ -1,0 +1,91 @@
+/* A directory of people, grouped by affiliation. */
+#team {
+ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+ gap:clamp(40px,6.25vw,132px);align-content:center;
+ padding-block:clamp(32px,5.8svh,88px)
+}
+.team-intro {
+ display:grid;grid-template-rows:auto 1fr auto;justify-items:start;align-items:center;
+ row-gap:clamp(18px,3.2svh,40px)
+}
+#team h1 {
+ font:400 clamp(74px,min(7.3vw,11.7svh),136px)/.9 var(--ea-title);
+ letter-spacing:-.052em;margin-left:-.025em
+}
+#team .propose{font-size:clamp(17px,1.35vw,22px);gap:clamp(24px,3.6vw,66px)}
+#team-orbits{width:min(100%,47svh);height:auto;overflow:visible;mix-blend-mode:multiply}
+#team-orbits ellipse{stroke:var(--ea-black);transition:stroke .2s,stroke-opacity .24s}
+#team-orbits .thread{stroke-width:.78;stroke-opacity:.44}
+#team-orbits .axis{stroke-width:1.35;stroke-opacity:.86}
+#team-orbits circle{fill:var(--ea-red);stroke:var(--ea-page);stroke-width:2;cursor:crosshair;transition:fill .18s,r .18s}
+#team-orbits.is-active g:not(.selected)>.thread{stroke-opacity:.12}
+#team-orbits.is-active g:not(.selected)>.axis{stroke-opacity:.18}
+#team-orbits.is-active g:not(.selected)>circle{fill:#bdb8b0}
+#team-orbits .selected ellipse{stroke:var(--ea-red)}
+#team-orbits .selected circle{r:7px}
+#team-orbits .selected .target{r:10px;fill:var(--ea-black)}
+.team-directory{display:grid;grid-auto-rows:1fr}
+.team-group{
+ display:grid;grid-template-columns:clamp(68px,6.4vw,114px) minmax(0,1fr);
+ align-items:center;column-gap:clamp(22px,2.2vw,44px);cursor:pointer;
+ padding-block:clamp(16px,2.15svh,32px);min-height:clamp(102px,14.4svh,182px);
+ border-top:1px solid var(--ea-rule);position:relative
+}
+.team-group:first-child{border-top-color:var(--ea-black)}
+.team-group:last-child{border-bottom:1px solid var(--ea-black)}
+.team-school img{
+ width:100%;height:clamp(44px,4.6vw,80px);object-fit:contain;
+ transition:transform .22s
+}
+.team-group h2{
+ font:400 clamp(16px,1.26vw,22px)/1.25 var(--ea-serif);
+ color:var(--ea-sub);margin-bottom:.45em;transition:color .18s;text-wrap:pretty
+}
+.team-group>div{container-type:inline-size}
+.team-members{
+ display:flex;flex-wrap:wrap;align-items:baseline;
+ font:400 clamp(18px,3.83cqi,36px)/1.24 var(--ea-title);letter-spacing:-.021em
+}
+.team-members li{transition:color .18s}
+.team-members li:not(:last-child){margin-right:.26em}
+.team-members li:not(:last-child)::after{content:",";color:var(--ea-black)}
+.team-group.selected h2,.team-members li.target{color:var(--ea-red)}
+.team-group.selected img{transform:scale(1.035)}
+.team-group.selected::before{content:"";position:absolute;left:-18px;inset-block:24%;width:2px;background:var(--ea-red)}
+@media(min-width:941px) and (max-width:1160px){
+ #team{grid-template-columns:minmax(0,.7fr) minmax(0,1.55fr);gap:5vw}
+ #team .propose{gap:15px;padding-inline:14px}
+ .team-group{column-gap:18px;grid-template-columns:60px minmax(0,1fr);min-height:104px}
+}
+@media(max-width:940px){
+ #team{grid-template-columns:1fr;gap:32px;align-content:center;padding-block:32px}
+ .team-intro{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:22px;align-content:center}
+ #team h1{font-size:clamp(60px,11.5vw,92px);align-self:end}
+ #team-orbits{grid-area:1/2/3/3;justify-self:end;width:min(28vw,180px)}
+ #team .propose{align-self:start;gap:16px;font-size:17px}
+ .team-group{min-height:106px;column-gap:22px;padding-block:18px}
+ .team-members{font-size:clamp(20px,3.83cqi,26px)}
+}
+@media(max-width:540px){
+ #team{padding-block:25px;gap:26px}
+ .team-intro{row-gap:17px}
+ #team-orbits{width:min(32vw,148px)}
+ #team .propose{font-size:15.5px;gap:14px;min-height:44px;padding-inline:14px}
+ .team-group{grid-template-columns:44px minmax(0,1fr);column-gap:16px;min-height:0;padding-block:20px}
+ .team-group h2{font-size:14px;margin-bottom:7px}
+ .team-members{font-size:clamp(18px,4.9vw,23px);line-height:1.3}
+ .team-group.selected::before{left:-10px}
+ .team-directory{grid-auto-rows:auto}
+ .team-school img{height:40px}
+}
+@media(max-width:359px){
+ #team .propose{gap:7px;font-size:14px;padding-inline:8px}
+ #team-orbits{width:30vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ #team-orbits{animation:team-enter .65s ease-out both}
+ @keyframes team-enter{from{opacity:0;transform:scale(.97) rotate(-4deg)}}
+}
+@media(prefers-reduced-motion:reduce){
+ #team-orbits *,.team-group h2,.team-members li,.team-school img{transition:none}
+}

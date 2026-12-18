@@ -1,0 +1,81 @@
+/* Give the title the space previously occupied by the duplicate wordmark. */
+#task .instrument-bar .task-title{margin-left:0;padding-left:var(--pad)}
+#task #scenefoot{gap:12px;min-width:0;padding-inline:0}
+#task #scenefoot #liveLink{flex:none;white-space:nowrap}
+#task #stepButton{
+ display:flex;align-items:center;min-width:0;gap:12px;min-height:32px;
+ text-align:left;font:500 clamp(12px,.97vw,16px)/1.3 DM,sans-serif
+}
+#stepButton .steps-control{
+ display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+ min-height:29px;padding:3px 9px;background:var(--panel);border:1px solid var(--line)
+}
+#stepButton .steps-control svg{width:14px;height:14px;stroke-width:1.4}
+#stepCount{font:11px/1.2 var(--mono);color:var(--accent);margin-left:3px}
+#stepButton[aria-expanded=true] .steps-control{background:var(--ink);color:var(--panel)}
+#stepButton[aria-expanded=true] #stepCount{color:inherit}
+#stepButton:hover .steps-control{border-color:var(--accent)}
+#stepNow{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#task #stepPanel{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0;
+ background:var(--panel);border:1px solid var(--line);font-size:clamp(12px,.93vw,16px)
+}
+#stepPanel .steps-head{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:10px 4px 10px 12px;border-bottom:1px solid var(--line)
+}
+#stepHeading{font:600 1.12em/1.3 DM,sans-serif;letter-spacing:-.025em}
+#stepContext,.steps-note{color:var(--quiet);font:11px/1.35 var(--mono)}
+#task #closeSteps{display:grid;place-items:center;min-width:32px;min-height:36px}
+#closeSteps svg{width:15px;height:15px}
+#task #closeSteps:hover{color:var(--red)}
+#stepList{position:relative;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#stepList:not(:has(button)){padding:12px}
+#task #stepList button{
+ display:grid;grid-template-columns:2ch minmax(0,1fr) auto;gap:8px;align-items:baseline;
+ width:100%;min-height:46px;text-align:left;border-bottom:1px solid var(--line);
+ padding:9px 9px 9px 10px;font:inherit
+}
+#stepList strong,#stepList small{display:block;overflow-wrap:anywhere;line-height:1.3}
+#stepList strong{font-weight:500}
+#stepList small{font-size:.9em;color:var(--quiet);margin-top:3px}
+.step-no,#stepList time{font:10.5px/1.35 var(--mono);color:var(--quiet)}
+#task #stepList button:hover{background:var(--base)}
+#task #stepList button[aria-current]{
+ background:color-mix(in srgb,var(--accent) 7%,var(--panel));
+ box-shadow:inset 3px 0 var(--accent)
+}
+#stepList [aria-current] :is(strong,.step-no,time){color:var(--accent)}
+#task #stepList button:focus-visible{outline-offset:-2px;outline:2px solid var(--accent)}
+.steps-note{border-top:1px solid var(--line);padding:8px 10px}
+#task.full-session #scenefoot{justify-content:flex-start}
+#task #scene.expanded #stepPanel{
+ position:absolute;z-index:3;top:62px;bottom:68px;right:var(--pad);width:min(310px,85%)
+}
+@media(min-width:950px) and (max-width:1160px){
+ #task #stepList button{gap:5px;padding-inline:7px}
+ #stepList time,.step-no{font-size:9px}
+ #stepHeading{font-size:13px}
+}
+@media(max-width:949px){
+ #task #scene:not(.expanded):has(#stepPanel:not([hidden])){grid-template-rows:auto auto auto auto}
+ #task #scene:not(.expanded) #stepPanel{height:clamp(210px,34svh,360px)}
+ #task.full-session #scene:not(.expanded):has(#stepPanel:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto}
+ #task.full-session #scene:not(.expanded) #stepPanel{position:absolute;z-index:3;right:0;bottom:45px;width:min(310px,95%);max-height:calc(100% - 48px)}
+ #task #stepButton{min-height:38px}
+ #task #closeSteps{width:44px;height:44px}
+}
+@media(max-width:670px){
+ #task #scenefoot{gap:4px}
+ #task #stepButton{gap:6px;font-size:11.5px;min-height:40px}
+ #stepButton .steps-control{padding:2px 6px;gap:4px}
+ #stepButton .steps-control svg{display:none}
+ #stepCount{font-size:10px;margin-left:0}
+ #task #scenefoot #liveLink{padding-inline:2px;gap:3px}
+ #task .instrument-bar .task-title h2{font-size:clamp(17px,5.3vw,23px)}
+ #task .instrument-bar .task-title .micro{font-size:clamp(8px,2.1vw,10px)}
+}
+@media(max-width:379px){
+ #task #stepButton{display:grid;gap:3px;justify-items:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+ #stepNow{max-width:100%}
+}

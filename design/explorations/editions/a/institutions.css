@@ -1,0 +1,8 @@
+#institutions{
+ --partner-rule:var(--ea-rule);
+ --partner-card:#fffefb;
+ border-top:1px solid var(--ea-rule);
+ color:var(--ea-black)
+}
+#institutions h2{font:400 clamp(32px,2.7vw,44px)/1.03 var(--ea-title);letter-spacing:-.025em}
+.partners-track li{box-shadow:inset 0 0 0 1px #211f1b1a}

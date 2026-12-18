@@ -1,0 +1,19 @@
+<section id="stepPanel" hidden aria-labelledby="stepHeading">
+ <div class="steps-head">
+  <div>
+   <h3 id="stepHeading">Instrument steps</h3>
+   <span id="stepContext"></span>
+  </div>
+  <button type="button" id="closeSteps" aria-label="Close instrument steps"><svg><use href="#close"/></svg></button>
+ </div>
+ <div id="stepList" role="group" aria-label="Jump to an instrument step"></div>
+ <div class="steps-note">3D reconstruction</div>
+</section>
+<div id="scenefoot">
+ <button id="stepButton" type="button" hidden aria-expanded="false" aria-controls="stepPanel">
+  <span class="steps-control">
+   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 3h2m2 0h10M1 8h2m2 0h10M1 13h2m2 0h10"/></svg>
+   Steps <span id="stepCount"></span>
+  </span>
+  <span id="stepNow"></span>
+ </button>

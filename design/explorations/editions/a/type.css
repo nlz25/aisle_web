@@ -1,0 +1,75 @@
+/* A uses one upright face. The shared pages resolve their font variables here. */
+body.edition-a{
+ --ea-roman:"Times New Roman",Times,serif;
+ --ea-title:var(--ea-roman);
+ --ea-serif:var(--ea-roman);
+ --ea-sans:var(--ea-roman);
+ --ea-mono:var(--ea-roman);
+ font-family:var(--ea-roman);
+ font-style:normal;
+ font-variant-numeric:lining-nums tabular-nums
+}
+
+/* Cover artwork, inline emphasis and controls with their own font shorthand. */
+#cover h1,#plate text,#plate .annotations text,.foot-title,
+.rs .rs-close button,.edition-a h1 em{
+ font-family:var(--ea-roman);
+ font-style:normal
+}
+.ea-top .ea-brand,.site-footer .foot-brand{letter-spacing:-.025em}
+.site-footer .foot-title{letter-spacing:-.015em}
+.ea-top nav,.site-footer nav{font-size:clamp(15px,1.23vw,18px)}
+.foot-meta{font-size:16px}
+.foot-meta small,.foot-meta .foot-mail{font-size:14px}
+
+/* Allow extra breathing room between the serifs at display sizes. */
+.edition-a .bf-head h1,.rs .rs-head h1{
+ letter-spacing:-.032em;
+ text-wrap:balance
+}
+.ea-copy p,.bf-films .b-film span,.rs .rs-profile{letter-spacing:normal}
+.ea-copy p{font-size:clamp(18px,1.57vw,28px);line-height:1.4;max-width:min(24em,100%);text-wrap:balance}
+.ea-copy p:first-of-type{color:var(--ea-black)}
+.ea-copy p+p{margin-top:.66em}
+#cover .cover-action{font-size:clamp(16px,1.22vw,18px)}
+
+.edition-a #network .bf-metrics dt,#network .bf-film-info .b-meta,.bf-region{font-size:14px}
+.edition-a .bf-metrics dd,.rs .rs-table .rs-score{letter-spacing:-.018em}
+#network #region-filters button{font-size:16px}
+.bf-films .b-film small{font-size:13px}
+#network #inspector-desc{font-size:17px}
+.ea-kicker{font-size:13px}
+#sample{font-size:15px}
+
+#rankings.rs{font-size:16px}
+.rs .rs-meta,.rs .rs-close,.rs .rs-scale{font-size:12px}
+.rs .rs-profile small,.rs .rs-missing{font-size:13px}
+.rs .rs-table thead,.rs .rs-place{font-size:14px}
+@container rankboard (max-width:1110px){
+ .rs .rs-table thead,.rs .rs-missing{font-size:12px}
+ .rs .rs-profile{font-size:15px}
+}
+@container rankboard (max-width:755px){
+ .rs .rs-table thead,.rs .rs-key{font-size:14px}
+ .rs .rs-profile{font-size:16px}
+ .rs .rs-filters{letter-spacing:normal}
+}
+
+@media(max-width:800px){
+ .ea-quick{font-size:15px}
+ .ea-copy p{font-size:clamp(17px,3.1vw,21px)}
+ .edition-a #network .bf-metrics dt,.bf-region{font-size:13px}
+}
+@media(max-width:650px){
+ .site-footer nav,.foot-meta{font-size:clamp(14px,3.8vw,16px)}
+ .foot-meta small,.foot-meta .foot-mail{font-size:13px}
+ #network #region-filters button{font-size:15px}
+ .ea-kicker{font-size:12px}
+}
+@media(max-width:365px){
+ .ea-quick,.site-footer nav{font-size:14px}
+ .edition-a .foot-title{font-size:16px}
+ .edition-a #network .bf-metrics dt{font-size:12px}
+ #cover .cover-action{font-size:15px}
+ #sample{font-size:13px}
+}

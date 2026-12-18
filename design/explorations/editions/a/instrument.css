@@ -1,0 +1,8 @@
+@font-face{font-family:DM;src:url(assets/fonts/dm-sans-400.woff2);font-weight:400}
+@font-face{font-family:DM;src:url(assets/fonts/dm-sans-500.woff2);font-weight:500}
+@font-face{font-family:DM;src:url(assets/fonts/dm-sans-600.woff2);font-weight:600}
+@font-face{font-family:DM;src:url(assets/fonts/dm-sans-700.woff2);font-weight:700 900}
+@font-face{font-family:Mono;src:url(assets/fonts/jetbrains-mono-400.woff2)}
+main#tasks{margin:0 auto;padding:0;max-width:none;width:100%;position:relative;isolation:isolate}
+body.task-expanded {overflow:hidden}
+body.task-expanded main#tasks{z-index:10000}

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#48181c">
+<title>AISLE · AI Scientists’ Last Exam</title>
+<style>/*css*/</style></head>
+<body>
+<div id="tones" lang="zh-CN" aria-label="配色预览"><a href="index.html" id="collection">全部对照</a><div id="options"></div><span id="chosen"></span><button id="hide" title="隐藏配色栏 (H)" aria-label="隐藏配色栏"><svg><use href="#close"/></svg></button></div>
+
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="chev"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path d="M6 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="cube"><path d="m12 2 9 5v10l-9 5-9-5V7zm9 5-9 5-9-5m9 5v10"/></symbol>
+<symbol viewBox="0 0 24 24" id="full"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<main>
+<section id="cover">
+<header>
+<a href="#cover" class="logo"><span class="logomark"></span>AISLE</a>
+<nav><a href="#task">Tasks</a><a href="https://aisle.science/leaderboard.html">Leaderboard</a></nav>
+<a class="external" href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener">Paper <svg><use href="#arrow"/></svg></a>
+</header>
+<div class="feature">
+<div class="intro">
+<h1>AI Scientists’<br>Last Exam</h1>
+<p>Can AI infer a continuous law<br>from a few discrete experiments?</p>
+<button id="watch"><span><svg><use href="#play"/></svg></span> Watch the film</button>
+</div>
+<figure>
+<svg id="atlas" viewBox="465 83 705 535" role="group" aria-label="Interactive 96-well plate with a proposed response surface. Choose a measured site to inspect a trial."></svg>
+</figure>
+</div>
+<div class="base"><button id="reading"><span>Fig. 01</span> <em>/</em> From points to a surface <b>i</b></button><button id="show" title="显示配色栏 (H)" aria-label="显示配色栏" hidden></button><a id="explore" href="#task">Explore tasks <svg><use href="#arrow"/></svg></a></div>
+</section>
+<section id="task">
+<div id="instrument">
+<div class="instrument-bar">
+<a class="logo" href="#cover" aria-label="AISLE home"><span class="logomark"></span>AISLE</a>
+<div class="task-title"><a class="micro" href="https://aisle.science/task-cards/lab-replay.html#replay" target="_blank" rel="noopener">Task 01　 /　 Closed-loop experimentation ↗</a>
+<h2>Color matching <span>/</span> Hidden drift</h2></div>
+<div class="meta agent"><label class="micro" for="model">Agent</label><div class="select"><select id="model"></select></div></div>
+<div class="meta"><span class="micro">Round</span><strong id="count"></strong></div>
+<div class="meta"><span class="micro">Well</span><strong id="well"></strong></div>
+<div class="meta mode"><span class="micro">Source</span><strong><i></i>Measured</strong></div>
+</div>
+<div class="console">
+<aside id="left">
+<div class="panel score">
+<div class="label">Color error <span>ΔE₀₀</span></div>
+<div class="bigrow"><output id="value"></output><div class="limit">Target ≤ 2</div></div>
+<svg id="history" preserveAspectRatio="none" viewBox="0 0 228 67" aria-label="Color error by round"></svg><div class="axis"><span>01</span><span>Round</span><span>12</span></div>
+</div>
+<div class="panel">
+<div id="comparison" class="label"></div><div id="compare"></div>
+</div>
+<div class="panel dose">
+<div class="label">Recipe <span>µL</span></div><div class="mixture" id="mixbar"></div><div id="recipe"></div>
+</div>
+</aside>
+<div id="scene">
+<div class="camline">
+<div class="viewtabs" id="cameras"></div>
+<div class="scenetools"><button id="rotate" title="Follow the experiment" aria-pressed="false"><svg><use href="#cube"/></svg> Auto</button><button id="expand" aria-label="Expand workcell" title="Expand workcell"><svg><use href="#full"/></svg></button></div>
+</div>
+<div id="studio">
+<img id="lab" alt="AISLE workcell"><div id="sceneStatus" hidden></div>
+</div>
+<div id="scenefoot"><span class="micro" id="modeLabel">3D workcell</span><a id="liveLink" class="external" target="_blank" rel="noopener">Full replay <svg><use href="#arrow"/></svg></a></div>
+</div>
+<aside id="right">
+<div class="panel spect">
+<div class="label">Absorbance <span>nm</span></div>
+<div class="legend" id="legend"></div>
+<div id="odwrap"><svg viewBox="0 0 228 88" id="spectrum" preserveAspectRatio="none" aria-label="Absorbance comparison"></svg><div id="tip" hidden></div></div>
+<div class="axis"><span>380</span><span>580</span><span>780</span></div>
+</div>
+<div class="panel reasoning"><div class="segments"><button data-tab="decisions">Decisions</button><button data-tab="results">Results</button></div>
+<div id="summary"></div></div>
+<div class="panel views"><div class="label">View <span id="viewName"></span></div><div id="thumbnails"></div></div>
+</aside>
+</div>
+<div class="player">
+<button id="toggle" class="round-btn" aria-label="Play rounds"></button>
+<div class="micro" id="replayCount"></div>
+<div id="timeline" role="group" aria-label="Select a round"></div>
+<div class="step"><button id="rate" aria-label="Playback speed">16×</button><button id="prev" aria-label="Previous round"><svg class="flip"><use href="#chev"/></svg></button><button id="next" aria-label="Next round"><svg><use href="#chev"/></svg></button></div>
+</div>
+<div class="footline"><button id="about">How this run works　＋</button><span>Recorded measurements　 /　 3D reconstruction</span><button id="reshow" title="显示配色栏 (H)" aria-label="显示配色栏" hidden></button><a href="https://aisle.science/tasks.html?view=list">All tasks ↗</a></div>
+</div></section>
+</main>
+<dialog id="info"><div class="dhead"><span class="micro">AISLE　/　Methods</span><button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div><div id="method"></div></dialog>
+<dialog id="film"><div class="dhead"><span class="micro">AISLE　 /　 Introduction</span><button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div><video playsinline controls preload="none"></video></dialog>
+<script>/*scripts*/</script>
+</body></html>

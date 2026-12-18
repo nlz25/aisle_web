@@ -1,0 +1,13 @@
+<div id="focus-top" hidden>
+  <button type="button" id="returnCard"><svg class="flip"><use href="#chev"/></svg> Task card</button>
+  <div class="run-id"><strong id="focus-title"></strong><span id="focus-agent"></span></div>
+  <div id="focus-readout"></div>
+</div>
+<div id="transport" hidden>
+  <div class="instrument-time"><output id="elapsed"></output><span id="duration"></span></div>
+  <div class="process">
+    <div><strong id="operation"></strong><span id="operation-detail"></span></div>
+    <input type="range" id="scrub" aria-label="Seek within the full experiment" min="0" step=".1" value="0">
+  </div>
+  <button id="inspectTip" type="button">Tip disposal <span>0.1×</span></button>
+</div>

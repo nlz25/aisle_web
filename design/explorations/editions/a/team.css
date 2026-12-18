@@ -1,0 +1,7 @@
+#team{
+ scroll-margin-top:var(--site-header);
+ min-height:calc(100svh - var(--site-header));
+ padding-block:clamp(34px,4.6svh,70px);
+ box-sizing:border-box
+}
+@media(max-width:620px){#team{padding-block:26px}}

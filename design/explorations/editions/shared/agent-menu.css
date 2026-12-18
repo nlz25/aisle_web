@@ -1,0 +1,56 @@
+#task #model-toggle{
+ text-align:left;min-height:44px;grid-template-columns:minmax(0,1fr);
+ outline-offset:3px
+}
+#model-toggle strong,#model-name{min-width:0;gap:.6em}
+#model-name{display:flex;align-items:center}
+#model-name span{overflow:hidden;text-overflow:ellipsis}
+#model-toggle .model-chevron{margin-left:auto;width:14px;height:14px;flex:none}
+#model-toggle[aria-expanded=true] .model-chevron{transform:rotate(180deg)}
+#task #model-toggle:is(:hover,[aria-expanded=true]) strong{color:var(--red)}
+#model-list{
+ position:fixed;inset:auto;margin:0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+ padding:5px;
+ background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px;
+ box-shadow:0 16px 38px #211a101c,0 3px 8px #211a100b;
+ font:500 14.5px/1.2 DM,sans-serif;letter-spacing:-.012em;
+ scrollbar-width:thin;scrollbar-color:var(--line) transparent
+}
+:host(.ivory) #model-list{font-size:17px;font-weight:400;letter-spacing:normal}
+#model-list [role=option]{
+ display:grid;grid-template-columns:20px 1fr 16px;align-items:center;gap:12px;
+ padding:0 12px;min-height:39px;cursor:pointer;touch-action:manipulation;white-space:nowrap
+}
+.model-mark{width:1.12em;height:1.12em;object-fit:contain;flex:none}
+#model-list .model-mark{width:18px;height:18px;justify-self:center}
+/* Clip the white margin of the square BO JPEG without blending its colors. */
+#model-list .baseline .model-mark,#model-toggle[value*="bayesian_opt_"] .model-mark{
+ clip-path:polygon(50% 8%,69% 38%,76% 53%,79% 65%,78% 76%,74% 84%,70% 89%,64% 92%,50% 78%,36% 92%,30% 89%,26% 84%,22% 76%,21% 65%,24% 53%,31% 38%)
+}
+#model-list .baseline{color:var(--quiet)}
+#model-list :not(.baseline)+.baseline{margin-top:5px;position:relative}
+#model-list :not(.baseline)+.baseline:before{content:"";position:absolute;inset:-3px 10px auto;border-top:1px solid var(--line)}
+#model-list [aria-selected=true]{color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}
+#model-list [role=option]:not([aria-selected=true]) .model-check{visibility:hidden}
+#model-list [data-focus]{box-shadow:inset 0 0 0 1px var(--red)}
+@media(hover:hover){
+ #model-list [role=option]:hover{background:var(--base)}
+}
+@media(min-width:950px){
+ #task #model-toggle{width:clamp(192px,17.8vw,296px);flex:none}
+}
+@media(min-width:671px) and (max-width:949px){
+ #task #model-toggle strong{width:min(236px,100%)}
+}
+@media(max-width:670px){
+ #task #model-toggle strong{font-size:clamp(11.5px,3vw,14px);gap:4px}
+ #model-name{gap:6px}
+ #model-toggle .model-chevron{width:11px}
+}
+@media(max-width:360px){
+ #task #model-toggle{padding-inline:5px}
+ #model-name{gap:3px}
+}
+@media(pointer:coarse){
+ #model-list [role=option]{min-height:44px}
+}
