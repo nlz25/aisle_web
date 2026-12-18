@@ -1,7 +1,8 @@
 /* Shared display type and paired actions. The two compositions keep their own measures. */
 .edition-a #cover{
  --cover-ink:var(--ea-black);--cover-accent:var(--ea-red);
- --cover-face:var(--ea-sans);--action-corner:3px;--action-height:52px
+ --cover-face:var(--ea-sans);--action-corner:12px;--action-height:52px;
+ --action-fill:#bf4c31;--action-hover:var(--ea-red)
 }
 .edition-b #cover{
  --cover-ink:var(--b-ink);--cover-accent:var(--b-red);
@@ -25,14 +26,15 @@
  display:inline-flex;align-items:center;justify-content:center;gap:10px;
  min-height:var(--action-height);border-radius:var(--action-corner);
  font:500 16px/1.25 var(--cover-face);white-space:nowrap;
- color:white;background:var(--cover-accent);
+ color:white;background:var(--action-fill,var(--cover-accent));
  transition:background-color .18s ease,color .18s ease
 }
 #cover .cover-action svg{flex:none}
 @media(hover:hover){
- #cover .cover-action:hover{background:var(--cover-ink)}
+ #cover .cover-action:hover{background:var(--action-hover,var(--cover-ink))}
 }
 #cover .cover-action:active{background:var(--cover-ink)}
+.edition-a #cover .cover-action:active{background:#98301a;opacity:1}
 @media(max-width:1080px){
  #cover .cover-action{min-height:46px;font-size:15px;gap:8px}
  #cover :is(.ea-actions,.b-actions){width:min(100%,318px);gap:10px}

@@ -8,7 +8,7 @@
 #model-toggle .model-chevron{margin-left:auto;width:14px;height:14px;flex:none}
 #model-toggle[aria-expanded=true] .model-chevron{transform:rotate(180deg)}
 #task #model-toggle:is(:hover,[aria-expanded=true]) strong{color:var(--red)}
-#model-list{
+:is(#model-list,#task-options){
  position:fixed;inset:auto;margin:0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
  padding:5px;
  background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px;
@@ -16,11 +16,12 @@
  font:500 14.5px/1.2 DM,sans-serif;letter-spacing:-.012em;
  scrollbar-width:thin;scrollbar-color:var(--line) transparent
 }
-:host(.ivory) #model-list{font-size:17px;font-weight:400;letter-spacing:normal}
-#model-list [role=option]{
+:host(.ivory) :is(#model-list,#task-options){font-size:17px;font-weight:400;letter-spacing:normal}
+:is(#model-list,#task-options) [role=option]{
  display:grid;grid-template-columns:20px 1fr 16px;align-items:center;gap:12px;
  padding:0 12px;min-height:39px;cursor:pointer;touch-action:manipulation;white-space:nowrap
 }
+#task-options [role=option]{grid-template-columns:1fr 16px}
 .model-mark{width:1.12em;height:1.12em;object-fit:contain;flex:none}
 #model-list .model-mark{width:18px;height:18px;justify-self:center}
 /* Clip the white margin of the square BO JPEG without blending its colors. */
@@ -30,11 +31,11 @@
 #model-list .baseline{color:var(--quiet)}
 #model-list :not(.baseline)+.baseline{margin-top:5px;position:relative}
 #model-list :not(.baseline)+.baseline:before{content:"";position:absolute;inset:-3px 10px auto;border-top:1px solid var(--line)}
-#model-list [aria-selected=true]{color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}
-#model-list [role=option]:not([aria-selected=true]) .model-check{visibility:hidden}
-#model-list [data-focus]{box-shadow:inset 0 0 0 1px var(--red)}
+:is(#model-list,#task-options) [aria-selected=true]{color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}
+:is(#model-list,#task-options) [role=option]:not([aria-selected=true]) .model-check{visibility:hidden}
+:is(#model-list,#task-options) [data-focus]{box-shadow:inset 0 0 0 1px var(--red)}
 @media(hover:hover){
- #model-list [role=option]:hover{background:var(--base)}
+ :is(#model-list,#task-options) [role=option]:hover{background:var(--base)}
 }
 @media(min-width:950px){
  #task #model-toggle{width:clamp(192px,17.8vw,296px);flex:none}
@@ -52,5 +53,5 @@
  #model-name{gap:3px}
 }
 @media(pointer:coarse){
- #model-list [role=option]{min-height:44px}
+ :is(#model-list,#task-options) [role=option]{min-height:44px}
 }

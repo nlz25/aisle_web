@@ -1,7 +1,7 @@
 // Build the small online edition without overwriting the folder or offline exports.
 const fs = require('node:fs')
 const {execFileSync} = require('node:child_process')
-const {gzipSync} = require('node:zlib')
+const {gzipSync,gunzipSync} = require('node:zlib')
 const {createHash} = require('node:crypto')
 const path = require('node:path')
 
@@ -17,34 +17,33 @@ exports.thumbnail = file => {
   return thumbnails.get(file)
 }
 
-// Only extract the two pinned data blocks. Never run scripts from the remote HTML.
-async function hydrateViewer(template, hashes) {
+// Only geometry comes from the remote HTML. Check it before use.
+async function hydrateViewer(template, geometryHash, runs) {
   const response = await fetch('https://aisle.science/task-cards/replay/aisle-embed.html',
     {credentials:'omit',referrerPolicy:'no-referrer'})
   if (!response.ok) throw Error('Replay archive unavailable')
   const text = await response.text()
-  for (const id of ['run','geom']) {
-    const data = text.split('id="'+id+'">')[1]?.split('<',1)[0]
-    if (!data || /[^A-Za-z0-9+/=]/.test(data)) throw Error('Missing replay data')
-    const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data))
-    if (btoa(String.fromCharCode(...new Uint8Array(digest))) !== hashes[id]) throw Error('Replay data changed')
-    template = template.replace('@@'+id+'@@',data)
-  }
-  return template
+  const data = text.split('id="geom">')[1]?.split('<',1)[0]
+  if (!data || /[^A-Za-z0-9+/=]/.test(data)) throw Error('Missing replay geometry')
+  const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data))
+  if (btoa(String.fromCharCode(...new Uint8Array(digest))) !== geometryHash) throw Error('Replay geometry changed')
+  return template.replace('@@geom@@',data).replace('@@runs@@',()=>JSON.stringify(runs).replaceAll('<','\\u003c'))
 }
 
 exports.replay = (source,viewer) => {
   let template = JSON.parse(viewer.trim().replace(/;$/,''))
-  const hashes = {}
-  for (const id of ['run','geom']) {
-    const data = template.split('id="'+id+'">')[1].split('<',1)[0]
-    hashes[id] = createHash('sha256').update(data).digest('base64')
-    template = template.replace(data,'@@'+id+'@@')
-  }
+  const block = id => template.split('id="'+id+'">')[1].split('<',1)[0]
+  const geom = block('geom'), archive = block('run')
+  const hash = createHash('sha256').update(geom).digest('base64')
+  // Reuse the card data instead of downloading an older run from the live site.
+  const {bases} = JSON.parse(gunzipSync(Buffer.from(archive,'base64')))
+  if (!template.includes('Ym("run")')) throw Error('Cannot locate viewer archive')
+  template = template.replace(geom,'@@geom@@').replace(archive,'@@runs@@')
+    .replace('Ym("run")',()=> '({runs:JSON.parse(ge("run").textContent),bases:'+JSON.stringify(bases)+'})')
   const loader = /const script=document\.createElement\('script'\)[\s\S]*?document\.head\.append\(script\)/
   if (!loader.test(source)) throw Error('Cannot locate viewer loader')
   const json = JSON.stringify(template).replaceAll('<','\\u003c')
-  return source.replace(loader,()=> ';('+hydrateViewer+')('+json+','+JSON.stringify(hashes)+').then(html=>{'+
+  return source.replace(loader,()=> ';('+hydrateViewer+')('+json+','+JSON.stringify(hash)+',runs).then(html=>{'+
     'if(viewer!==frame)return;viewerCode=html;mount()'+
     '}).catch(()=>{if(viewer===frame)failViewer()})')
 }
@@ -80,6 +79,7 @@ function preview(pages,video) {
     const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))
     let html = await new Response(stream).text()
     if (current !== generation) return
+    document.title = html.match(/<title>(.*?)<\/title>/)[1]
     const query = params.toString().replaceAll('&','&amp;')
     html = html.replace('<html ',()=> '<html data-query="'+query+'" ')
     if (key === 'index') html = html.replace('embedded-intro.mp4','data:video/mp4;base64,'+video)
@@ -132,7 +132,7 @@ exports.write = (pages,input,encoded) => {
   const video = encoded ? fs.readFileSync(encoded) : encodeVideo(input)
   const output = '<!doctype html><html lang="en"><meta charset="utf-8">'+
     '<meta name="viewport" content="width=device-width,initial-scale=1">'+
-    '<title>AISLE — AI Scientists\' Last Exam</title>'+
+    pages.index.match(/<title>.*?<\/title>/)[0]+pages.index.match(/<link rel="icon"[^>]*>/)[0]+
     '<style>body{margin:0;display:grid;place-items:center;height:100dvh;background:#faf8f2;color:#24221e}'+
     'iframe{width:100%;height:100%;border:0;position:fixed;inset:0}</style>'+
     '<body><div id="status" role="status">Loading AISLE…</div>'+

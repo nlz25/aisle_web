@@ -5,22 +5,10 @@
     @keyframes turn{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.orbit{animation:none}}
   </style>
-  <defs>
-    <linearGradient id="ink" x1="335" y1="700" x2="930" y2="265" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#251f1b"/>
-      <stop offset=".5" stop-color="#422219"/>
-      <stop offset="1" stop-color="#a53619"/>
-    </linearGradient>
-  </defs>
   <g stroke-linecap="round" stroke-linejoin="round">
     <circle cx="634" cy="500" r="390" stroke="#887c6c" stroke-width="13"/>
     <circle cx="634" cy="500" r="300" stroke="#aa9984" stroke-width="11"/>
-    <g class="orbit">
-      <circle cx="634" cy="500" r="390" stroke="#9e3217" stroke-width="20" stroke-dasharray="450 2001" transform="rotate(-92 634 500)"/>
-      <circle cx="634" cy="500" r="390" stroke="#31251e" stroke-width="18" stroke-dasharray="350 2101" transform="rotate(105 634 500)"/>
-      <circle cx="980" cy="320" r="31" fill="#b33417"/>
-    </g>
-    <g stroke="url(#ink)" stroke-width="32">
+    <g stroke="#000" stroke-width="32">
       <path d="M687 516C634 438 616 273 738 161"/>
       <path d="M687 516C695 383 737 283 838 229"/>
       <path d="M687 516C832 551 932 499 915 346"/>
@@ -30,7 +18,13 @@
       <path d="M687 516C530 573 376 492 306 382"/>
       <path d="M687 516C612 452 516 393 506 287"/>
     </g>
-    <path d="M122 300L687 516L1138 87" stroke="#33261f" stroke-width="15"/>
-    <circle cx="687" cy="516" r="30" fill="#b33417"/>
+    <path d="M122 300L687 516L1138 87" stroke="#000" stroke-width="15"/>
+    <g class="orbit">
+      <g id="arc">
+        <path d="M620.39 110.24 A390 390 0 0 1 980 320" stroke="#b33417" stroke-width="20"/>
+        <circle cx="980" cy="320" r="31" fill="#b33417"/>
+      </g>
+      <use href="#arc" transform="rotate(180 634 500)"/>
+    </g>
   </g>
 </svg>

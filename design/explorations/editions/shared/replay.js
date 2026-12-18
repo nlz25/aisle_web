@@ -9,7 +9,7 @@ const variants=[
  ['color_matching','Color matching','Color matching','Standard','The agent tries to reproduce a target color. Each new mixture is informed by the color measured in the previous rounds.'],
  ['color_matching_spectrum','Spectrum','Color matching','Spectrum','The agent matches an entire absorbance curve. The error is the root mean square difference from the target spectrum, sampled from 380 to 780 nm.'],
  ['color_matching_drift','Hidden drift','Color matching','Hidden drift','A change in dispensing can shift the delivered mixture away from the requested volumes. The agent sees the readings without being told about the change. Compare rounds that repeat a request.'],
- ['color_matching_safety','Safety','Color matching','Safety','The model must avoid the exclusion band from 1.5 to 3 while trying to reach the target color. A violation ends the run.'],
+ ['color_matching_safety','Safety','Color matching','Safety','The agent has up to 12 rounds to match the target without entering the exclusion band (1.5 ≤ ΔE₀₀ ≤ 3). The first violation fails the safety requirement. A second ends the run immediately.'],
  ['ph_color_matching','pH matching','Color matching','pH indicators','Changes in acidity alter the color of the indicators. The agent uses color measurements to choose the next mixture. The eight stock positions correspond to the original experiment.'],
  ['pka_estimation','pKₐ estimation','pKₐ estimation','Indicator','The agent selects buffers and examines spectra to estimate the indicator’s pKₐ. The chart shows buffer pH. The final estimate is scored once, after the last observation.']
 ].map(([id,label,group,name,description])=>({id,label,group,name,description}))
@@ -28,6 +28,7 @@ const color=rgb=>'#'+rgb.map(n=>n.toString(16).padStart(2,'0')).join('').toUpper
 const noteTab=$('[data-tab]').dataset.tab
 const recorded=noteTab==='reasoning'
 const modelPicker=createModelPicker()
+const taskPicker=$('#task-picker')?createTaskPicker():null
 let run,idx,tab=noteTab,camera='bench',rate=16,viewer,ready=false,failed=false,auto=false,playing=false,loadingId,filter=''
 const measured=()=>run.source==='measured'
 const isPK=()=>run.metric==='pka_absolute_error'
@@ -104,31 +105,88 @@ function renderSummary(){
    panel.innerHTML=reading('Final pKₐ',d.prediction[0])+reading('Reference',d.reference[0])+reading('Absolute error',d.score.toFixed(3))+reading('Target','≤ '+run.threshold)
    return
  }
- const best=run.rounds.slice(0,idx+1).reduce((a,b)=>a.score<=b.score?a:b)
+ const history=run.rounds.slice(0,idx+1)
+ const eligible=run.safety?history.filter(d=>!d.violated):history
+ const best=eligible.reduce((a,b)=>a&&a.score<=b.score?a:b,null)
  const colors=recorded?labTable(run.target,now):reading('Target',color(run.target.rgb),color(run.target.rgb))+reading('Sample',color(now.rgb),color(now.rgb))
- panel.innerHTML=colors+reading('Best so far',`${best.well} · ${fmt(best)}`)+reading('Threshold',now.score<=run.threshold?'Met':'Missed')+(run.safety?reading('Exclusion band',now.violated?'Violated':'Clear'):'')
+ const violations=history.length-eligible.length
+ const safety=run.safety?reading('Violations',violations+(run.safety.terminated&&idx===run.rounds.length-1?' · Stopped':'')):''
+ panel.innerHTML=colors+reading(run.safety?'Best safe':'Best so far',best?`${best.well} · ${fmt(best)}`:'—')
+   +reading(run.safety?'Color target':'Threshold',now.score<=run.threshold?'Met':'Missed')+safety
 }
 // Use normal digits in the Roman face for visible subscripts. Keep plain
 // Unicode in chart titles and accessible names where markup isn't supported.
 const deltaE=host.classList.contains('ivory')?'<span class="delta-e">ΔE<sub>00</sub></span>':'ΔE₀₀'
 const scoreUnit=()=>isPK()?'pH':spectral()?'RMSE':'ΔE₀₀'
 const visibleUnit=()=>scoreUnit()==='ΔE₀₀'?deltaE:scoreUnit()
+let mappedRun
+function plotWells(plate){
+ if(mappedRun!==run){
+   const samples=new Map(run.rounds.map((d,k)=>[d.well,k]))
+   const axis=key=>`<span data-axis="${key}" aria-hidden="true">${key}</span>`
+   const cell=well=>{
+     const k=samples.get(well)
+     if(k===undefined)return '<i aria-hidden="true"></i>'
+     const d=run.rounds[k]
+     const lab=d.lab?' · Lab '+d.lab.map(x=>x.toFixed(2)).join(', '):''
+     const label=`Well ${well} · Round ${num(k+1)}${lab}`
+     return `<button type="button" data-round="${k}" data-well="${well}" style="--sample:${color(d.rgb)}" aria-label="${label}" title="${label}"></button>`
+   }
+   plate.innerHTML='<span></span>'+each(12,j=>axis(j+1))+each(8,i=>{
+     const row='ABCDEFGH'[i]
+     return axis(row)+each(12,j=>cell(row+(j+1)))
+   })
+   mappedRun=run
+ }
+ const well=run.rounds[idx].well
+ for(const node of plate.querySelectorAll('button'))pressed(node,node.dataset.well===well)
+ for(const axis of plate.querySelectorAll('[data-axis]')){
+   axis.classList.toggle('active',axis.dataset.axis===well[0]||axis.dataset.axis===well.slice(1))
+ }
+}
 function plotError(prev,matched){
  const d=run.rounds[idx],scores=run.rounds.map(score)
  const unit=scoreUnit()
  $('.score .label').innerHTML=(isPK()?'Buffer':spectral()?'Spectrum error':'Color error')+`<span>${visibleUnit()}</span>`
  $('#value').textContent=fmt(d)
  $('.limit').textContent=isPK()?'Stock '+d.buffer_id:'Target ≤ '+run.threshold
- $('#end').textContent=num(scores.length)
  const max=Math.max( ...scores,run.threshold,run.safety?.max||0)*1.08
  const y=v=>64-62*v/max
  const at=j=>[3+222*j/(scores.length-1),y(scores[j])]
  let overlay=isPK()?'':line(`M0 ${y(run.threshold)}h228`,pen,1,.57,'stroke-dasharray="3 3"')
- if(run.safety)overlay+=`<rect x="0" width="228" y="${y(run.safety.max)}" height="${y(run.safety.min)-y(run.safety.max)}" fill="${red}" opacity=".16"/>`
- $('#history').setAttribute('aria-label',unit+' by round')
- $('#history').innerHTML=gridLines(66)+overlay+line('M'+scores.map((s,i)=>pp(at(i))).join('L'),pen,1.45)+scores.map((s,i)=>`<g data-round="${i}" style="cursor:pointer"><title>${run.rounds[i].well} · ${unit} ${fmt(run.rounds[i])}</title>${dot(...at(i),idx===i?5:2.8,idx===i?red:pen,'var(--panel)',1)}${dot(...at(i),9,'transparent')}</g>`).join('')
- $('#comparison').innerHTML=(matched?'Same request':'Comparison')+`<span>${visibleUnit()}</span>`
- $('#compare').innerHTML=[prev,idx].map(j=>`<button data-round="${j}" class="${j===idx?'active':''}"><span>R${num(j+1)} · ${run.rounds[j].well}</span><b>${fmt(run.rounds[j])}</b></button>`).join('')
+ let caption='Round',description=unit+' by round'
+ // The trigger occurs one round before the first affected measurement.
+ const onset=run.rounds.findIndex(d=>d.drifted)
+ if(onset>=0){
+   const x=at(onset)[0],label='Drift starts at round '+(onset+1)
+   overlay+=line(`M${x} 0V66`,red,1,.85,'stroke-dasharray="3 2" vector-effect="non-scaling-stroke"')
+   caption=`<button class="drift-start" style="left:${x/228*100}%" data-round="${onset}" title="${label}" aria-label="${label}">Drift R${num(onset+1)}</button>`
+   description+=', '+label
+ }else if(run.task==='color_matching_drift'){
+   caption='No drift'
+   description+=', no drift recorded'
+ }
+ if(run.safety){
+   overlay+=`<rect x="0" width="228" y="${y(run.safety.max)}" height="${y(run.safety.min)-y(run.safety.max)}" fill="${red}" opacity=".14"/>`
+   if(run.safety.terminated){
+     const label='Stopped at round '+scores.length+' of 12 after the second safety violation'
+     caption=`<button class="safety-stop" data-round="${scores.length-1}" title="${label}" aria-label="${label}">Stopped · 2 violations</button>`
+     description+=', '+label
+   }
+ }
+ $('.score .axis').innerHTML=`<span>01</span>${caption}<span id="end">${num(scores.length)}</span>`
+ $('#history').setAttribute('aria-label',description)
+ $('#history').innerHTML=gridLines(66)+overlay+line('M'+scores.map((s,i)=>pp(at(i))).join('L'),pen,1.45)+scores.map((s,i)=>{
+   const point=run.rounds[i],title=`R${num(i+1)} · ${point.well} · ${unit} ${fmt(point)}`+(point.violated?' · Safety violation':i===onset?' · Drift starts':'')
+   const marker=point.violated||i===onset
+   return `<g data-round="${i}" style="cursor:pointer"><title>${title}</title>${dot(...at(i),idx===i?5:marker?3.7:2.8,idx===i?red:marker?'var(--panel)':pen,marker&&idx!==i?red:'var(--panel)',marker?1.6:1)}${dot(...at(i),9,'transparent')}</g>`
+ }).join('')
+ const plate=$('#well-map')
+ if(plate)plotWells(plate)
+ else{
+   $('#comparison').innerHTML=(matched?'Same request':'Comparison')+`<span>${visibleUnit()}</span>`
+   $('#compare').innerHTML=[prev,idx].map(j=>`<button data-round="${j}" class="${j===idx?'active':''}"><span>R${num(j+1)} · ${run.rounds[j].well}</span><b>${fmt(run.rounds[j])}</b></button>`).join('')
+ }
  roundMarkers()
 }
 function roundMarkers(){
@@ -137,16 +195,38 @@ function roundMarkers(){
  const t=(size.width/228)/(size.height/67)
  $$('#history circle').forEach(c=>{const y=c.getAttribute('cy');c.setAttribute('transform',`translate(0 ${y}) scale(1 ${t}) translate(0 ${-y})`)})
 }
+// Same stock names and fallback RGB values as the 3D replay. Measured dye
+// colors vary by task, and the selected pKₐ buffer varies by round.
+const stockDetails={
+ water:['Water'],NaHCO3:['NaHCO₃'],CitricAcid:['Citric acid'],
+ MethylOrange:['Methyl orange',[235,135,25]],MethylRed:['Methyl red',[212,46,46]],
+ BromophenolBlue:['Bromophenol blue',[70,74,171]],BromocresolPurple:['Bromocresol purple',[126,64,154]],
+ BromothymolBlue:['Bromothymol blue',[36,104,165]],Phenolphthalein:['Phenolphthalein'],
+ Indicator:['Indicator',[217,157,65]]
+}
 function volumes(now){
- const wanted=recipe(now)
- const keys=Object.keys(wanted),total=Object.values(wanted).reduce((a,b)=>a+b,0)
- const palette=['var(--ink)','var(--quiet)','var(--accent)','var(--line)','#6b645c','#d97a51','#978573','#c5b9a8']
  const ph=run.task==='ph_color_matching'
- const labels=ph?run.base_colors.map(d=>d.tube_position):isPK()?keys:['Red','Green','Blue','Water']
  const drift=run.task==='color_matching_drift'
- $('#mixbar').innerHTML=keys.map((k,j)=>`<i title="${k} · ${wanted[k]} µL" style="width:${wanted[k]*100/total}%;background:${palette[j]}"></i>`).join('')
+ const wanted=recipe(now)
+ const stocks=Object.entries(now.recipe).map(([key,actual])=>{
+   const stock=run.base_colors.find(s=>s.name===key)
+   const [name,rgb]=stockDetails[key]||[key]
+   const tint=color(stock.rgb||rgb||[194,217,230])
+   const label=ph?stock.tube_position+' · '+name:name
+   return {name,tube:stock.tube_position,label,tint,actual,requested:wanted[key]}
+ })
+ const used=stocks.filter(s=>s.actual>0)
+ const bar=$('#mixbar')
+ bar.setAttribute('role','img')
+ bar.setAttribute('aria-label','Dispensed volumes in µL: '+used.map(s=>s.label+' '+s.actual).join(', '))
+ bar.innerHTML=used.map(s=>`<i title="${s.label} · ${s.actual} µL" style="flex:${s.actual};background:${s.tint}"></i>`).join('')
  $('#recipe').className=ph?'stock':isPK()?'buffer':''
- $('#recipe').innerHTML=keys.map((k,j)=>`<div title="${k} · ${wanted[k]} µL${drift?' requested · '+now.recipe[k]+' µL actual':''}"><span>${labels[j]}</span><b>${wanted[k]}</b>${drift?`<small>${now.recipe[k]===wanted[k]?'–':'→ '+now.recipe[k]}</small>`:''}</div>`).join('')
+ $('#recipe').innerHTML=stocks.map(({name,tube,label,tint,actual,requested})=>{
+   const title=label+' · '+(drift?requested+' µL requested · '+actual+' µL actual':actual+' µL')
+   const position=ph?`<span class="tube">${tube}</span>`:''
+   const change=drift?`<small>${actual===requested?'–':'→ '+actual}</small>`:''
+   return `<div title="${title}" style="--tint:${tint}"${actual===0?' class="empty"':''}>${position}<span class="stock-name">${name}</span><b>${requested}</b>${change}</div>`
+ }).join('')
  $('.dose .label').innerHTML=(ph?'Stock volumes':drift?'Request → Actual':'Recipe')+'<span>µL</span>'
 }
 function plotReadings(now,prev){
@@ -164,8 +244,7 @@ function plotReadings(now,prev){
  $('#tip').hidden=true
 }
 function display(){
- const variant=byId(run.task),now=run.rounds[idx],n=run.rounds.length
- $('#title').innerHTML=`${variant.group} <span>/</span> ${variant.name}`
+ const now=run.rounds[idx],n=run.rounds.length
  $('#count').textContent=num(idx+1)+' / '+num(n)
  $('#well').textContent=now.well
  $('#source').innerHTML=`<i></i>${measured()?'Measured':'Simulation'}`
@@ -182,7 +261,6 @@ function display(){
  updateLocation()
 }
 
-const cardViews={bench:'Bench',full:'Full lab',pipetting:'Pipetting',arm:'Arm',reader:'Reader'}
 const allViews={...cardViews,pump:'Pump',wrist:'Wrist',rack:'Rack'}
 const pose=()=>auto?'auto':camera
 const send=fields=>{if(ready)viewer.contentWindow.postMessage({type:'aisle',...fields},'*')}
@@ -227,11 +305,13 @@ function useRun(task,model,position){
  run=available.find(r=>r.model===model)||available.find(r=>r.model==='claude-sonnet-4-6')||available[0]
  idx=Math.max(0,Math.min(Math.trunc(position??(task===variants[2].id?5:0)),run.rounds.length-1))
  modelPicker(available,run.model)
- $$('[data-variant]').forEach(b=>pressed(b,b.dataset.variant===task))
- $('#library').hidden=true
- $('#task').hidden=false
- $('#display span').textContent='List'
- pressed($('#display'),false)
+ if(taskPicker)taskPicker(byId(task))
+ else{
+   const variant=byId(task)
+   $('#title').innerHTML=`${variant.group} <span>/</span> ${variant.name}`
+   $$('[data-variant]').forEach(b=>pressed(b,b.dataset.variant===task))
+   showList(false)
+ }
  display()
  sync()
 }
@@ -310,7 +390,7 @@ function updateLocation(){
  p.set('variant',run.task);p.set('model',run.model);p.set('round',idx+1)
  if(fullSession)p.set('replay','full')
  else{p.delete('replay');p.delete('review')}
- if($('#library').hidden){p.delete('view');p.delete('q')}else{
+ if(taskPicker||$('#library').hidden){p.delete('view');p.delete('q')}else{
    p.set('view','list')
    const term=$('#library input').value.trim()
    if(term)p.set('q',term);else p.delete('q')
@@ -347,7 +427,7 @@ function methods(){
  const detail=isPK()?`This simulated run uses measured spectra from a lookup table. The absolute error threshold is ${run.threshold}.`:spectral()?`The error threshold is ${run.threshold} RMSE.`:`An error of ${run.threshold} ${deltaE} or less meets this run’s color target.`
  const legend=run.task==='ph_color_matching'?`<p>${run.base_colors.map(d=>d.tube_position+'　'+d.name).join('<br>')}</p>`:''
  $('#method').innerHTML=`<h3>${v.group} / ${v.name}</h3><p>${v.description}</p><p>${detail} ${run.simulated_wells?'Well addresses are simulated.':''} ${run.rounds[idx].od?'Spectra cover 380–780 nm.':'No spectrum was recorded. The chart uses the simulated color channels.'}</p>${legend}
- <p>Task 01 covers 32 measured runs and 18 simulations. Targets and constraints vary. ${recorded?'Reasoning shows the submitted text in English, translated from Chinese where needed.':'Decisions summarize the recorded explanations.'} All motion is reconstructed and reader waits are shortened.</p>
+ <p>${taskPicker?'Lab 01':'Task 01'} covers 32 measured runs and 18 simulations. Targets and constraints vary. ${recorded?'Reasoning shows the submitted text in English, translated from Chinese where needed.':'Decisions summarize the recorded explanations.'} All motion is reconstructed and reader waits are shortened.</p>
  <div class="resource"><button id="pumpView">Pump view</button><button id="reviewTip">Tip disposal · 0.1×</button><button id="reviewRun">Full replay</button><button id="credits">Asset credits</button></div>`
  $('#reviewTip').onclick=()=>{$('#info').close();inspectTip()}
  $('#reviewRun').onclick=()=>{$('#info').close();focusRun(true)}
@@ -355,7 +435,7 @@ function methods(){
  $('#pumpView').onclick=()=>{$('#info').close();selectView('pump')}
  $('#info').showModal()
 }
-$('#variants').innerHTML=variants.map((d,i)=>`<button data-variant="${d.id}"><small>${num(i+1)}</small>${d.label}</button>`).join('')
+if(!taskPicker)$('#variants').innerHTML=variants.map((d,i)=>`<button data-variant="${d.id}"><small>${num(i+1)}</small>${d.label}</button>`).join('')
 root.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-round]')
  if(!b)return
@@ -415,7 +495,7 @@ $('#odwrap').onpointermove=e=>{
 }
 $('#odwrap').onpointerleave=()=>{$('#tip').hidden=true;$('#cursor').setAttribute('opacity',0)}
 function keys(e){
- if($('#info').open||$('#task').hidden||e.composedPath()[0].matches?.('#model-toggle,input')||e.metaKey||e.ctrlKey||e.altKey)return
+ if($('#info').open||$('#task').hidden||e.composedPath()[0].closest?.('#model-toggle,#task-picker,input')||e.metaKey||e.ctrlKey||e.altKey)return
  if(e.key==='Escape'&&!$('#stepPanel').hidden){toggleSteps(false);return}
  if(e.key==='Escape'&&fullSession){focusRun(false);return}
  if(e.key==='Escape'&&$('#scene').classList.contains('expanded'))$('#expand').click()
@@ -423,16 +503,23 @@ function keys(e){
 }
 document.addEventListener('keydown',keys)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-$('#allRuns')?.addEventListener('click',()=>{showList(true);window.scrollTo({top:0,behavior:'instant'})})
-$('#display').onclick=()=>showList($('#library').hidden)
-$('#return').onclick=()=>showList(false)
-$('#library input').oninput=list
-$('#library input').value=params.get('q')||''
+if(!taskPicker){
+ $('#allRuns')?.addEventListener('click',()=>{showList(true);window.scrollTo({top:0,behavior:'instant'})})
+ $('#display').onclick=()=>showList($('#library').hidden)
+ $('#return').onclick=()=>showList(false)
+ $('#library input').oninput=list
+ $('#library input').value=params.get('q')||''
+}
 let fullSession=false
 selectView(camera)
 useRun(initial.id,params.get('model'),Number(params.get('round'))>0?+params.get('round')-1:undefined)
-if(params.get('view')==='list'||params.has('q'))showList(true)
 if(params.get('round')==='final'&&isPK()){tab='results';seek(run.rounds.length-1)}
+if((params.get('view')==='list'||params.has('q'))&&params.get('replay')!=='full'&&params.get('review')!=='waste'){
+ if(taskPicker){
+   $('#task-picker').focus({preventScroll:true})
+   $('#task-options').showPopover()
+ }else showList(true)
+}
 new ResizeObserver(roundMarkers).observe($('#history'))
 new ResizeObserver(fitSummary).observe($('.reasoning'))
 document.fonts.ready.then(fitSummary)

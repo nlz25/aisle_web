@@ -2,6 +2,7 @@
 // Check the folder previews and the exact HTML written by both portable exports.
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
+const {gunzipSync} = require('node:zlib')
 process.chdir(__dirname)
 const read = path => fs.readFileSync(path, 'utf8')
 const files = ['index','leaderboard','tasks','network','contribute','team']
@@ -24,6 +25,50 @@ function checkContribution(html,context){
 }
 const production = /https?:\/\/(?:www\.)?aisle\.science(?!\/assets\/experiments\/[\w-]+\.mp4)/
 const onlyA=process.argv[2]==='a'
+function checkExperiments(data,viewer){
+  const unpack=id=>JSON.parse(gunzipSync(Buffer.from(viewer.split('id="'+id+'">')[1].split('<')[0],'base64')))
+  const {runs:scene,bases}=unpack('run'), notes=unpack('annotations')
+  const water=[244,242,249]
+  assert.deepEqual(bases.samples.find(s=>s.name==='water')?.rgb,water,'3D water swatch')
+  assert.equal(scene.length,data.length)
+  assert.equal(data.filter(r=>r.task==='color_matching_spectrum').length,5)
+  for(const [k,run] of data.entries()){
+    const {task,model,rounds,threshold,metric}=run
+    const id=task+'/'+model
+    assert.equal(new Set(rounds.map(d=>d.well)).size,rounds.length,id+' unique wells')
+    for(const d of rounds){
+      assert.match(d.well,/^[A-H](?:[1-9]|1[0-2])$/,id+' 96-well address')
+      assert(d.rgb.length===3&&d.rgb.every(v=>Number.isInteger(v)&&v>=0&&v<=255),id+' sample color')
+    }
+    for(const stock of run.base_colors){
+      if(stock.name==='water')assert.deepEqual(stock.rgb,water,id+' water swatch')
+    }
+    const {finalNote,rounds:unused,...header}=run
+    assert.deepEqual(scene[k],{...header,rounds:rounds.map(({note,...row})=>row)},id+' 3D measurements')
+    assert.deepEqual(notes[task][model].slice(0,rounds.length),rounds.map(row=>row.note),id+' 3D notes')
+    if(metric==='delta_e_2000')assert.equal(threshold,1,id+' color criterion')
+    if(task==='color_matching_spectrum'){
+      assert.equal(run.target.id,'test_6.2')
+      assert.equal(rounds.length,12)
+      assert.equal(run.target.od.length,401)
+      for(const d of rounds){
+        assert.equal(d.od.length,401)
+        const rmse=Math.sqrt(d.od.reduce((sum,v,i)=>sum+(v-run.target.od[i])**2,0)/401)
+        assert.equal(rmse.toFixed(6),d.score.toFixed(6),id+' measured spectrum '+d.well)
+      }
+    }
+    if(task==='color_matching_drift'){
+      const first=rounds.findIndex(d=>d.drifted)
+      assert.equal(first,rounds.findIndex(d=>d.nominal&&Object.keys(d.recipe).some(key=>d.recipe[key]!==d.nominal[key])),id+' first affected round')
+    }
+    if(run.safety){
+      const hits=rounds.filter(d=>d.violated)
+      assert.equal(hits.length===2,run.safety.terminated,id+' second violation')
+      if(run.safety.terminated)assert.equal(hits[1],rounds.at(-1),id+' final round')
+      else assert.equal(rounds.length,12,id+' full budget')
+    }
+  }
+}
 for(const ed of onlyA?['a']:['a','b']){
   const routes=ed==='a'?files.filter(key=>key!=='contribute'):files
   const file=`AISLE-${ed.toUpperCase()}-preview.html`
@@ -172,10 +217,13 @@ for(const ed of onlyA?['a']:['a','b']){
     assert.equal(replay.includes('class=\\"footline\\"'),ed==='b',name+' card footer')
     assert(replay.includes(ed==='a'?'data-tab=\\"reasoning\\">Reasoning':'data-tab=\\"decisions\\">Decisions'),name+' explanation tab')
     if(ed==='a'){
+      assert(card.includes('id="well-map"')&&!card.includes('id="comparison"'),name+' well plate replaces comparison')
       assert(!/Full reasoning|--preview-lines/i.test(replay),name+' no truncated reasoning or pop-up link')
       assert(/#summary\[data-content=reasoning\]\s*\{[^}]*overflow-y:auto/.test(card),name+' scrollable reasoning')
       const snapshot=JSON.parse(read('shared/reasoning.en.json'))
       const data=JSON.parse(JSON.parse(replay.match(/const runs=JSON\.parse\((.+)\),images=\{/)[1]))
+      const viewerSource=bundled?replay.match(/^let viewerCode=(.+)$/m)[1]:read('a/workcell.js').split('document.currentScript.viewerHTML=')[1]
+      checkExperiments(data,JSON.parse(viewerSource.trim().replace(/;$/,'')))
       let measurements=0,explained=0,finals=0
       for(const run of data){
         const id=run.task+'/'+run.model, entries=snapshot[id].entries
@@ -208,9 +256,17 @@ for(const ed of onlyA?['a']:['a','b']){
     assert.deepEqual(Object.keys(posters),['bench','arm'],name+' thumbnail views')
     assert(replay.includes('id=\\"stepPanel\\"')&&replay.includes('aisle-steps'),name+' missing instrument steps')
     if(ed==='a'){
-      const switcher=card.slice(card.indexOf('<div id="switcher">'),card.indexOf('<section id="library"'))
-      assert(switcher.includes('id="display"')&&switcher.includes('<span>List</span>'),name+' List toggle')
-      assert(!/<svg|class="index-label"|06 variants/.test(switcher),name+' compact task navigation')
+      assert(!/id="(display|switcher|variants|return)"|06 variants/.test(card),name+' no separate task switcher')
+      const cameras=JSON.parse(replay.match(/^const cardViews=(.+)$/m)[1])
+      assert.deepEqual(Object.keys(cameras),['bench','pipetting','arm','reader'],name+' distinct camera views')
+      const bar=card.slice(card.indexOf('<div class="instrument-bar">'),card.indexOf('<div class="console">'))
+      assert(/id="context"[^>]*>Lab 01<\/button>/.test(bar),name+' lab name')
+      assert(!/id="(title|list-title|library|listing|filters)"|type="search"/.test(card),name+' no subtitle, run list or filters')
+      assert(/id="task-picker"[^>]*popovertarget="task-options"/.test(bar)&&bar.includes('>Task list</span>'),name+' lab task picker')
+      assert(bar.includes('id="task-options" popover="auto" role="listbox"'),name+' task options')
+      const picker=replay.match(/^function createTaskPicker\(\)[\s\S]*?^}/m)?.[0]
+      assert(picker?.includes('variants.map(')&&!picker.includes('data-model'),name+' tasks only in the task picker')
+      assert(card.includes('--base:var(--ea-page);--panel:var(--ea-page)'),name+' task background matches page')
       const viewer=bundled?pages.tasks:read('a/workcell.js')
       assert(viewer.includes('rows:lines.map(atelierLine)')&&replay.includes('Operation log'),name+' replay event details')
       assert(!/psi[\s_–-]*bench|physical science intelligence benchmark/i.test(pages.tasks+replay+viewer),name+' unexpected source branding')

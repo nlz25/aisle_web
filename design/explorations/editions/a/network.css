@@ -115,13 +115,17 @@
  .bf-region span{display:none}
 }
 @media(prefers-reduced-motion:reduce){.bf-globe *, .bf-stage button{transition:none!important}}
-/* Keep the title and figures together between the navigation and stage rules. */
-.edition-a #network{padding-top:0}
+/* Keep the figures below the complete film library, including filtered views. */
+.edition-a #network{display:flex;flex-direction:column;padding-block:0}
 .edition-a .bf-head{align-items:center;padding-block:clamp(16px,2.4svh,28px)}
-.edition-a #network .bf-stage{margin-top:0;border-bottom:0;padding-bottom:0}
-.edition-a .bf-head h1{font-size:clamp(41px,4.55vw,84px);letter-spacing:-.036em}
-.edition-a .bf-metrics dd{font-size:clamp(36px,3.25vw,56px)}
-.edition-a .bf-metrics dt{font:400 12px/1.25 var(--field-mono)}
+.edition-a #network .bf-stage{flex:1 0 auto;align-content:center;margin-top:0;border-bottom:0;padding-bottom:0}
+.edition-a .bf-head h1{max-width:none;font-size:clamp(41px,4.55vw,84px);letter-spacing:-.036em}
+.edition-a #network .bf-metrics{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,32px);
+ text-align:center;padding-block:clamp(20px,3.1svh,44px)
+}
+.edition-a .bf-metrics dd{font-size:clamp(36px,3.55vw,60px)}
+.edition-a #network .bf-metrics dt{max-width:none;text-wrap:balance;font:400 14px/1.25 var(--field-mono)}
 .edition-a #network .bf-film-info h2{font-size:clamp(32px,2.8vw,48px);letter-spacing:-.025em}
 .edition-a #network .b-screen button{background:var(--field-red);color:white}
 .edition-a #network .b-screen button:hover{background:var(--field-ink)}

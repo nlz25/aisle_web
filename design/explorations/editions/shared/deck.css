@@ -26,10 +26,53 @@
 #task .external svg{transform:rotate(-45deg)}
 #task #thumbnails{grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
 #task .footline button{white-space:nowrap}
+#task .score .axis{position:relative}
+#task .score .axis button{
+ color:var(--accent);font:inherit;letter-spacing:.01em;white-space:nowrap
+}
+#task .score .axis button:hover{text-decoration:underline;text-underline-offset:2px}
+#task .drift-start{position:absolute;padding-left:.68em}
+#task .drift-start::before{
+ content:"";position:absolute;left:0;top:-.21em;width:1px;height:1.32em;background:currentColor
+}
 #task #recipe.buffer{grid-template-columns:repeat(2,1fr)}
-#task #recipe.stock{row-gap:6px}
-#task #recipe.stock b{font-size:1.09em}
-#task .dose:has(.stock) .mixture{height:1em;margin:.55em 0}
+#task .dose{container-type:inline-size}
+#task #recipe{margin-top:0}
+#task #mixbar{gap:1px;margin-block:.56em .6em}
+#task #mixbar i,#task .stock-name::before{box-shadow:inset 0 0 0 1px #372b2024}
+#task .stock-name{display:flex;align-items:center;gap:.35em;white-space:nowrap}
+#task .stock-name::before{
+ content:"";width:.58em;height:.58em;border-radius:50%;background:var(--tint);flex:none
+}
+#task #recipe.stock{
+ grid-template-columns:minmax(0,1fr);row-gap:clamp(1px,.32svh,4px);
+ font-size:clamp(11px,min(7.2cqi,1.65svh),16px);line-height:1.19
+}
+#task #recipe.stock>div{
+ display:grid;grid-template-columns:1.45em minmax(0,1fr) auto;align-items:center;gap:.4em
+}
+#task #recipe.stock :is(span,b){font:inherit;letter-spacing:normal;color:inherit}
+#task #recipe.stock .tube{font-size:.9em;color:var(--quiet)}
+#task #recipe.stock b{font-weight:600}
+#task #recipe.stock .empty{color:var(--quiet)}
+#task #recipe.stock .empty b{font-weight:400}
+#task #recipe.stock .empty .stock-name::before{background:transparent}
+/* The first two stocks adjust pH. The six remaining tubes hold indicators. */
+#task #recipe.stock>div:nth-child(3){margin-top:.14em;padding-top:.32em;border-top:1px solid var(--line)}
+#task .dose:has(.stock) #mixbar{height:clamp(10px,1.65svh,20px);margin-block:.42em .5em}
+@media(max-width:670px){
+ #task #recipe.stock{font-size:clamp(11px,7.2cqi,12px);row-gap:2px}
+ #task .dose:has(.stock) #mixbar{height:12px}
+}
+@container (max-width:145px){
+ #task #recipe.stock{font-size:10px}
+ #task #recipe.stock>div{gap:.22em}
+ #task .stock-name{gap:.22em}
+}
+@container (max-width:126px){
+ #task #recipe.stock{font-size:9.5px}
+ #task .stock-name::before{display:none}
+}
 #task #summary p.final{margin-top:.6em}
 #task #summary{overflow:hidden;overflow-wrap:anywhere}
 #task #summary:has(+ #read-detail:not([hidden])){display:-webkit-box;-webkit-box-orient:vertical}
@@ -71,7 +114,6 @@
  #instrument{min-height:0;height:clamp(526px,calc(100svh - var(--site-header,52px) - var(--switch) - var(--gap) - 2px),1120px);grid-template-rows:clamp(56px,7.5svh,88px) minmax(0,1fr) clamp(53px,7.3svh,84px) auto}
  #task .console{min-height:0;grid-template-columns:minmax(189px,18.3%) minmax(0,1fr) minmax(189px,18.3%)}
  #task #scene{row-gap:4px}
- #task #left{grid-template-rows:minmax(0,1.33fr) minmax(0,.91fr) minmax(0,1fr)}
  #task #right{grid-template-rows:minmax(0,1.26fr) minmax(0,1.45fr) minmax(0,.85fr)}
  #task aside{min-height:0}
  #task .footline{padding-block:.55em}
@@ -94,9 +136,6 @@
  #task .segments{margin-bottom:.47em}
  #task .reading{padding-block:.18em}
  #task .footline{padding-block:.5em}
- #task .dose:has(.stock) .mixture{display:none}
- #task #recipe.stock{row-gap:3px}
- #task #recipe.stock b{font-size:14px}
  #task .console{gap:14px}
 }
 @media(min-width:950px) and (max-width:1160px){
@@ -169,8 +208,6 @@
  #task .footline{padding-block:10px}
  #task #summary{font-size:12px}
  #task .camline button{font-size:clamp(10.1px,2.61vw,11.8px);padding-inline:4px}
- #task #recipe.stock{row-gap:4px}
- #task #recipe.stock b{font-size:14px}
  #task .label{letter-spacing:.015em;font-size:9px}
  #task .mixture{margin-block:.5em}
  #task #rotate svg{display:none}
@@ -198,6 +235,8 @@
  #task .limit{font-size:7.5px}
  #task #value{font-size:22px}
 }
+/* Keep the recipe together and let the chart use the remaining space. */
+#task #left{grid-template-rows:minmax(0,1.5fr) minmax(0,.91fr) max-content}
 @media(max-width:949px){
  #instrument{grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:var(--gutter)}
  #task .instrument-bar,#task .player,#task .footline{grid-column:1/-1}
@@ -206,7 +245,7 @@
  #task #scene{grid-row:2;grid-column:1/-1;margin:0 var(--pad)}
  #task #scene.expanded{margin:0}
  #task .player{grid-row:3;margin-top:0}
- #task #left{grid-row:4;margin-left:var(--pad)}
+ #task #left{grid-row:4;margin-left:var(--pad);grid-template-rows:minmax(154px,1.5fr) minmax(96px,.91fr) max-content}
  #task #right{grid-row:4;margin-right:var(--pad)}
  #task .footline{grid-row:5;padding-top:3px}
 }

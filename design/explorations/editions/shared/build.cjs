@@ -7,9 +7,21 @@ const atelier=p=>read('../../atelier/'+p)
 const json=o=>JSON.stringify(o).replaceAll('<','\\u003c')
 const master=read('../../../../public/task-cards/replay/aisle-embed.html')
 const decode=id=>JSON.parse(zlib.gunzipSync(Buffer.from(master.split('id="'+id+'">')[1].split('<')[0],'base64')))
-const runs=decode('run').runs
+const {runs,bases}=decode('run')
 const notes=decode('annotations')
 const records=JSON.parse(read('reasoning.en.json'))
+// Display swatch from base_water.png. Preserve measured spectra and sample colors.
+const stockDisplay=s=>s.name==='water'?{...s,rgb:[244,242,249]}:s
+// The third measured repeat uses the same target as test_6.1. Keep all five
+// models on one repeat, including wells and the full 380–780 nm readings.
+const spectrum=JSON.parse(read('spectrum-test-6.2.json'))
+const selected=runs.map(original=>{
+ if(original.task!=='color_matching_spectrum')return original
+ const r=spectrum.find(d=>d.model===original.model&&d.task===original.task)
+ if(r?.target.id!=='test_6.2'||r.source!=='measured'||r.rounds.length!==12)
+   throw Error('Incomplete Spectrum repeat for '+original.model)
+ return r
+})
 function annotate(r,edition){
  const {task,model,rounds,submission}=r
  let entries=notes[task]?.[model]||[]
@@ -20,6 +32,9 @@ function annotate(r,edition){
    if(record?.digest!==digest || record.entries.length!==rounds.length+Number(!!submission))
      throw Error('Check experiment records for '+task+'/'+model)
    entries=record.entries
+   // Apply the current color criterion only after checking the archived run.
+   if(r.metric==='delta_e_2000')r={...r,threshold:1}
+   r={...r,base_colors:r.base_colors.map(stockDisplay)}
  }
  return {...r,finalNote:entries[rounds.length],rounds:rounds.map((d,i)=>({...d,note:entries[i]||''}))}
 }
@@ -38,11 +53,16 @@ const instrument=atelier('layout.html').match(/<section id="task">[\s\S]*?<\/sec
  .replace('<div id="scenefoot">',()=>read('steps.html'))
  .replace(/<a id="liveLink"[^>]*>(.*?)<\/a>/,'<button id="liveLink" type="button" class="external">$1</button>')
  .replace('class="player"','class="player" aria-label="Experiment replay"')
-const layout=icons+read('deck.html')+instrument+atelier('layout.html').match(/<dialog id="info".*?<\/dialog>/)[0]
-// In A the corner control opens the full replay directly.
-const layoutA=layout.replace(/<button id="liveLink".*?<\/button>/,'')
- .replace(/<div class="index-label">.*?<\/div>/,'')
- .replace(/(<button id="display"[^>]*>)<svg.*?<\/svg>/,'$1')
+const dialog=atelier('layout.html').match(/<dialog id="info".*?<\/dialog>/)[0]
+const heading='<h1 class="visually-hidden">Scientific tasks</h1>'
+const layout=icons+read('deck.html')+instrument+dialog
+// A has separate task and agent selectors in the workcell header.
+const layoutA=(icons+heading+instrument+dialog)
+ .replace(/<div class="panel">\s*<div id="comparison".*?\n<\/div>/,
+   '<div class="panel wells"><div id="well-map" role="group" aria-label="96-well plate"></div></div>')
+ .replace('Target ≤ 2','Target ≤ 1')
+ .replace(/<div class="task-title">[\s\S]*?<\/div>/,()=>read('task-list.html'))
+ .replace(/<button id="liveLink".*?<\/button>/,'')
  .replace(/<div class="footline">.*?<\/div>/,'')
  .replace('3D reconstruction</div>','Replay time · 3D reconstruction</div>')
  .replace('data-tab="decisions">Decisions','id="reasoning-tab" data-tab="reasoning">Reasoning')
@@ -54,16 +74,42 @@ const css=atelier('style.css').split('\n').filter(s=>/^\*\{|^button,|^a,button|^
 const fonts=read('../../plates/frame.css').split('*{box-sizing')[0].split('\n').filter(s=>/family:(DM|Mono);/.test(s)).join('\n').replaceAll('../../../public/assets','assets')
 const mainCss=fonts+`\nmain#tasks{margin:0 auto;padding:0;max-width:none;width:100%;position:relative;isolation:isolate}\nbody.task-expanded {overflow:hidden}\nbody.task-expanded main#tasks{z-index:10000}`
 const images={bench:'assets/workcell/full.webp',arm:'assets/workcell/arm.webp'}
+const cameras=edition=>({
+ bench:'Bench',...(edition==='b'?{full:'Full lab'}:{}),
+ pipetting:'Pipetting',arm:'Arm',reader:'Reader'
+})
 // A separate classic script also works from file://, where fetch is restricted.
 // Keep srcdoc so keyboard controls in the lab can reach the parent card.
-const workcell='document.currentScript.viewerHTML='+json(read('model/viewer.html'))+';\n'
-const taskScript=(edition,markup,extraCSS='')=>`(()=>{\n'use strict'\nconst runs=JSON.parse(${json(JSON.stringify(runs.map(r=>annotate(r,edition))))}),images=${json(images)}
+function workcell(edition,cardRuns){
+ let html=read('model/viewer.html')
+ if(edition==='a'){
+   // Keep both players on identical measurements and annotations. Only
+   // the geometry comes from the deployed workcell in the small export.
+   const measurements=cardRuns.map(({finalNote,rounds,...r})=>({...r,rounds:rounds.map(({note,...d})=>d)}))
+   const annotations={}
+   for(const r of cardRuns){
+     const entries=r.rounds.map(d=>d.note)
+     if(r.submission)entries.push(r.finalNote)
+     ;(annotations[r.task]??={})[r.model]=entries
+   }
+   const reference={...bases,samples:bases.samples.map(stockDisplay)}
+   for(const [id,data] of Object.entries({run:{runs:measurements,bases:reference},annotations})){
+     const original=master.split('id="'+id+'">')[1].split('<')[0]
+     if(!html.includes(original))throw Error('Stale workcell '+id)
+     html=html.replace(original,zlib.gzipSync(JSON.stringify(data)).toString('base64'))
+   }
+ }
+ return 'document.currentScript.viewerHTML='+json(html)+';\n'
+}
+const taskScript=(edition,cardRuns,markup,extraCSS='')=>`(()=>{\n'use strict'\nconst runs=JSON.parse(${json(JSON.stringify(cardRuns))}),images=${json(images)}
 const credits=${json(read('../../../../public/task-cards/replay/LICENSES.txt'))}
+const cardViews=${json(cameras(edition))}
 const host=document.getElementById('tasks')
 if(document.body.classList.contains('edition-a'))host.classList.add('ivory')
 const root=host.attachShadow({mode:'open'})
 root.innerHTML=${json('<style>'+css+read('steps.css')+extraCSS+read('agent-menu.css')+'</style>'+markup)}
 ${read('agent-menu.js')}
+${edition==='a'?read('task-list.js'):''}
 ${read('replay.js')}
 ${edition==='a'?read('operation-log.js'):''}
 ${read('steps.js')}
@@ -99,8 +145,9 @@ for(const key of process.argv[2]==='a'?['a']:['a','b']){
  }
  fs.mkdirSync('../'+key+'/assets/workcell',{recursive:true})
  for(const image of Object.values(images))fs.copyFileSync('../../atelier/posters/'+path.basename(image),'../'+key+'/'+image)
- write('../'+key+'/workcell.js',workcell)
- write('../'+key+'/instrument.js',key==='a'?taskScript(key,layoutA,read('instrument-a.css')):taskScript(key,layout))
+ const cardRuns=(key==='a'?selected:runs).map(r=>annotate(r,key))
+ write('../'+key+'/workcell.js',workcell(key,cardRuns))
+ write('../'+key+'/instrument.js',key==='a'?taskScript(key,cardRuns,layoutA,read('instrument-a.css')):taskScript(key,cardRuns,layout))
  write('../'+key+'/instrument.css',mainCss)
  for(const part of ['rankings','team','network','partners','mount'])for(const ext of ['js','css']){
    fs.copyFileSync(part+'.'+ext,'../'+key+'/'+part+'.'+ext)

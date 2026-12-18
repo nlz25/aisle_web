@@ -3,7 +3,8 @@ const replayButton=$('#liveLink')||$('#expand')
 let tipPending=false
 function focusReadings(){
  const d=run.rounds[idx]
- $('#focus-title').textContent=$('#title').textContent
+ const variant=byId(run.task)
+ $('#focus-title').textContent=variant.group+' / '+variant.name
  $('#focus-agent').textContent=names[run.model]+'   /   '+$('#source').textContent
  $('#focus-readout').innerHTML=`Round ${num(idx+1)} of ${num(run.rounds.length)}　·　${esc(d.well)}　·　${visibleUnit()} ${fmt(d)}`
 }
@@ -14,7 +15,7 @@ function focusRun(on){
  $('#task').classList.toggle('full-session',on)
  $('#focus-top').hidden=$('#transport').hidden=!on
  document.body.classList.toggle('task-expanded',on)
- for(const e of [$('#switcher'),...document.querySelectorAll('body>header,body>footer')])e.inert=on
+ for(const e of [...$$('#switcher,#library'),...document.querySelectorAll('body>header,body>footer')])e.inert=on
  if(on){
    focusReadings()
    $('#returnCard').focus({preventScroll:true})
