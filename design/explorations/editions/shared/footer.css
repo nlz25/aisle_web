@@ -21,6 +21,8 @@ main#tasks+.site-footer{margin-top:clamp(12px,1.1vw,18px)}
 .foot-main,.foot-meta,.site-footer nav,.foot-resources{display:flex;align-items:center}
 .foot-main{justify-content:space-between;gap:12px 24px;padding-block:13px}
 .edition-a .foot-main{border-top:1px solid var(--ink)}
+/* The replay card already closes with a full-width border. */
+.edition-a #tasks + .site-footer .foot-main{border-top:0}
 .site-footer .foot-brand{gap:6px;letter-spacing:-.045em}
 .edition-a .foot-brand{font:620 25px/1 var(--ea-serif)}
 .edition-b .foot-brand{font:500 22px/1 var(--b-sans)}

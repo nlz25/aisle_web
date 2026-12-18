@@ -42,7 +42,7 @@
    <p>AI agents run experiments on real instruments across a global network of automated labs. AISLE measures how they use live data to decide which results to trust and what to test next.</p>
    <div class="ea-actions">
     <button class="cover-action" type="button" id="hero-watch-btn" data-intro aria-haspopup="dialog"><svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.4v13.2L15.4 9z"/></svg>Watch video</button>
-    <a class="cover-action" href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 1.5h7L15 6v10.5H3.5zM10.5 1.5V6H15M6.5 9.5H12m-5.5 3H11"/></svg>Read paper</a>
+    <a class="cover-action" href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 1.5h7L15 6v10.5H3.5zM10.5 1.5V6H15M6.5 9.5H12m-5.5 3H11"/></svg>arXiv</a>
    </div>
   </div>
   <figure class="ea-plate">
@@ -56,19 +56,98 @@
   <div class="partners-window" tabindex="0" role="region" aria-labelledby="af-inst-title">
    <div class="partners-track">
     <ul>
-     <li><img src="assets/institutions/BEARS.webp" alt="BEARS" title="BEARS" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/UNSW.webp" alt="UNSW Sydney" title="UNSW Sydney" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/EPFL.webp" alt="EPFL" title="EPFL" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/NTU.webp" alt="Nanyang Technological University" title="Nanyang Technological University" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/UCBerkeley.webp" alt="UC Berkeley" title="UC Berkeley" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/UofT.webp" alt="University of Toronto" title="University of Toronto" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/AIML-updated.png" alt="Australian Institute for Machine Learning" title="Australian Institute for Machine Learning" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/AdelaideUniversity.png" alt="Adelaide University" title="Adelaide University" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/UCL.png" alt="UCL" title="UCL" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/Oxford.png" alt="University of Oxford" title="University of Oxford" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/GreenDynamics.webp" alt="GreenDynamics" title="GreenDynamics" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/NVIDIA.png" alt="NVIDIA" title="NVIDIA" width="160" height="60" draggable="false"></li>
-     <li><img src="assets/institutions/MicrosoftResearch.png" alt="Microsoft Research" title="Microsoft Research" width="160" height="60" draggable="false"></li>
+     <li title="Acceleration Consortium">
+      <span class="partner-icon ac"><img src="assets/institutions/AC.png" alt="Acceleration Consortium" draggable="false"></span>
+      <span aria-hidden="true">AC</span>
+     </li>
+     <li title="Adelaide University">
+      <span class="partner-icon adelaide"><img src="assets/institutions/AdelaideUniversity.png" alt="Adelaide University" draggable="false"></span>
+      <span aria-hidden="true">Adelaide</span>
+     </li>
+     <li title="Argonne National Laboratory">
+      <span class="partner-icon argonne"><img src="assets/institutions/Argonne.png" alt="Argonne National Laboratory" draggable="false"></span>
+      <span aria-hidden="true">Argonne</span>
+     </li>
+     <li title="Berkeley Education Alliance for Research in Singapore">
+      <span class="partner-icon bears"><img src="assets/institutions/BEARS.png" alt="Berkeley Education Alliance for Research in Singapore" draggable="false"></span>
+      <span aria-hidden="true">BEARS</span>
+     </li>
+     <li title="University of Cambridge">
+      <span class="partner-icon cambridge"><img src="assets/institutions/Cambridge.png" alt="University of Cambridge" draggable="false"></span>
+      <span aria-hidden="true">Cambridge</span>
+     </li>
+     <li title="Canadian Institute for Advanced Research">
+      <span class="partner-icon cifar"><img src="assets/institutions/CIFAR.png" alt="Canadian Institute for Advanced Research" draggable="false"></span>
+      <span aria-hidden="true">CIFAR</span>
+     </li>
+     <li title="Cornell University">
+      <span class="partner-icon cornell"><img src="assets/institutions/Cornell.png" alt="Cornell University" draggable="false"></span>
+      <span aria-hidden="true">Cornell</span>
+     </li>
+     <li title="Swiss Center for Electronics and Microtechnology">
+      <span class="partner-icon csem"><img src="assets/institutions/CSEM.png" alt="Swiss Center for Electronics and Microtechnology" draggable="false"></span>
+      <span aria-hidden="true">CSEM</span>
+     </li>
+     <li title="École polytechnique fédérale de Lausanne">
+      <span class="partner-icon epfl"><img src="assets/institutions/EPFL.png" alt="École polytechnique fédérale de Lausanne" draggable="false"></span>
+      <span aria-hidden="true">EPFL</span>
+     </li>
+     <li title="GreenDynamics">
+      <span class="partner-icon greendynamics"><img src="assets/institutions/GreenDynamics.png" alt="GreenDynamics" draggable="false"></span>
+      <span aria-hidden="true">GreenDynamics</span>
+     </li>
+     <li title="McGill University">
+      <span class="partner-icon mcgill"><img src="assets/institutions/McGill.png" alt="McGill University" draggable="false"></span>
+      <span aria-hidden="true">McGill</span>
+     </li>
+     <li title="Massachusetts Institute of Technology">
+      <span class="partner-icon mit"><img src="assets/institutions/MIT.png" alt="Massachusetts Institute of Technology" draggable="false"></span>
+      <span aria-hidden="true">MIT</span>
+     </li>
+     <li title="Microsoft Research">
+      <span class="partner-icon msr"><img src="assets/institutions/MicrosoftResearch.png" alt="Microsoft Research" draggable="false"></span>
+      <span aria-hidden="true">MSR</span>
+     </li>
+     <li title="Nanyang Technological University">
+      <span class="partner-icon ntu"><img src="assets/institutions/NTU.png" alt="Nanyang Technological University" draggable="false"></span>
+      <span aria-hidden="true">NTU</span>
+     </li>
+     <li title="National University of Singapore">
+      <span class="partner-icon nus"><img src="assets/institutions/NUS.png" alt="National University of Singapore" draggable="false"></span>
+      <span aria-hidden="true">NUS</span>
+     </li>
+     <li title="NVIDIA">
+      <span class="partner-icon nvidia"><img src="assets/institutions/NVIDIA.png" alt="NVIDIA" draggable="false"></span>
+      <span aria-hidden="true">NVIDIA</span>
+     </li>
+     <li title="University of Oxford">
+      <span class="partner-icon oxford"><img src="assets/institutions/Oxford.png" alt="University of Oxford" draggable="false"></span>
+      <span aria-hidden="true">Oxford</span>
+     </li>
+     <li title="University of California, Berkeley">
+      <span class="partner-icon berkeley"><img src="assets/institutions/UCBerkeley.png" alt="University of California, Berkeley" draggable="false"></span>
+      <span aria-hidden="true">UC Berkeley</span>
+     </li>
+     <li title="University of Chicago">
+      <span class="partner-icon uchicago"><img src="assets/institutions/UChicago.png" alt="University of Chicago" draggable="false"></span>
+      <span aria-hidden="true">UChicago</span>
+     </li>
+     <li title="University College London">
+      <span class="partner-icon ucl"><img src="assets/institutions/UCL.png" alt="University College London" draggable="false"></span>
+      <span aria-hidden="true">UCL</span>
+     </li>
+     <li title="University of New South Wales">
+      <span class="partner-icon unsw"><img src="assets/institutions/UNSW.png" alt="University of New South Wales" draggable="false"></span>
+      <span aria-hidden="true">UNSW</span>
+     </li>
+     <li title="University of Toronto">
+      <span class="partner-icon toronto"><img src="assets/institutions/UofT.png" alt="University of Toronto" draggable="false"></span>
+      <span aria-hidden="true">U of T</span>
+     </li>
+     <li title="Vector Institute">
+      <span class="partner-icon vector"><img src="assets/institutions/Vector.png" alt="Vector Institute" draggable="false"></span>
+      <span aria-hidden="true">Vector</span>
+     </li>
     </ul>
    </div>
   </div>

@@ -105,7 +105,14 @@ for(const ed of onlyA?['a']:['a','b']){
       partners.split('>')[0].includes(`aria-labelledby="${partnerTitle[1]}"`),name+' accessible Institutions heading')
     assert(!/partners-label|Research partners/i.test(partners),name+' redundant partner label')
     const logos=[...partners.matchAll(/<img\b[^>]*\balt="([^"]*)"[^>]*>/g)].map(m=>m[1])
-    assert.deepEqual(logos,['BEARS','UNSW Sydney','EPFL','Nanyang Technological University','UC Berkeley','University of Toronto','Australian Institute for Machine Learning','Adelaide University','UCL','University of Oxford','GreenDynamics','NVIDIA','Microsoft Research'],name+' logo order and accessible names')
+    if(ed==='a'){
+      const labels=[...partners.matchAll(/<span aria-hidden="true">([^<]+)<\/span>/g)].map(m=>m[1])
+      assert.deepEqual(labels,['AC','Adelaide','Argonne','BEARS','Cambridge','CIFAR','Cornell','CSEM','EPFL','GreenDynamics','McGill','MIT','MSR','NTU','NUS','NVIDIA','Oxford','UC Berkeley','UChicago','UCL','UNSW','U of T','Vector'],name+' institution labels in alphabetical order')
+      assert.equal(logos.length,labels.length,name+' one logo per institution')
+      assert.equal(new Set(logos.filter(Boolean)).size,labels.length,name+' unique accessible names')
+    }else{
+      assert.deepEqual(logos,['BEARS','UNSW Sydney','EPFL','Nanyang Technological University','UC Berkeley','University of Toronto','Australian Institute for Machine Learning','Adelaide University','UCL','University of Oxford','GreenDynamics','NVIDIA','Microsoft Research'],name+' logo order and accessible names')
+    }
     assert(!/id="(?:introduction|rank-preview|join|team|network|results)"/.test(pages.index),name+' unexpected home section')
     assert(pages.index.includes('id="hero-watch-btn"')&&pages.index.includes('<video '),name+' missing cover video')
     const intro='assets/experiments/aisle-intro.mp4'
@@ -124,7 +131,7 @@ for(const ed of onlyA?['a']:['a','b']){
     assert(!/Fig\.\s*0?1\b|The unknown surface|Projection lines|ea-caption|id="(?:guide|guides|ea-info)"|role="switch"/i.test(cover),name+' retired figure controls')
     assert(!/<dialog\b[^>]*\bid="(?:ea-explanation|b-note)"/.test(pages.index),name+' retired figure dialog')
     const actions=[...cover.matchAll(/<(button|a)\b[^>]*>[\s\S]*?<\/\1>/g)].map(m=>m[0])
-    assert.deepEqual(actions.map(text),['Watch video','Read paper'],name+' Home actions')
+    assert.deepEqual(actions.map(text),['Watch video',ed==='a'?'arXiv':'Read paper'],name+' Home actions')
     assert(actions.every(action=>action.includes('class="cover-action"')),name+' shared action style')
     assert(pages.index.includes(bundled?'#cover .cover-action{':'href="cover.css"'),name+' cover stylesheet')
     assert(actions[0].includes('id="hero-watch-btn"'),name+' video action')

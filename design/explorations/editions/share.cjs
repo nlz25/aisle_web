@@ -1,0 +1,145 @@
+// Build the small online edition without overwriting the folder or offline exports.
+const fs = require('node:fs')
+const {execFileSync} = require('node:child_process')
+const {gzipSync} = require('node:zlib')
+const {createHash} = require('node:crypto')
+const path = require('node:path')
+
+const thumbnails = new Map()
+exports.thumbnail = file => {
+  if (!thumbnails.has(file)) {
+    const bounds = file.includes('/workcell/') ? '1120:820' : '450:196'
+    const bytes = execFileSync('ffmpeg', ['-loglevel','error','-i',file,'-vf',
+      'scale='+bounds+':force_original_aspect_ratio=decrease:flags=lanczos',
+      '-frames:v','1','-c:v','libwebp','-quality','86','-f','webp','pipe:1'])
+    thumbnails.set(file,'data:image/webp;base64,'+bytes.toString('base64'))
+  }
+  return thumbnails.get(file)
+}
+
+// Only extract the two pinned data blocks. Never run scripts from the remote HTML.
+async function hydrateViewer(template, hashes) {
+  const response = await fetch('https://aisle.science/task-cards/replay/aisle-embed.html',
+    {credentials:'omit',referrerPolicy:'no-referrer'})
+  if (!response.ok) throw Error('Replay archive unavailable')
+  const text = await response.text()
+  for (const id of ['run','geom']) {
+    const data = text.split('id="'+id+'">')[1]?.split('<',1)[0]
+    if (!data || /[^A-Za-z0-9+/=]/.test(data)) throw Error('Missing replay data')
+    const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data))
+    if (btoa(String.fromCharCode(...new Uint8Array(digest))) !== hashes[id]) throw Error('Replay data changed')
+    template = template.replace('@@'+id+'@@',data)
+  }
+  return template
+}
+
+exports.replay = (source,viewer) => {
+  let template = JSON.parse(viewer.trim().replace(/;$/,''))
+  const hashes = {}
+  for (const id of ['run','geom']) {
+    const data = template.split('id="'+id+'">')[1].split('<',1)[0]
+    hashes[id] = createHash('sha256').update(data).digest('base64')
+    template = template.replace(data,'@@'+id+'@@')
+  }
+  const loader = /const script=document\.createElement\('script'\)[\s\S]*?document\.head\.append\(script\)/
+  if (!loader.test(source)) throw Error('Cannot locate viewer loader')
+  const json = JSON.stringify(template).replaceAll('<','\\u003c')
+  return source.replace(loader,()=> ';('+hydrateViewer+')('+json+','+JSON.stringify(hashes)+').then(html=>{'+
+    'if(viewer!==frame)return;viewerCode=html;mount()'+
+    '}).catch(()=>{if(viewer===frame)failViewer()})')
+}
+
+// In a sandboxed srcdoc, relative URLs resolve against the outer share URL.
+// Route page changes in memory, retaining the round selected on the plate.
+function routeLinks() {
+  document.addEventListener('click', e => {
+    const href = e.target.closest('a')?.getAttribute('href')
+    if (href?.startsWith('?page=')) {
+      e.preventDefault()
+      parent.postMessage({aislePage:href.slice(1)},'*')
+    } else if (href === '#contribute') {
+      e.preventDefault()
+      document.getElementById('contribute').showModal()
+    } else if (href?.startsWith('#') && e.target.closest('.ea-skip')) {
+      e.preventDefault()
+      document.getElementById(href.slice(1))?.focus()
+    }
+  })
+}
+
+function preview(pages,video) {
+  let generation = 0
+  let frame
+  const status = document.getElementById('status')
+  async function render(target) {
+    const current = ++generation
+    const params = new URLSearchParams(target)
+    const name = params.get('page')
+    const key = Object.hasOwn(pages,name) ? name : 'index'
+    const compressed = Uint8Array.from(atob(pages[key]), c=>c.charCodeAt(0))
+    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))
+    let html = await new Response(stream).text()
+    if (current !== generation) return
+    const query = params.toString().replaceAll('&','&amp;')
+    html = html.replace('<html ',()=> '<html data-query="'+query+'" ')
+    if (key === 'index') html = html.replace('embedded-intro.mp4','data:video/mp4;base64,'+video)
+    const next = document.createElement('iframe')
+    next.title = 'AISLE'
+    next.srcdoc = '<!doctype html>'+html
+    ;(frame || status).replaceWith(next)
+    frame = next
+  }
+  function show(target) {
+    render(target).catch(error=>{
+      console.error(error)
+      status.textContent = 'This preview needs a browser with gzip support. Please update your browser and reload.'
+      if (frame) frame.replaceWith(status)
+    })
+  }
+  window.addEventListener('message',event=>{
+    if (!frame || event.source !== frame.contentWindow) return
+    const target = event.data?.aislePage
+    if (typeof target !== 'string' || !/^page=(index|tasks|leaderboard|network|team)(&round=\d+)?$/.test(target)) return
+    show(target)
+  })
+  show(location.hash.slice(1))
+}
+
+function encodeVideo(input) {
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'aisle-share-'))
+  const out = path.join(dir,'intro.mp4')
+  try {
+    for (const pass of ['1','2']) {
+      execFileSync('ffmpeg',['-loglevel','error','-y','-i',input,'-vf','fps=24,scale=960:-2:flags=lanczos',
+        '-threads','5','-c:v','libx264','-pix_fmt','yuv420p','-b:v','460k','-preset','slow',
+        '-pass',pass,'-passlogfile',path.join(dir,'pass'),'-c:a','aac','-b:a','64k','-ar','44100',
+        '-movflags','+faststart','-f','mp4',out])
+    }
+    return fs.readFileSync(out)
+  } finally {
+    fs.rmSync(dir,{recursive:true,force:true})
+  }
+}
+
+exports.write = (pages,input,encoded) => {
+  const packed = {}
+  for (const [key,page] of Object.entries(pages)) {
+    if (key==='contribute') continue // A uses the dialog on Team.
+    const html = page.replace('</body>',()=>'<script>('+routeLinks+')()</script></body>')
+    for (const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/gi)) new (require('node:vm').Script)(script)
+    packed[key] = gzipSync(html,{level:9}).toString('base64')
+  }
+  const video = encoded ? fs.readFileSync(encoded) : encodeVideo(input)
+  const output = '<!doctype html><html lang="en"><meta charset="utf-8">'+
+    '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>AISLE — AI Scientists\' Last Exam</title>'+
+    '<style>body{margin:0;display:grid;place-items:center;height:100dvh;background:#faf8f2;color:#24221e}'+
+    'iframe{width:100%;height:100%;border:0;position:fixed;inset:0}</style>'+
+    '<body><div id="status" role="status">Loading AISLE…</div>'+
+    '<script>('+preview+')('+JSON.stringify(packed)+',"'+video.toString('base64')+'")</script></body></html>'
+  const bytes = Buffer.byteLength(output)
+  const name = 'AISLE-A-share.html'
+  console.log(name,bytes)
+  if (bytes > 10*1024*1024) throw Error('Preview exceeds 10 MiB')
+  fs.writeFileSync(name,output)
+}

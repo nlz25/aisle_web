@@ -38,6 +38,7 @@
 .rs .rs-meta b{color:var(--ink);font-weight:400}
 .rs .rs-table{table-layout:fixed;border-collapse:collapse;border-spacing:0;width:100%;text-align:right;border-top:1px solid var(--ink)}
 .rs .rs-table tr{border-bottom:1px solid var(--line)}
+.edition-a .rs .rs-table tbody tr:last-child{border-bottom:0}
 .rs .rs-table :is(td,th){padding:0 6px;font-weight:400;border:0;vertical-align:middle}
 .rs .rs-table :is(td,th):last-child{padding-right:2px}
 .rs .rs-table :is(td,th):first-child{text-align:left;padding-left:2px;width:5%}

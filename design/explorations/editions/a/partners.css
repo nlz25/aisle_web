@@ -14,12 +14,12 @@
 .partners-track{display:flex;width:max-content}
 /* Include the final gap in each half so the loop boundary is one regular step. */
 .partners-track ul{display:flex;flex:none;gap:16px;list-style:none;margin:0;padding:0 16px 0 0}
-.partners-track li{
+.edition-b .partners-track li{
  display:grid;place-items:center;grid-template-columns:minmax(0,1fr);
  flex:none;box-sizing:border-box;width:clamp(152px,18vw,192px);height:84px;
  padding:12px 16px;border-radius:4px;background:var(--partner-card)
 }
-.partners-track img{display:block;width:100%;height:60px;object-fit:contain}
+.edition-b .partners-track img{display:block;width:100%;height:60px;object-fit:contain}
 @media(max-width:600px){
  #institutions h2{margin-bottom:18px}
  .partners-window{padding-block:18px}

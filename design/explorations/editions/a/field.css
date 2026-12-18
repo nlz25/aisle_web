@@ -32,7 +32,6 @@
  border-top:1px solid var(--ea-rule);position:relative
 }
 .team-group:first-child{border-top-color:var(--ea-black)}
-.team-group:last-child{border-bottom:1px solid var(--ea-black)}
 .team-school img{
  width:100%;height:clamp(44px,4.6vw,80px);object-fit:contain;
  transition:transform .22s

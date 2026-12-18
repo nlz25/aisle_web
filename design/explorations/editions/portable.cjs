@@ -3,14 +3,17 @@
 // production host. Only the six research network films use its media URLs.
 const fs=require('node:fs'),path=require('node:path')
 process.chdir(__dirname)
+const sharing=process.argv[2]==='--share'
+const share=sharing?require('./share.cjs'):null
 const mime={'.ttf':'font/ttf','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'}
-for(const ed of (process.argv.length>2?process.argv.slice(2):['a','b'])){
+for(const ed of (sharing?['a']:process.argv.length>2?process.argv.slice(2):['a','b'])){
   const read=file=>fs.readFileSync(path.join(ed,file),'utf8')
   const intro='assets/experiments/aisle-intro.mp4'
   function inline(file){
     const [name,hash]=file.split('#')
     if(name.split('?')[0]===intro)return 'embedded-intro.mp4'
     if(name.endsWith('.mp4'))return 'https://aisle.science/'+name
+    if(sharing && /^assets\/(institutions|workcell)\//.test(name))return share.thumbnail(path.join(ed,name))
     const type=mime[path.extname(name)]
     if(!type)throw new Error(`Unrecognized asset ${name}`)
     return 'data:'+type+';base64,'+fs.readFileSync(path.join(ed,name)).toString('base64')+(hash?'#'+hash:'')
@@ -28,9 +31,14 @@ for(const ed of (process.argv.length>2?process.argv.slice(2):['a','b'])){
     let html=read(key+'.html')
      .replace(/<!doctype html>\s*/i,'')
      .replace(/<link rel="canonical".*?>/g,'')
-     .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,file)=>'<style>'+read(file)+'</style>')
+     .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,file)=>{
+       // Edition A uses system Times. Omit the older font bundles in the small export.
+       const css=read(file)
+       return '<style>'+(sharing?css.replace(/@font-face\s*{[^}]+}/g,''):css)+'</style>'
+     })
      .replace(/<script [^>]*src="([^"]+)"[^>]*><\/script>/g,(_,file)=>{
         let js=read(file)
+        if(sharing)js=js.replaceAll('new URLSearchParams(location.search)','new URLSearchParams(document.documentElement.dataset.query)')
         if(file==='rankings.js'){
           js='const embeddedLogos='+JSON.stringify(logos)+';\n'+js.replaceAll('assets/logos/${model.logo}.webp','${embeddedLogos[model.logo]}')
         }
@@ -39,7 +47,7 @@ for(const ed of (process.argv.length>2?process.argv.slice(2):['a','b'])){
           // Inline only in the standalone export. The folder version loads this on demand.
           const viewer=read('workcell.js').split('document.currentScript.viewerHTML=')[1]
           if(!viewer||!source.includes('let viewerCode=null'))throw Error('Missing 3D viewer')
-          source=source.replace('let viewerCode=null',()=> 'let viewerCode='+viewer)
+          source=sharing?share.replay(source,viewer):source.replace('let viewerCode=null',()=> 'let viewerCode='+viewer)
         }
         scripts.push('<script>'+internalLinks(source).replaceAll(/<\/script/gi,'<\\/script')+'</script>')
         return ''
@@ -47,6 +55,10 @@ for(const ed of (process.argv.length>2?process.argv.slice(2):['a','b'])){
     html=resources(internalLinks(html))
     if(/<a [^>]*href="https:\/\/aisle\.science\//.test(html))throw Error('Production page link found')
     pages[key]=html.replace('</body>',()=>scripts.join('\n')+'\n</body>')
+  }
+  if(sharing){
+    share.write(pages,path.join(ed,intro),process.argv[3])
+    continue
   }
   const output=`<!doctype html><meta charset="utf-8"><script>
   (()=>{

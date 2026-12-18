@@ -4,7 +4,7 @@
  if (!track.animate) return
  const list = track.firstElementChild
  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
- const period = 50000
+ const period = Math.max(50000, list.children.length * 3000)
  let motion, drag, hovering = false
 
  function sync() {
