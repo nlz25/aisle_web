@@ -88,34 +88,6 @@ function trajectory(){
  }
  return {d:path(points),turn:lengths[turnIndex]/lengths.at(-1)}
 }
-function celestialChart(){
- const ticks=repeat(144,i=>'<path d="M0 -306v'+(i%12===0?12:i%3===0?6:3)+'" transform="rotate('+i*2.5+')" opacity="'+(i%12===0?.68:.29)+'"/>')
- return `<defs>
-   <linearGradient id="mesh" gradientUnits="userSpaceOnUse" x1="0" y1="68" x2="0" y2="385">
-   <stop stop-color="#ecf6fb"/><stop offset=".37" stop-color="#a6cce0"/><stop offset="1" stop-color="#547997"/>
-   </linearGradient>
-   <radialGradient id="slate" cx="31%" cy="22%" r="77%">
-   <stop stop-color="#e9e9db"/><stop offset=".43" stop-color="#9ea8ab"/><stop offset=".73" stop-color="#37424d"/><stop offset="1" stop-color="#0a1017"/>
-   </radialGradient>
-   <pattern id="hatching" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path stroke="#13191e" stroke-width=".78" d="M0 0H2"/></pattern>
-  </defs>
-  <g class="sky-chart" aria-hidden="true" transform="translate(401 309)" fill="none" stroke="#7e9cb2" stroke-width=".86" pointer-events="none">
-   <circle r="293" opacity=".23" stroke-dasharray="1 4"/>
-   ${ticks}
-   <g transform="rotate(-26)">
-    <ellipse rx="415" ry="171" opacity=".44"/>
-    <ellipse rx="436" ry="190" opacity=".33" stroke-dasharray="4 7"/>
-    <ellipse rx="364" ry="143" opacity=".22"/>
-    <circle cx="-350" cy="-92" r="3.3" fill="#d9eff6" stroke="none"/>
-    <circle cx="358" cy="-86.6" r="5.3" fill="url(#slate)" stroke="none"/>
-   </g>
-   <g transform="rotate(21)">
-    <ellipse rx="345" ry="201" opacity=".2"/>
-    <circle cx="-261" cy="-131.44" r="17" stroke-width=".5" fill="url(#slate)"/>
-    <circle cx="-261" cy="-131.44" r="17" stroke="none" fill="url(#hatching)"/>
-   </g>
-  </g>`
-}
 function drawPlate(){
  const corners=[[-195,132],[195,132],[195,-132],[-195,-132]]
  const guides=corners.map(([u,v])=>{
@@ -146,7 +118,7 @@ function drawPlate(){
    '<g id="trail" stroke-dasharray="1 1"><use href="#route" stroke="'+paper+'" stroke-width="6.4"/>'+
    '<use href="#route" stroke="'+ink+'" stroke-width="3.2"/></g></g>'
  const marker='<g id="probe" pointer-events="none">'+circle([0,0],11,'none',rust,1.35)+circle([0,0],7,rust,paper,2.6)+'</g>'
- $('#plate').innerHTML=celestialChart()+'<g stroke="'+ink+'" fill="none">'+guides+'</g>'+microplate()+surface()+
+ $('#plate').innerHTML='<g stroke="'+ink+'" fill="none">'+guides+'</g>'+microplate()+surface()+
   '<g stroke="'+ink+'" fill="none">'+trace+spots+notes+marker+'</g>'
  animate(route.turn)
 }
@@ -199,5 +171,11 @@ function animate(turn){
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(svg)
  sync()
 }
-drawPlate()
+function initLight(){
+ if(document.documentElement.dataset.theme!=='light')return
+ window.removeEventListener('aisle-themechange',initLight)
+ drawPlate()
+}
+window.addEventListener('aisle-themechange',initLight)
+initLight()
 })()

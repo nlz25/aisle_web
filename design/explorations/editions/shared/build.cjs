@@ -135,8 +135,8 @@ const invitation=read('invitation.html').trim().replace('{{outbound}}',outbound)
 const proposal=read('proposal.html').trim().replace('{{slack}}',slack)
 for(const key of process.argv[2]==='a'?['a']:['a','b']){
  // A opens the editor in place. Keep contribute.html for old links.
- const template=key==='a'?footer.replace('<a href="contribute.html">Contribute</a>',
-   '<button type="button" aria-haspopup="dialog" aria-controls="proposal">Contribute</button>'):footer
+ const template=key==='a'?footer.replace(/<a href="contribute\.html">Contribute<\/a>(\s*)(<a href="team\.html">Team<\/a>)/,
+   '$2$1<button type="button" aria-haspopup="dialog" aria-controls="proposal">Contribute</button>'):footer
  for(const file of ['footer.css','cover.css'])fs.copyFileSync(file,'../'+key+'/'+file)
  for(const page of ['index','tasks','leaderboard','network','contribute','team']){
    if(key==='a' && page==='contribute')continue
@@ -151,7 +151,7 @@ for(const key of process.argv[2]==='a'?['a']:['a','b']){
    const html=source.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>(?:\s*<dialog class="ea-ui" id="proposal"[^>]*>[\s\S]*?<\/dialog>)?/,
        ()=>key==='a'?markup+'\n'+proposal:markup)
      .replace(/<header\b[^>]*>[\s\S]*?<\/header>/,header=>header.replace(
-       /(<nav\b[^>]*>(?:<div class="b-wrap">)?\s*)<a href="index\.html"[\s\S]*?>Team<\/a>/g,
+       /(<nav\b[^>]*>(?:<div class="b-wrap">)?\s*)<a href="index\.html"[\s\S]*?>Team<\/a>(?:\s*<button[^>]*>Contribute<\/button>)?/g,
        (_,start)=>start+links))
    if(!html.includes(markup)||!html.includes('href="footer.css"'))throw Error('Missing footer in '+file)
    if(html!==previous)write(file,html)

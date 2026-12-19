@@ -31,7 +31,10 @@ body.edition-a{margin:0;background:var(--ea-page)}
 .ea-top,.ea-top nav,.ea-external,.ea-actions,.ea-strip,.ea-heading,.ea-pager,.ea-email{display:flex;align-items:center}
 .ea-top,.ea-strip,.ea-heading{justify-content:space-between}
 .ea-top{height:100%;gap:24px}
-.ea-top .ea-brand{gap:6px;letter-spacing:-.045em;font:620 25px/1 var(--ea-serif)}
+.ea-top .ea-brand{
+ margin-inline-start:calc(clamp(12px,2vw,40px) - var(--ea-edge));
+ gap:6px;letter-spacing:-.045em;font:620 25px/1 var(--ea-serif)
+}
 .ea-top .ea-brand img{width:52px;height:42px;object-fit:contain;margin-left:-4px}
 .ea-links{display:contents}
 .ea-quick{display:none}
@@ -44,14 +47,6 @@ body.edition-a{margin:0;background:var(--ea-page)}
 .ea-external a{width:44px}
 .ea-external svg{width:22px;height:22px}
 .ea-external a:last-of-type svg{width:23px;height:23px}
-.ea-theme{position:relative;flex:none;width:44px}
-.ea-theme:focus-visible{outline-offset:-3px;border-radius:50%}
-.ea-theme .sun,[data-theme="dark"] .ea-theme .moon{display:none}
-[data-theme="dark"] .ea-theme .sun{display:inline}
-.ea-external .ea-theme{margin-left:15px}
-.ea-external .ea-theme::before{
- content:"";position:absolute;left:-8px;height:19px;width:1px;background:var(--ea-rule)
-}
 /* Opening plate */
 .ea-hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100vh - var(--site-header));min-height:calc(100svh - var(--site-header));position:relative}
 .ea-hero:before{content:"";position:absolute;inset:0 calc(-1 * var(--ea-edge));pointer-events:none;background:url(assets/aisle/film-grain.svg);mix-blend-mode:multiply;opacity:.033;z-index:1}
@@ -214,10 +209,9 @@ body.edition-a{margin:0;background:var(--ea-page)}
  .ea-quick{display:flex;align-items:center;font:500 14px/1.2 var(--ea-sans)}
  .ea-quick a{position:relative}
  .ea-quick a+a{margin-left:clamp(10px,4vw,24px)}
- .ea-quick .ea-theme{margin-left:clamp(2px,1.7vw,16px)}
  .ea-quick a[aria-current]{color:var(--ea-red)}
  .ea-quick a[aria-current]:after{content:"";position:absolute;inset:auto 0 -2px;height:2px;background:currentColor}
- .ea-quick button[aria-controls]{margin-right:-9px}
+ .ea-quick button[aria-controls]{margin:0 -9px 0 clamp(2px,1.7vw,16px)}
  .ea-quick button span{width:22px;height:8px;position:relative}
  .ea-quick button span:before,.ea-quick button span:after{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:currentColor}
  .ea-quick button span:after{top:auto;bottom:0}
@@ -310,7 +304,6 @@ body.edition-a{margin:0;background:var(--ea-page)}
 }
 @media(max-width:365px){
  .ea-top{gap:3px}
- .ea-quick .ea-theme{margin-left:0}
  .ea-top .ea-brand{font-size:18px}
  .ea-actions{font-size:13px;gap:10px}
  .ea-join .ea-actions{gap:10px}
@@ -329,6 +322,8 @@ body.edition-a{margin:0;background:var(--ea-page)}
 
 /* The selected index entry aligns with the rule at the foot of the masthead. */
 @media(min-width:801px){
+ .ea-top{width:calc(100% - 2 * clamp(12px,2vw,40px))}
+ .ea-top .ea-brand{margin-inline-start:0}
  .ea-top nav{margin-inline-start:auto;align-self:stretch;align-items:stretch}
  .ea-top nav a[aria-current]::after{bottom:-1px;height:2px;background:var(--ea-red)}
  .ea-top nav :is(a,button):not([aria-current]):hover::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;background:var(--ea-red)}

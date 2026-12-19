@@ -1,33 +1,6 @@
-/* Both palettes share the same moving trace and clickable well coordinates. */
+/* The optimization surface belongs to the light theme. */
 #plate{
  --plate-ink:#302c26;--plate-point:#b73215;--plate-paper:#faf8f2;
  --plate-side:#e3dfd5;--plate-edge:#f2efe7;--plate-mesh:var(--plate-point)
 }
-#plate .sky-chart{display:none}
-[data-theme="dark"] #plate{
- --plate-ink:#a7b9c5;--plate-point:#ffb07b;--plate-paper:#0c141d;
- --plate-side:#141f2b;--plate-edge:#111a24;--plate-mesh:url(#mesh)
-}
-[data-theme="dark"] #plate .sky-chart{display:inline}
-[data-theme="dark"] #plate .projection{stroke:#ffd6af}
-[data-theme="dark"] #plate .annotations{stroke:#a1b1bc}
-[data-theme="dark"] #plate .well-legend text{fill:var(--ea-page)}
-[data-theme="dark"] #plate #trail use:last-child{stroke:var(--plate-point)}
-[data-theme="dark"] #plate #probe{filter:drop-shadow(0 0 4px #ea8a4b80)}
-[data-theme="dark"] #plate .coords{fill:#bdcbd5}
-[data-theme="dark"] .edition-a #cover{isolation:isolate;--action-fill:#b8d2e1;--action-hover:#dceaf1}
-[data-theme="dark"] .ea-hero::before{
- z-index:0;mix-blend-mode:normal;opacity:1;
- background:
-  url(assets/aisle/firmament.svg) 73% 50%/cover no-repeat,
-  radial-gradient(ellipse 43% 61% at 76% 48%,#142433a8,transparent),
-  radial-gradient(#95b9ce13 .8px,transparent 1.12px) 0 0/10px 10px;
- mask-image:linear-gradient(180deg,#0009,#000 23%,#000 78%,transparent)
-}
-[data-theme="dark"] .ea-plate{z-index:1}
-[data-theme="dark"] .ea-copy p+p{color:#b0bbc4}
-[data-theme="dark"] .edition-a #cover .cover-action{color:#0a131c}
-[data-theme="dark"] .edition-a #cover .cover-action:active{background:#97b6cb}
-@media(max-width:800px){
- [data-theme="dark"] .ea-hero::before{background-position:80% 85%,center,center;background-size:auto 66%,auto,10px 10px}
-}
+[data-theme="dark"] .ea-plate{display:none}

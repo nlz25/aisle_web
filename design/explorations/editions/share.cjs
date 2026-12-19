@@ -118,7 +118,8 @@ function encodeVideo(input) {
   try {
     for (const pass of ['1','2']) {
       execFileSync('ffmpeg',['-loglevel','error','-y','-i',input,'-vf','fps=24,scale=960:-2:flags=lanczos',
-        '-threads','5','-c:v','libx264','-pix_fmt','yuv420p','-b:v','460k','-preset','slow',
+        // Reserve room for the three full M51 images in the 10 MiB share.
+        '-threads','5','-c:v','libx264','-pix_fmt','yuv420p','-b:v','410k','-preset','slow',
         '-pass',pass,'-passlogfile',path.join(dir,'pass'),'-c:a','aac','-b:a','64k','-ar','44100',
         '-movflags','+faststart','-f','mp4',out])
     }

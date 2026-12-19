@@ -135,7 +135,9 @@ for(const ed of onlyA?['a']:['a','b']){
       const html=pages[key], context=`${name} / ${key}`
       if(ed==='a'){
         const head=html.split('</head>')[0]
-        const setup=head.indexOf(bundled?'aisle.edition-a.theme':'<script src="theme.js"></script>')
+        const theme=bundled?head:read('a/theme.js')
+        assert(theme.includes("document.documentElement.dataset.theme = 'dark'")&&!/ea-theme|aisle\.edition-a\.theme/.test(theme),context+' fixed dark mode')
+        const setup=head.indexOf(bundled?"document.documentElement.dataset.theme = 'dark'":'<script src="theme.js"></script>')
         assert(setup>=0 && setup<head.indexOf(bundled?'<style>':'href="edition.css"'),context+' theme before styles')
         if(bundled)assert(!head.includes('assets/brand/aisle-night.svg'),context+' embedded dark logo')
       }
@@ -159,6 +161,7 @@ for(const ed of onlyA?['a']:['a','b']){
         for(const block of [header,footer]){
           const nav=block.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)[0]
           assert.equal((nav.match(/<button[^>]*aria-haspopup="dialog" aria-controls="proposal">Contribute<\/button>/g)||[]).length,1,context+' Contribute control')
+          assert(/>Team<\/a>\s*<button[^>]*>Contribute<\/button>\s*<\/nav>/.test(nav),context+' Contribute follows Team')
         }
       }
       assert(!/arxiv\.org|\bpaper\b/i.test(header),context+' unexpected header Paper action')
@@ -178,6 +181,7 @@ for(const ed of onlyA?['a']:['a','b']){
         assert(links.includes(dest), context+' is missing '+dest)
       }
       for(const link of links){
+        if(ed==='a'&&key==='index'&&link==='https://www.research-collection.ethz.ch/server/api/core/bitstreams/881a3116-ba1b-46a0-8997-d3631c7f03d6/content#page=10')continue
         if(/^https:\/\/(arxiv.org|github.com|join.slack.com|www.gutenberg.org)\//.test(link)||link.startsWith('mailto:'))continue
         const [base,fragment]=link.split('#')
         const page=base?routes.find(r=>base.split(bundled?'&':'?')[0]===url(r)):key
@@ -227,13 +231,31 @@ for(const ed of onlyA?['a']:['a','b']){
       assert(!/<br\b/i.test(headline),name+' unbroken Home title')
       assert(cover.includes('aria-label="AI Scientists\' Last Exam"'),name+' straight apostrophe in accessible title')
       assert(cover.includes('id="plate"')&&cover.includes('E7, F4 and G10'),name+' plate projections')
-      assert(pages.index.includes(bundled?'--plate-mesh:url(#mesh)':'href="sky.css"'),name+' dark cover palette')
+      assert(pages.index.includes(bundled?'--plate-paper:#faf8f2':'href="sky.css"'),name+' light cover palette')
+      assert(pages.index.includes(bundled?'.rosse-print image':'href="whirlpool.css"'),name+' M51 cover styles')
+      assert(pages.index.includes(bundled?'id="m51-seam"':'src="whirlpool.js"'),name+' M51 reveal')
+      const art=bundled?pages.index:read('a/whirlpool.js')
+      assert(art.includes('id="photo-side"')&&art.includes('id="paper-side"')&&!art.includes('rosse-window'),name+' two sides of the M51 comparison')
+      assert(cover.includes('id="sky-art" role="slider"')&&art.includes('setPointerCapture'),name+' interactive M51 divider')
+      assert(cover.includes('id="sky-art"') && cover.includes('aria-controls="sources"'),name+' M51 comparison and original')
+      assert(/class="sky-sheet">[\s\S]*?id="source-open"[\s\S]*?<\/button>\s*<\/div>/.test(cover)&&!cover.includes('id="thumbnail"'),name+' original opens from the handwritten note')
+      const publication='assets/astronomy/hubble-4000.jpg'
+      const hd=bundled?'data:image/jpeg;base64,'+fs.readFileSync('a/'+publication).toString('base64'):publication
+      assert(pages.index.includes('data-hd="'+hd+'"'),name+' high-resolution Hubble photograph')
+      assert(!/id="(?:plates|folio|focus)"/.test(cover),name+' no design chooser')
+      assert(pages.index.includes('id="sources"') && pages.index.includes('Birr Castle Archives') && pages.index.includes('esahubble.org/images/heic0506a/'),name+' image sources')
+      for(const image of ['paper','hubble','m51']){
+        const path='assets/astronomy/'+image+'.jpg'
+        const src=bundled?'data:image/jpeg;base64,'+fs.readFileSync('a/'+path).toString('base64'):path
+        assert(pages.index.includes('src="'+src+'"'),name+' original image '+image)
+      }
     }
     const initials=[...headline.matchAll(/<(\w+)\b[^>]*class="[^"]*\baisle-initial\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)]
     assert.equal(initials.map(m=>text(m[2])).join(''),'AISLE',name+' highlighted initials')
     assert(!/Fig\.\s*0?1\b|The unknown surface|Projection lines|ea-caption|id="(?:guide|guides|ea-info)"|role="switch"/i.test(cover),name+' retired figure controls')
     assert(!/<dialog\b[^>]*\bid="(?:ea-explanation|b-note)"/.test(pages.index),name+' retired figure dialog')
-    const actions=[...cover.matchAll(/<(button|a)\b[^>]*>[\s\S]*?<\/\1>/g)].map(m=>m[0])
+    const actionArea=ed==='a'?cover.match(/<div class="ea-actions">[\s\S]*?<\/div>/)[0]:cover
+    const actions=[...actionArea.matchAll(/<(button|a)\b[^>]*>[\s\S]*?<\/\1>/g)].map(m=>m[0])
     assert.deepEqual(actions.map(text),['Watch video',ed==='a'?'arXiv':'Read paper'],name+' Home actions')
     assert(actions.every(action=>action.includes('class="cover-action"')),name+' shared action style')
     assert(pages.index.includes(bundled?'#cover .cover-action{':'href="cover.css"'),name+' cover stylesheet')
