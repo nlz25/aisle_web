@@ -15,7 +15,6 @@ const variants=[
 ].map(([id,label,group,name,description])=>({id,label,group,name,description}))
 const byId=id=>variants.find(d=>d.id===id)
 const params=new URLSearchParams(location.search)
-const initial=byId(params.get('variant')||params.get('task'))||variants[2]
 const num=i=>String(i).padStart(2,'0')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`
@@ -119,27 +118,36 @@ function renderSummary(){
 const deltaE=host.classList.contains('ivory')?'<span class="delta-e">ΔE<sub>00</sub></span>':'ΔE₀₀'
 const scoreUnit=()=>isPK()?'pH':spectral()?'RMSE':'ΔE₀₀'
 const visibleUnit=()=>scoreUnit()==='ΔE₀₀'?deltaE:scoreUnit()
-let mappedRun
+let mappedRun,wellSlots
 function plotWells(plate){
  if(mappedRun!==run){
-   const samples=new Map(run.rounds.map((d,k)=>[d.well,k]))
    const axis=key=>`<span data-axis="${key}" aria-hidden="true">${key}</span>`
-   const cell=well=>{
-     const k=samples.get(well)
-     if(k===undefined)return '<i aria-hidden="true"></i>'
-     const d=run.rounds[k]
-     const lab=d.lab?' · Lab '+d.lab.map(x=>x.toFixed(2)).join(', '):''
-     const label=`Well ${well} · Round ${num(k+1)}${lab}`
-     return `<button type="button" data-round="${k}" data-well="${well}" style="--sample:${color(d.rgb)}" aria-label="${label}" title="${label}"></button>`
-   }
    plate.innerHTML='<span></span>'+each(12,j=>axis(j+1))+each(8,i=>{
      const row='ABCDEFGH'[i]
-     return axis(row)+each(12,j=>cell(row+(j+1)))
+     return axis(row)+each(12,j=>`<i data-well="${row}${j+1}" aria-hidden="true"></i>`)
+   })
+   wellSlots=run.rounds.map((d,k)=>{
+     const empty=plate.querySelector(`[data-well="${d.well}"]`)
+     const sample=document.createElement('button')
+     sample.type='button'
+     sample.dataset.round=k
+     sample.dataset.well=d.well
+     sample.style.setProperty('--sample',color(d.rgb))
+     const lab=d.lab?' · Lab '+d.lab.map(x=>x.toFixed(2)).join(', '):''
+     sample.title=`Well ${d.well} · Round ${num(k+1)}${lab}`
+     sample.setAttribute('aria-label',sample.title)
+     return {empty,sample}
    })
    mappedRun=run
  }
+ // Keep future samples (including their Lab tooltips) off the plate until reached.
+ wellSlots.forEach(({empty,sample},k)=>{
+   if(k<=idx){
+     if(empty.parentNode)empty.replaceWith(sample)
+     pressed(sample,k===idx)
+   }else if(sample.parentNode)sample.replaceWith(empty)
+ })
  const well=run.rounds[idx].well
- for(const node of plate.querySelectorAll('button'))pressed(node,node.dataset.well===well)
  for(const axis of plate.querySelectorAll('[data-axis]')){
    axis.classList.toggle('active',axis.dataset.axis===well[0]||axis.dataset.axis===well.slice(1))
  }
@@ -229,7 +237,60 @@ function volumes(now){
  }).join('')
  $('.dose .label').innerHTML=(ph?'Stock volumes':drift?'Request → Actual':'Recipe')+'<span>µL</span>'
 }
+// Each clock position is a round. Encode ΔE in disk area so low errors do
+// not pile up at the center. The scale stays fixed throughout each replay.
+function plotSafety(map){
+ const {min,max}=run.safety
+ const limit=Math.ceil(Math.max(5,max,...run.rounds.map(score)))
+ const radius=value=>68*Math.sqrt(value/limit)
+ const inner=radius(min),outer=radius(max)
+ const polar=(round,r)=>[r*Math.sin(round*Math.PI/6),-r*Math.cos(round*Math.PI/6)]
+ const history=run.rounds.slice(0,idx+1)
+ const points=history.map((d,k)=>polar(k+1,radius(score(d))))
+ const range=min+'–'+max
+ $('.spect .label').innerHTML='Safety zones <span>'+deltaE+'</span>'
+ $('.spect .axis').innerHTML='<span>Target ≤ '+run.threshold+'</span><span>Unsafe '+range+'</span>'
+ map.setAttribute('aria-label',`Rounds run clockwise. ΔE₀₀ increases from 0 at the center to ${limit} at the rim on a square-root scale. Target ≤ ${run.threshold}. Unsafe from ${min} to ${max} inclusive.`)
+ const grid=each(12,k=>{
+   const n=k+1
+   return `<path d="M0 0L${pp(polar(n,68))}" class="spoke"/>
+     <path d="M${pp(polar(n,68))}L${pp(polar(n,72))}" class="tick"/>`
+ })
+ const markers=history.map((d,k)=>{
+   const title=`R${num(k+1)} · ${d.well} · ΔE₀₀ ${fmt(d)} · ${d.violated?'Unsafe':d.score<=run.threshold?'Target met':'Safe'}`
+   const current=k===idx
+   const point=pp(points[k]),label=pp(polar(k+1,81))
+   return `<g data-round="${k}" class="zone-point${d.violated?' unsafe':''}" role="button" tabindex="0" aria-label="${title}" aria-pressed="${current}">
+     <title>${title}</title>
+     <path d="M${point}L${label}" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+     <g transform="translate(${point})">
+       ${current?'<circle r="7" class="halo"/>':''}
+       <circle r="${current?4.6:3.7}" class="mark"/>
+     </g>
+     <text transform="translate(${label})" dy=".34em">${k+1}</text>
+   </g>`
+ }).join('')
+ map.innerHTML=`<circle r="68" class="rim"/>
+   <circle r="${(inner+outer)/2}" fill="none" stroke="var(--accent)" stroke-opacity=".16" stroke-width="${outer-inner}"/>
+   <circle r="${inner}" class="boundary"/><circle r="${outer}" class="boundary"/>
+   ${grid}<circle r="${radius(run.threshold)}" class="goal"/>
+   <path d="M-3 0H3M0 -3V3" class="center"/>
+   <path d="M${points.map(pp).join('L')}" class="trail"/>${markers}`
+}
+const safetyMap=$('#safety-map')
+if(safetyMap)safetyMap.onkeydown=e=>{
+ const point=e.target.closest('[data-round]')
+ if(!point||!['Enter',' '].includes(e.key))return
+ e.preventDefault()
+ seek(+point.dataset.round)
+ safetyMap.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+}
 function plotReadings(now,prev){
+ if(safetyMap){
+   safetyMap.toggleAttribute('hidden',!run.safety)
+   $('.spect').classList.toggle('zones',!!run.safety)
+   if(run.safety)return plotSafety(safetyMap)
+ }
  const comparison=run.rounds[prev],od=now.od
  const a=od||now.rgb,b=(od?(spectral()?run.target.od:comparison.od):run.target.rgb)
  const ymax=od?Math.max(...a,...b,.001)*1.08:255
@@ -261,7 +322,13 @@ function display(){
  updateLocation()
 }
 
-const allViews={...cardViews,pump:'Pump',wrist:'Wrist',rack:'Rack'}
+const allViews={...cardViews,pump:'Pump',...(images.top?{top:'Top'}:{}),wrist:'Wrist',rack:'Rack'}
+const thumbs=$('#thumbnails')
+thumbs.innerHTML=thumbnailViews.map(id=>{
+ const label=allViews[id]
+ const caption=cardViews[id]?'':`<span>${label}</span>`
+ return `<button data-view="${id}" aria-label="${label} view" title="${label}"><img alt="" src="${images[id]}">${caption}</button>`
+}).join('')
 const pose=()=>auto?'auto':camera
 const send=fields=>{if(ready)viewer.contentWindow.postMessage({type:'aisle',...fields},'*')}
 const sync=()=>send({task:run.task,model:run.model,round:idx+1,play:playing,view:pose(),rate,bg:'transparent'})
@@ -271,11 +338,12 @@ function selectView(k,track=false){
  $('#viewName').textContent=track?'Auto':allViews[k]
  $('#lab').src=images[k]||images.bench
  pressed($('#rotate'),auto)
- const buttons=failed?[]:Object.keys(fullSession?allViews:cardViews)
+ const buttons=Object.keys(fullSession?allViews:cardViews).filter(id=>!failed||images[id])
  const state=id=>`data-view="${id}" class="${id===pose()?'active':''}" aria-pressed="${id===pose()}"`
  $('#cameras').innerHTML=buttons.map(id=>`<button ${state(id)}>${allViews[id]}</button>`).join('')
- $('#thumbnails').innerHTML=Object.keys(images).map(id=>`<button ${state(id)} aria-label="${allViews[id]} view" title="${allViews[id]}"><img alt="" src="${images[id]}"></button>`).join('')
+ for(const button of thumbs.children)pressed(button,button.dataset.view===pose())
  send({view:pose()})
+ if(run)updateLocation()
 }
 function playback(){
  $('#toggle').innerHTML=icon(playing?'pause':'play')
@@ -303,7 +371,8 @@ function useRun(task,model,position){
  stop()
  const available=runs.filter(r=>r.task===task)
  run=available.find(r=>r.model===model)||available.find(r=>r.model==='claude-sonnet-4-6')||available[0]
- idx=Math.max(0,Math.min(Math.trunc(position??(task===variants[2].id?5:0)),run.rounds.length-1))
+ const start=!taskPicker&&task==='color_matching_drift'?5:0
+ idx=Math.max(0,Math.min(Math.trunc(position??start),run.rounds.length-1))
  modelPicker(available,run.model)
  if(taskPicker)taskPicker(byId(task))
  else{
@@ -358,7 +427,7 @@ window.addEventListener('message',e=>{
    clearTimeout(loadingId)
    ready=true
    viewer.contentDocument?.addEventListener('keydown',keys)
-   if(!$('#cameras').children.length)selectView(camera)
+   selectView(camera,auto)
    sync()
    if(fullSession)send({details:true})
    if(tipPending)inspectTip()
@@ -387,6 +456,10 @@ window.addEventListener('message',e=>{
 })
 function updateLocation(){
  const url=new URL(location.href),p=url.searchParams
+ if(images.top){
+   if(camera==='bench')p.delete('camera')
+   else p.set('camera',camera)
+ }
  p.set('variant',run.task);p.set('model',run.model);p.set('round',idx+1)
  if(fullSession)p.set('replay','full')
  else{p.delete('replay');p.delete('review')}
@@ -482,7 +555,7 @@ $('#read-detail').onclick=()=>{
  $('#info').scrollTop=0
  $('#method').scrollTop=0
 }
-$('#context').onclick=e=>{e.preventDefault();methods()}
+$('#context')?.addEventListener('click',e=>{e.preventDefault();methods()})
 $('.dismiss').onclick=()=>$('#info').close()
 $('#info').onclick=e=>{if(e.target===$('#info'))$('#info').close()}
 $('#odwrap').onpointermove=e=>{
@@ -511,8 +584,14 @@ if(!taskPicker){
  $('#library input').value=params.get('q')||''
 }
 let fullSession=false
-selectView(camera)
-useRun(initial.id,params.get('model'),Number(params.get('round'))>0?+params.get('round')-1:undefined)
+// Home links specify only a round, and refer to the Hidden drift run.
+const requestedRound=Number(params.get('round'))
+const startIndex=Number.isInteger(requestedRound)&&requestedRound>0?requestedRound-1:undefined
+const defaultTask=taskPicker&&startIndex===undefined?'color_matching':'color_matching_drift'
+const initial=byId(params.get('variant')||params.get('task'))||byId(defaultTask)
+const startView=params.get('camera')
+selectView(images.top&&Object.hasOwn(allViews,startView)?startView:camera)
+useRun(initial.id,params.get('model'),startIndex)
 if(params.get('round')==='final'&&isPK()){tab='results';seek(run.rounds.length-1)}
 if((params.get('view')==='list'||params.has('q'))&&params.get('replay')!=='full'&&params.get('review')!=='waste'){
  if(taskPicker){

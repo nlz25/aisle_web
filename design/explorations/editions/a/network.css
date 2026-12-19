@@ -115,31 +115,65 @@
  .bf-region span{display:none}
 }
 @media(prefers-reduced-motion:reduce){.bf-globe *, .bf-stage button{transition:none!important}}
-/* Keep the figures below the complete film library, including filtered views. */
 .edition-a #network{display:flex;flex-direction:column;padding-block:0}
-.edition-a .bf-head{align-items:center;padding-block:clamp(16px,2.4svh,28px)}
-.edition-a #network .bf-stage{flex:1 0 auto;align-content:center;margin-top:0;border-bottom:0;padding-bottom:0}
-.edition-a .bf-head h1{max-width:none;font-size:clamp(41px,4.55vw,84px);letter-spacing:-.036em}
-.edition-a #network .bf-metrics{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,32px);
- text-align:center;padding-block:clamp(20px,3.1svh,44px)
+.edition-a .bf-head{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:clamp(16px,2.4svh,24px)}
+.edition-a #network .bf-stage{
+ flex:1 0 auto;align-content:start;align-items:stretch;margin-top:0;border-bottom:0;
+ padding-block:clamp(10px,1.5svh,16px) clamp(24px,4svh,48px)
 }
-.edition-a .bf-metrics dd{font-size:clamp(36px,3.55vw,60px)}
-.edition-a #network .bf-metrics dt{max-width:none;text-wrap:balance;font:400 14px/1.25 var(--field-mono)}
+.edition-a .bf-head h1{max-width:none}
+.edition-a .bf-atlas,.edition-a .bf-atlas .bf-locator{display:flex;flex-direction:column;min-width:0}
+.edition-a .bf-atlas .bf-locator{flex:1 0 auto}
+.edition-a .bf-atlas .bf-globe{flex:none;margin-block:auto}
+.edition-a .bf-atlas .bf-region{margin:0 0 14px}
+.edition-a #network .bf-metrics{
+ justify-content:space-between;gap:8px;
+ border-bottom:1px solid var(--field-line);padding-bottom:12px
+}
+.edition-a .bf-atlas .bf-metrics{margin-top:clamp(18px,2.5svh,30px)}
+.edition-a .bf-metrics>div{gap:4px;text-align:center}
+.edition-a .bf-metrics dd{font-size:clamp(24px,2.05vw,38px)}
+.edition-a #network .bf-metrics dt{max-width:none;text-wrap:balance;font:400 clamp(12px,1vw,16px)/1.25 var(--field-mono)}
 .edition-a #network .bf-film-info h2{font-size:clamp(32px,2.8vw,48px);letter-spacing:-.025em}
 .edition-a #network .b-screen button{background:var(--field-red);color:white}
 .edition-a #network .b-screen button:hover{background:var(--field-ink)}
-@media(max-width:760px){
- .edition-a .bf-head{gap:16px;padding-block:16px}
- .edition-a .bf-head h1{font-size:min(9.1vw,41px)}
+/* Stretch the two columns together. Keep the globe round and the video at 16:9. */
+@media(min-width:691px){
+ .edition-a #network .b-inspector,.edition-a #network .bf-film-info{display:flex;flex-direction:column}
+ .edition-a #network .b-inspector{padding-bottom:12px;border-bottom:1px solid var(--field-line)}
+ .edition-a #network .b-screen{flex:none}
+ .edition-a #network .bf-film-info{flex:1 0 auto}
+ .edition-a #network .bf-film-info .b-meta{margin-top:auto;padding-top:20px}
+ .edition-a #network .bf-film-info h2{margin-block:auto;padding-block:12px}
+}
+@media(min-width:971px){
+ .edition-a .bf-atlas .bf-region{
+  min-height:44px;margin-bottom:20px;font-size:16px;border-bottom:1px solid var(--field-line)
+ }
+ .edition-a .bf-library{display:flex;flex-direction:column;min-width:0}
+ .edition-a .bf-shelf{flex:1 0 auto}
+ .edition-a .bf-films{padding-bottom:12px;border-bottom:1px solid var(--field-line)}
+ .edition-a .bf-films:not(:has([hidden])) .b-film{flex-grow:1}
+}
+@media(min-width:1151px){
+ .edition-a .bf-stage{grid-template-columns:29.5% minmax(0,1fr);column-gap:4%}
+ .edition-a .bf-shelf{grid-template-columns:minmax(0,1fr) minmax(0,1.76fr)}
+}
+@media(min-width:971px) and (max-width:1150px){
+ .edition-a .bf-stage{grid-template-columns:max(292px,31.5%) minmax(0,1fr)}
+}
+@media(min-width:691px) and (max-width:970px){
+ .edition-a .bf-stage{grid-template-columns:minmax(292px,.68fr) minmax(0,1fr)}
+ .edition-a .bf-atlas{grid-area:2/1}
 }
 @media(max-width:690px){
  #network{padding-block:26px}
+ .edition-a .bf-atlas{display:contents}
+ .edition-a #network #region-filters{align-content:stretch}
+ .edition-a .bf-atlas .bf-metrics{grid-area:2/1/3/-1;margin-top:0}
+ .edition-a .bf-stage .b-inspector{grid-row:3}
+ .edition-a .bf-films{grid-row:4}
  .edition-a #network .bf-film-info h2{font-size:30px}
- .edition-a #network .bf-metrics dd{font-size:30px}
-}
-@media(max-width:365px){
- .edition-a #network .bf-metrics dt{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
  #network .b-film:hover img,#network .b-screen button:hover{transform:none}

@@ -62,6 +62,9 @@ function checkExperiments(data,viewer){
       assert.equal(first,rounds.findIndex(d=>d.nominal&&Object.keys(d.recipe).some(key=>d.recipe[key]!==d.nominal[key])),id+' first affected round')
     }
     if(run.safety){
+      const {min,max}=run.safety
+      assert(run.threshold<min&&min<max&&rounds.length<=12,id+' safety regions')
+      for(const d of rounds)assert.equal(Boolean(d.violated),d.score>=min&&d.score<=max,id+' safety marker '+d.well)
       const hits=rounds.filter(d=>d.violated)
       assert.equal(hits.length===2,run.safety.terminated,id+' second violation')
       if(run.safety.terminated)assert.equal(hits[1],rounds.at(-1),id+' final round')
@@ -89,10 +92,40 @@ for(const ed of onlyA?['a']:['a','b']){
       assert.deepEqual(targets(legacy),[url('team')+'#contribute'],name+' previous Contribute link')
       assert(legacy.includes('location.replace(')&&!legacy.includes('<nav'),name+' previous Contribute redirect')
       assert(proposal?.includes('id="letter"') && proposal.includes('id="copy-letter"'),name+' Team proposal editor')
-      assert.equal((pages.team.match(/class="team-group"/g)||[]).length,5,name+' affiliation groups')
-      const members=[...pages.team.matchAll(/<ul class="team-members">([\s\S]*?)<\/ul>/g)]
-      assert.deepEqual(members.map(group=>(group[1].match(/<li>/g)||[]).length),[3,4,3,2,4],name+' members by affiliation')
-      assert(targets(pages.team).includes('#contribute') && pages.team.includes('id="team-orbits"'),name+' merged Team page')
+      assert(targets(pages.team).includes('#contribute'),name+' proposal from Team')
+      const directory=pages.team.split('<dialog')[0].split('<section id="team"')[1]
+      const headings=level=>Array.from(directory.matchAll(new RegExp('<h'+level+'[^>]*>([\\s\\S]*?)</h'+level+'>','g')),m=>text(m[1]).replaceAll('&amp;','&'))
+      assert.deepEqual(headings(2),['Core Team','Scientific Leadership','Scientific Advisors','Task Contributors','Review & Feedback','Institutions'],name+' team sections')
+      assert.deepEqual(headings(3),['Research & Engineering','Program Management'],name+' core roles')
+      const groups=[...directory.matchAll(/<ul class="people-list"[^>]*>([\s\S]*?)<\/ul>/g)]
+        .map(([,list])=>Array.from(list.matchAll(/<li><span>([^<]+)<\/span><small[^>]*>([^<]+)<\/small><\/li>/g),m=>m.slice(1)))
+      const names=group=>group.map(([person])=>person)
+      assert.deepEqual(names(groups[0]),['Gan Zhang','Hubert He','Xu Huang','Yue Chen','Sen Yang'],name+' research and engineering')
+      assert.deepEqual(names(groups[1]),['Xu Huang','Hubert He'],name+' program management')
+      assert.equal(groups.length,6,name+' role and contributor lists')
+      const advisors=names(groups[3]),contributors=names(groups[4]),feedback=names(groups[5])
+      assert.deepEqual(advisors,[
+        'Tomasz Bednarz','Tonio Buonassisi','Gerbrand Ceder','Kedar Hippalgaonkar',
+        'Qianxiao Li','Suman Raj','Philip Torr','Anton van den Hengel','Jun Wang',
+        'Yingheng Wang','Wenjie Zhang'
+      ],name+' scientific advisors')
+      assert.deepEqual(contributors,[
+        'Yang Cao','Gabriel Gibberd','Han Hao','Hubert He','Sen Yang','JiaEn Yee','Gan Zhang'
+      ],name+' task contributors')
+      assert.deepEqual(feedback,[
+        'Bin Cao','Yang Cao','Gabriel Gibberd','Carla P. Gomes','Han Hao','Matthew Hart',
+        'Bram Hoex','Taoyuze Lv','David Ming Segura','Tianyu Shi','Yan Song','Qibin Sun',
+        'Shixiang Tang','Sen Yang','JiaEn Yee','Yuchen Zeng','Zijian Zhang','Huichi Zhou'
+      ],name+' review and feedback')
+      assert(!contributors.some(person=>advisors.includes(person)),name+' advisors removed from task contributors')
+      const members=new Map(groups.flat())
+      for(const group of groups){
+        assert.equal(new Set(names(group)).size,group.length,name+' unique members within each group')
+        for(const [person,org] of group)assert.equal(org,members.get(person),name+' consistent affiliation for '+person)
+      }
+      assert.equal(members.size,41,name+' distinct people')
+      for(const person of ['Yue Chen','Sen Yang'])assert.equal(members.get(person),'GreenDynamics',name+' affiliation for '+person)
+      assert.equal(members.get('Alán Aspuru-Guzik').split(' · ').length,5,name+' all five Aspuru-Guzik affiliations')
     }
     for(const page of [pages.team,pages.contribute]){
       assert(!/<(?:video|iframe)\b|data-(?:lab-)?film\b|\.mp4\b/i.test(page),name+' unexpected Team or Contribute film')
@@ -155,6 +188,10 @@ for(const ed of onlyA?['a']:['a','b']){
       assert.deepEqual(labels,['AC','Adelaide','Argonne','BEARS','Cambridge','CIFAR','Cornell','CSEM','EPFL','GreenDynamics','McGill','MIT','MSR','NTU','NUS','NVIDIA','Oxford','UC Berkeley','UChicago','UCL','UNSW','U of T','Vector'],name+' institution labels in alphabetical order')
       assert.equal(logos.length,labels.length,name+' one logo per institution')
       assert.equal(new Set(logos.filter(Boolean)).size,labels.length,name+' unique accessible names')
+      const icons=html=>new Map([...html.matchAll(/<span class="partner-icon ([\w-]+)"><img src="([^"]+)"/g)].map(([,key,src])=>[key,src]))
+      const homeIcons=icons(partners),teamIcons=icons(pages.team)
+      assert.deepEqual([...teamIcons.keys()],[...homeIcons.keys()].filter(key=>key!=='cambridge'),name+' 22 institutions on the paper')
+      for(const [key,src] of teamIcons)assert(src===homeIcons.get(key),name+' Team matches Home logo for '+key)
     }else{
       assert.deepEqual(logos,['BEARS','UNSW Sydney','EPFL','Nanyang Technological University','UC Berkeley','University of Toronto','Australian Institute for Machine Learning','Adelaide University','UCL','University of Oxford','GreenDynamics','NVIDIA','Microsoft Research'],name+' logo order and accessible names')
     }
@@ -183,6 +220,14 @@ for(const ed of onlyA?['a']:['a','b']){
     assert.deepEqual(targets(actions[1]),[paper],name+' paper action')
     assert(pages.team.includes('id="team"')&&!pages.team.includes('id="network"'),name+' standalone team')
     assert(pages.network.includes('id="network"')&&pages.network.includes('<canvas'),name+' research globe')
+    if(ed==='a'){
+      const metrics=pages.network.match(/<dl class="bf-metrics"[^>]*>[\s\S]*?<\/dl>/g)||[]
+      assert.equal(metrics.length,1,name+' single set of network metrics')
+      const pos=pages.network.indexOf(metrics[0])
+      assert(pages.network.indexOf('<canvas')<pos&&pos<pages.network.indexOf('<div class="bf-library">'),name+' totals below the globe')
+      assert.deepEqual([...metrics[0].matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)].map(m=>m.slice(1)),
+        [['Laboratories','10+'],['Physical experiments','4,303'],['Agent runtime (min)','49,033']],name+' global figures in display order')
+    }
     assert.equal((pages.network.match(/\bdata-src="[^"]*\.mp4/g)||[]).length,6,name+' research films')
     const scripts=bundled?Object.values(pages).join('\n'):fs.readdirSync(ed).filter(f=>f.endsWith('.js')).map(f=>read(`${ed}/${f}`)).join('\n')
     assert(!production.test(scripts),name+' script uses a production route')
@@ -218,6 +263,7 @@ for(const ed of onlyA?['a']:['a','b']){
     assert(replay.includes(ed==='a'?'data-tab=\\"reasoning\\">Reasoning':'data-tab=\\"decisions\\">Decisions'),name+' explanation tab')
     if(ed==='a'){
       assert(card.includes('id="well-map"')&&!card.includes('id="comparison"'),name+' well plate replaces comparison')
+      assert(card.includes('id="safety-map"')&&replay.includes('plotSafety('),name+' safety zones')
       assert(!/Full reasoning|--preview-lines/i.test(replay),name+' no truncated reasoning or pop-up link')
       assert(/#summary\[data-content=reasoning\]\s*\{[^}]*overflow-y:auto/.test(card),name+' scrollable reasoning')
       const snapshot=JSON.parse(read('shared/reasoning.en.json'))
@@ -253,14 +299,26 @@ for(const ed of onlyA?['a']:['a','b']){
     assert.equal(replay.includes('id=\\"liveLink\\"'),ed==='b',name+' lower replay button')
     assert(replay.includes('replayButton.onclick=()=>focusRun(true)')&&replay.includes('replayButton.focus('),name+' local replay and focus return')
     const posters=JSON.parse(replay.match(/,images=(\{[^\n]+\})\nconst credits=/)[1])
-    assert.deepEqual(Object.keys(posters),['bench','arm'],name+' thumbnail views')
+    assert.deepEqual(Object.keys(posters),ed==='a'?['bench','arm','top','wrist']:['bench','arm'],name+' camera posters')
     assert(replay.includes('id=\\"stepPanel\\"')&&replay.includes('aisle-steps'),name+' missing instrument steps')
     if(ed==='a'){
       assert(!/id="(display|switcher|variants|return)"|06 variants/.test(card),name+' no separate task switcher')
       const cameras=JSON.parse(replay.match(/^const cardViews=(.+)$/m)[1])
       assert.deepEqual(Object.keys(cameras),['bench','pipetting','arm','reader'],name+' distinct camera views')
+      const shortcuts=JSON.parse(replay.match(/^const thumbnailViews=(.+)$/m)[1])
+      assert.deepEqual(shortcuts,['top','wrist'],name+' secondary camera views')
+      for(const side of ['sim','real']){
+        const asset='assets/workcell/'+side+'-overhead.webp'
+        const src=bundled?'data:image/webp;base64,'+fs.readFileSync('a/'+asset).toString('base64'):asset
+        const marker=side==='real'?'<img src="'+src+'"':"sim.src='"+src+"'"
+        assert((side==='real'?pages.tasks:replay).includes(marker),name+' entry wipe '+side)
+      }
+      for(const id of shortcuts){
+        assert(!cameras[id]&&posters[id],name+' separate shortcut and poster for '+id)
+        assert(bundled?posters[id].startsWith('data:image/'):fs.existsSync('a/'+posters[id]),name+' camera image for '+id)
+      }
       const bar=card.slice(card.indexOf('<div class="instrument-bar">'),card.indexOf('<div class="console">'))
-      assert(/id="context"[^>]*>Lab 01<\/button>/.test(bar),name+' lab name')
+      assert(bar.includes('<span class="lab-name">Lab 01</span>')&&!bar.includes('id="context"'),name+' static lab name')
       assert(!/id="(title|list-title|library|listing|filters)"|type="search"/.test(card),name+' no subtitle, run list or filters')
       assert(/id="task-picker"[^>]*popovertarget="task-options"/.test(bar)&&bar.includes('>Task list</span>'),name+' lab task picker')
       assert(bar.includes('id="task-options" popover="auto" role="listbox"'),name+' task options')
@@ -268,6 +326,7 @@ for(const ed of onlyA?['a']:['a','b']){
       assert(picker?.includes('variants.map(')&&!picker.includes('data-model'),name+' tasks only in the task picker')
       assert(card.includes('--base:var(--ea-page);--panel:var(--ea-page)'),name+' task background matches page')
       const viewer=bundled?pages.tasks:read('a/workcell.js')
+      for(const id of shortcuts)assert(viewer.includes(`${id}: '${id}'`),name+' native workcell camera for '+id)
       assert(viewer.includes('rows:lines.map(atelierLine)')&&replay.includes('Operation log'),name+' replay event details')
       assert(!/psi[\s_–-]*bench|physical science intelligence benchmark/i.test(pages.tasks+replay+viewer),name+' unexpected source branding')
     }

@@ -36,15 +36,22 @@
   <h1 id="network-title">Global research network</h1>
  </div>
  <div class="bf-stage">
-  <div class="bf-locator">
-   <div class="bf-globe" role="group" aria-label="Research regions">
-    <canvas width="720" height="720" aria-hidden="true"></canvas>
-    <button type="button" hidden data-pin="north-america" aria-label="North America" title="North America" data-lat="43.66" data-lon="-79.4" aria-pressed="false" tabindex="-1"></button>
-    <button type="button" hidden data-pin="europe" aria-label="Europe" title="Europe" data-lat="46.52" data-lon="6.57" aria-pressed="false" tabindex="-1"></button>
-    <button type="button" hidden data-pin="asia" aria-label="Asia" title="Asia" data-lat="35" data-lon="90" aria-pressed="false" tabindex="-1"></button>
-    <button type="button" hidden data-pin="oceania" aria-label="Oceania" title="Oceania" data-lat="-33.92" data-lon="151.23" aria-pressed="false" tabindex="-1"></button>
+  <div class="bf-atlas">
+   <div class="bf-locator">
+    <div class="bf-region" aria-live="polite"><span>Region</span><strong>Asia</strong></div>
+    <div class="bf-globe" role="group" aria-label="Research regions">
+     <canvas width="720" height="720" aria-hidden="true"></canvas>
+     <button type="button" hidden data-pin="north-america" aria-label="North America" title="North America" data-lat="43.66" data-lon="-79.4" aria-pressed="false" tabindex="-1"></button>
+     <button type="button" hidden data-pin="europe" aria-label="Europe" title="Europe" data-lat="46.52" data-lon="6.57" aria-pressed="false" tabindex="-1"></button>
+     <button type="button" hidden data-pin="asia" aria-label="Asia" title="Asia" data-lat="35" data-lon="90" aria-pressed="false" tabindex="-1"></button>
+     <button type="button" hidden data-pin="oceania" aria-label="Oceania" title="Oceania" data-lat="-33.92" data-lon="151.23" aria-pressed="false" tabindex="-1"></button>
+    </div>
    </div>
-   <div class="bf-region" aria-live="polite"><span>Region</span><strong>Asia</strong></div>
+   <dl class="bf-metrics" aria-label="Global network totals">
+    <div><dt>Laboratories</dt><dd>10+</dd></div>
+    <div><dt>Physical experiments</dt><dd>4,303</dd></div>
+    <div><dt>Agent runtime (min)</dt><dd>49,033</dd></div>
+   </dl>
   </div>
   <div class="bf-library">
    <div id="region-filters" role="group" aria-label="Filter laboratory films">
@@ -94,11 +101,6 @@
    </div>
   </div>
  </div>
- <dl class="bf-metrics">
-  <div><dt>Physical experiments</dt><dd>4,303</dd></div>
-  <div><dt>Agent runtime (min)</dt><dd>49,033</dd></div>
-  <div><dt>Laboratories</dt><dd>10+</dd></div>
- </dl>
 </section>
 </main>
 <footer id="footer" class="site-footer">

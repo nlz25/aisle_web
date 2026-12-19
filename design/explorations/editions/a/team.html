@@ -9,11 +9,11 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand/aisle-ink.svg">
 <link rel="stylesheet" href="edition.css">
 <script defer src="edition.js"></script>
+<link rel="stylesheet" href="institutions.css">
 <link rel="stylesheet" href="field.css">
 <link rel="stylesheet" href="contribute.css">
 <link rel="stylesheet" href="team.css">
 <script defer src="team.js"></script>
-<script defer src="field.js"></script>
 <script defer src="contribute.js"></script>
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="type.css">
@@ -42,76 +42,157 @@
     <a class="ea-primary propose" href="#contribute" aria-haspopup="dialog" aria-controls="contribute">Propose an experiment
       <svg class="ea-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
     </a>
-    <svg id="team-orbits" viewBox="-218 -218 436 436" role="img" aria-label="Five institutions and sixteen contributors to AISLE"></svg>
   </div>
-  <ul class="team-directory" aria-label="Researchers by institution">
-    <li class="team-group" data-affiliation="1">
-      <button type="button" class="team-school" aria-pressed="false" aria-controls="team-orbits" aria-label="University of New South Wales">
-        <img src="assets/institutions/UNSW.webp" alt="" width="80" height="64">
-      </button>
-      <div>
-        <h2>University of New South Wales</h2>
-        <ul class="team-members">
-          <li>Tong Xie</li>
-          <li>Jessica Yajie Jiang</li>
-          <li>Hubert He</li>
+
+  <section class="core-team" aria-labelledby="core-title">
+    <div class="people-heading">
+      <h2 id="core-title">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 4a3.5 3.5 0 0 1 0 6.5m2 3c2.5.8 4 2.7 4 5.5v1"/></svg>
+        Core Team
+      </h2>
+    </div>
+    <div class="core-roles">
+      <div class="engineering">
+        <h3 id="engineering-title">Research &amp; Engineering</h3>
+        <ul class="people-list" role="list" aria-labelledby="engineering-title">
+          <li><span>Gan Zhang</span><small>GreenDynamics</small></li>
+          <li><span>Hubert He</span><small title="University of New South Wales">UNSW</small></li>
+          <li><span>Xu Huang</span><small title="University of California, Berkeley">UC Berkeley</small></li>
+          <li><span>Yue Chen</span><small>GreenDynamics</small></li>
+          <li><span>Sen Yang</span><small>GreenDynamics</small></li>
         </ul>
       </div>
-    </li>
-    <li class="team-group" data-affiliation="2">
-      <button type="button" class="team-school" aria-pressed="false" aria-controls="team-orbits" aria-label="École polytechnique fédérale de Lausanne (EPFL)">
-        <img src="assets/institutions/EPFL.webp" alt="" width="80" height="64">
-      </button>
       <div>
-        <h2>École polytechnique fédérale de Lausanne (EPFL)</h2>
-        <ul class="team-members">
-          <li>Philippe Schwaller</li>
-          <li>David Ming Segura</li>
-          <li>Gabriel Pescia</li>
-          <li>Matt Hart</li>
+        <h3 id="management-title">Program Management</h3>
+        <ul class="people-list" role="list" aria-labelledby="management-title">
+          <li><span>Xu Huang</span><small title="University of California, Berkeley">UC Berkeley</small></li>
+          <li><span>Hubert He</span><small title="University of New South Wales">UNSW</small></li>
         </ul>
       </div>
-    </li>
-    <li class="team-group" data-affiliation="3">
-      <button type="button" class="team-school" aria-pressed="false" aria-controls="team-orbits" aria-label="Berkeley Education Alliance for Research in Singapore (BEARS)">
-        <img src="assets/institutions/BEARS.webp" alt="" width="80" height="64">
-      </button>
-      <div>
-        <h2>Berkeley Education Alliance for Research in Singapore (BEARS)</h2>
-        <ul class="team-members">
-          <li>Zekun Ren</li>
-          <li>JiaEn Yee</li>
-          <li>Tian Yang</li>
-        </ul>
-      </div>
-    </li>
-    <li class="team-group" data-affiliation="4">
-      <button type="button" class="team-school" aria-pressed="false" aria-controls="team-orbits" aria-label="University of California, Berkeley">
-        <img src="assets/institutions/UCBerkeley.webp" alt="" width="80" height="64">
-      </button>
-      <div>
-        <h2>University of California, Berkeley</h2>
-        <ul class="team-members">
-          <li>Xu Huang</li>
-          <li>Gerbrand Ceder</li>
-        </ul>
-      </div>
-    </li>
-    <li class="team-group" data-affiliation="5">
-      <button type="button" class="team-school" aria-pressed="false" aria-controls="team-orbits" aria-label="University of Toronto">
-        <img src="assets/institutions/UofT.webp" alt="" width="80" height="64">
-      </button>
-      <div>
-        <h2>University of Toronto</h2>
-        <ul class="team-members">
-          <li>Alán Aspuru Guzik</li>
-          <li>Han Hao</li>
-          <li>Yang Bai</li>
-          <li>Zijian Zhang</li>
-        </ul>
-      </div>
-    </li>
-  </ul>
+    </div>
+  </section>
+
+  <!-- Layout preview. Leadership and task contributor assignments are provisional. -->
+  <section aria-labelledby="leadership-title">
+    <div class="people-heading">
+      <h2 id="leadership-title">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9ZM6 11v5.5Q12 21 18 16.5V11m4-2v7"/></svg>
+        Scientific Leadership
+      </h2>
+    </div>
+    <ul class="people-list" role="list">
+      <li><span>Alán Aspuru-Guzik</span><small title="University of Toronto · Vector Institute for Artificial Intelligence · NVIDIA · Acceleration Consortium, University of Toronto · Canadian Institute for Advanced Research">U of T · Vector · NVIDIA · AC · CIFAR</small></li>
+      <li><span>Varinia Bernales</span><small title="University of Toronto · Acceleration Consortium, University of Toronto">U of T · AC</small></li>
+      <li><span>Ian Foster</span><small title="University of Chicago · Argonne National Laboratory">UChicago · Argonne</small></li>
+      <li><span>Dong Gong</span><small title="University of New South Wales">UNSW</small></li>
+      <li><span>Jessica Yajie Jiang</span><small title="University of New South Wales">UNSW</small></li>
+      <li><span>Zekun Ren</span><small title="Berkeley Education Alliance for Research in Singapore">BEARS</small></li>
+      <li><span>Philippe Schwaller</span><small title="École polytechnique fédérale de Lausanne">EPFL</small></li>
+      <li><span>Tong Xie</span><small title="GreenDynamics · University of New South Wales">GreenDynamics · UNSW</small></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="advisors-title">
+    <div class="people-heading">
+      <h2 id="advisors-title">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg>
+        Scientific Advisors
+      </h2>
+    </div>
+    <ul class="people-list" role="list">
+      <li><span>Tomasz Bednarz</span><small>NVIDIA</small></li>
+      <li><span>Tonio Buonassisi</span><small title="Massachusetts Institute of Technology · Swiss Center for Electronics and Microtechnology">MIT · CSEM</small></li>
+      <li><span>Gerbrand Ceder</span><small title="University of California, Berkeley">UC Berkeley</small></li>
+      <li><span>Kedar Hippalgaonkar</span><small title="Nanyang Technological University">NTU</small></li>
+      <li><span>Qianxiao Li</span><small title="National University of Singapore">NUS</small></li>
+      <li><span>Suman Raj</span><small title="University of Chicago · Argonne National Laboratory">UChicago · Argonne</small></li>
+      <li><span>Philip Torr</span><small>University of Oxford</small></li>
+      <li><span>Anton van den Hengel</span><small title="Australian Institute for Machine Learning, Adelaide University">AIML, Adelaide University</small></li>
+      <li><span>Jun Wang</span><small>University College London</small></li>
+      <li><span>Yingheng Wang</span><small>Cornell University</small></li>
+      <li><span>Wenjie Zhang</span><small title="University of New South Wales">UNSW</small></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="contributors-title">
+    <div class="people-heading">
+      <h2 id="contributors-title">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L3.8 19a1.4 1.4 0 0 0 1.2 2h14a1.4 1.4 0 0 0 1.2-2L14 9V3M7 14h10"/></svg>
+        Task Contributors
+      </h2>
+    </div>
+    <ul class="people-list" role="list">
+      <li><span>Yang Cao</span><small>University of Toronto</small></li>
+      <li><span>Gabriel Gibberd</span><small title="École polytechnique fédérale de Lausanne">EPFL</small></li>
+      <li><span>Han Hao</span><small>University of Toronto</small></li>
+      <li><span>Hubert He</span><small title="University of New South Wales">UNSW</small></li>
+      <li><span>Sen Yang</span><small>GreenDynamics</small></li>
+      <li><span>JiaEn Yee</span><small title="Berkeley Education Alliance for Research in Singapore">BEARS</small></li>
+      <li><span>Gan Zhang</span><small>GreenDynamics</small></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="feedback-title">
+    <div class="people-heading">
+      <h2 id="feedback-title">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-4.8A3 3 0 0 1 3 15V7a3 3 0 0 1 3-3ZM7.5 9h9m-9 4h6"/></svg>
+        Review &amp; Feedback
+      </h2>
+    </div>
+    <ul class="people-list" role="list">
+      <li><span>Bin Cao</span><small>University College London</small></li>
+      <li><span>Yang Cao</span><small>University of Toronto</small></li>
+      <li><span>Gabriel Gibberd</span><small title="École polytechnique fédérale de Lausanne">EPFL</small></li>
+      <li><span>Carla P. Gomes</span><small>Cornell University</small></li>
+      <li><span>Han Hao</span><small>University of Toronto</small></li>
+      <li><span>Matthew Hart</span><small title="École polytechnique fédérale de Lausanne">EPFL</small></li>
+      <li><span>Bram Hoex</span><small title="University of New South Wales">UNSW</small></li>
+      <li><span>Taoyuze Lv</span><small>GreenDynamics</small></li>
+      <li><span>David Ming Segura</span><small title="École polytechnique fédérale de Lausanne">EPFL</small></li>
+      <li><span>Tianyu Shi</span><small>McGill University</small></li>
+      <li><span>Yan Song</span><small>University College London</small></li>
+      <li><span>Qibin Sun</span><small>GreenDynamics</small></li>
+      <li><span>Shixiang Tang</span><small>University of Oxford</small></li>
+      <li><span>Sen Yang</span><small>GreenDynamics</small></li>
+      <li><span>JiaEn Yee</span><small title="Berkeley Education Alliance for Research in Singapore">BEARS</small></li>
+      <li><span>Yuchen Zeng</span><small>Microsoft Research</small></li>
+      <li><span>Zijian Zhang</span><small title="University of Toronto · Vector Institute for Artificial Intelligence">U of T · Vector</small></li>
+      <li><span>Huichi Zhou</span><small>University College London</small></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="affiliations-title">
+    <div class="people-heading">
+      <h2 id="affiliations-title">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8 12 3l10 5v1H2zM5 12v6m4.7-6v6m4.6-6v6m4.7-6v6M2 21h20"/></svg>
+        Institutions
+      </h2>
+    </div>
+    <ul class="people-institutions" role="list">
+      <li title="Acceleration Consortium, University of Toronto"><span class="partner-icon ac"><img src="assets/institutions/AC.png" alt="Acceleration Consortium, University of Toronto" loading="lazy" draggable="false"></span><span aria-hidden="true">AC</span></li>
+      <li title="Australian Institute for Machine Learning, Adelaide University"><span class="partner-icon adelaide"><img src="assets/institutions/AdelaideUniversity.png" alt="Australian Institute for Machine Learning, Adelaide University" loading="lazy" draggable="false"></span><span aria-hidden="true">Adelaide</span></li>
+      <li title="Argonne National Laboratory"><span class="partner-icon argonne"><img src="assets/institutions/Argonne.png" alt="Argonne National Laboratory" loading="lazy" draggable="false"></span><span aria-hidden="true">Argonne</span></li>
+      <li title="Berkeley Education Alliance for Research in Singapore"><span class="partner-icon bears"><img src="assets/institutions/BEARS.png" alt="Berkeley Education Alliance for Research in Singapore" loading="lazy" draggable="false"></span><span aria-hidden="true">BEARS</span></li>
+      <li title="Canadian Institute for Advanced Research"><span class="partner-icon cifar"><img src="assets/institutions/CIFAR.png" alt="Canadian Institute for Advanced Research" loading="lazy" draggable="false"></span><span aria-hidden="true">CIFAR</span></li>
+      <li title="Cornell University"><span class="partner-icon cornell"><img src="assets/institutions/Cornell.png" alt="Cornell University" loading="lazy" draggable="false"></span><span aria-hidden="true">Cornell</span></li>
+      <li title="Swiss Center for Electronics and Microtechnology"><span class="partner-icon csem"><img src="assets/institutions/CSEM.png" alt="Swiss Center for Electronics and Microtechnology" loading="lazy" draggable="false"></span><span aria-hidden="true">CSEM</span></li>
+      <li title="École polytechnique fédérale de Lausanne"><span class="partner-icon epfl"><img src="assets/institutions/EPFL.png" alt="École polytechnique fédérale de Lausanne" loading="lazy" draggable="false"></span><span aria-hidden="true">EPFL</span></li>
+      <li title="GreenDynamics"><span class="partner-icon greendynamics"><img src="assets/institutions/GreenDynamics.png" alt="GreenDynamics" loading="lazy" draggable="false"></span><span aria-hidden="true">GreenDynamics</span></li>
+      <li title="McGill University"><span class="partner-icon mcgill"><img src="assets/institutions/McGill.png" alt="McGill University" loading="lazy" draggable="false"></span><span aria-hidden="true">McGill</span></li>
+      <li title="Massachusetts Institute of Technology"><span class="partner-icon mit"><img src="assets/institutions/MIT.png" alt="Massachusetts Institute of Technology" loading="lazy" draggable="false"></span><span aria-hidden="true">MIT</span></li>
+      <li title="Microsoft Research"><span class="partner-icon msr"><img src="assets/institutions/MicrosoftResearch.png" alt="Microsoft Research" loading="lazy" draggable="false"></span><span aria-hidden="true">MSR</span></li>
+      <li title="Nanyang Technological University"><span class="partner-icon ntu"><img src="assets/institutions/NTU.png" alt="Nanyang Technological University" loading="lazy" draggable="false"></span><span aria-hidden="true">NTU</span></li>
+      <li title="National University of Singapore"><span class="partner-icon nus"><img src="assets/institutions/NUS.png" alt="National University of Singapore" loading="lazy" draggable="false"></span><span aria-hidden="true">NUS</span></li>
+      <li title="NVIDIA"><span class="partner-icon nvidia"><img src="assets/institutions/NVIDIA.png" alt="NVIDIA" loading="lazy" draggable="false"></span><span aria-hidden="true">NVIDIA</span></li>
+      <li title="University of Oxford"><span class="partner-icon oxford"><img src="assets/institutions/Oxford.png" alt="University of Oxford" loading="lazy" draggable="false"></span><span aria-hidden="true">Oxford</span></li>
+      <li title="University of California, Berkeley"><span class="partner-icon berkeley"><img src="assets/institutions/UCBerkeley.png" alt="University of California, Berkeley" loading="lazy" draggable="false"></span><span aria-hidden="true">UC Berkeley</span></li>
+      <li title="University of Chicago"><span class="partner-icon uchicago"><img src="assets/institutions/UChicago.png" alt="University of Chicago" loading="lazy" draggable="false"></span><span aria-hidden="true">UChicago</span></li>
+      <li title="University College London"><span class="partner-icon ucl"><img src="assets/institutions/UCL.png" alt="University College London" loading="lazy" draggable="false"></span><span aria-hidden="true">UCL</span></li>
+      <li title="University of New South Wales"><span class="partner-icon unsw"><img src="assets/institutions/UNSW.png" alt="University of New South Wales" loading="lazy" draggable="false"></span><span aria-hidden="true">UNSW</span></li>
+      <li title="University of Toronto"><span class="partner-icon toronto"><img src="assets/institutions/UofT.png" alt="University of Toronto" loading="lazy" draggable="false"></span><span aria-hidden="true">U of T</span></li>
+      <li title="Vector Institute for Artificial Intelligence"><span class="partner-icon vector"><img src="assets/institutions/Vector.png" alt="Vector Institute for Artificial Intelligence" loading="lazy" draggable="false"></span><span aria-hidden="true">Vector</span></li>
+    </ul>
+  </section>
 </section>
 <dialog class="ea-ui" id="contribute" aria-labelledby="proposal-title">
   <div class="call-address">

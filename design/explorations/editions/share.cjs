@@ -6,6 +6,8 @@ const {createHash} = require('node:crypto')
 const path = require('node:path')
 
 const thumbnails = new Map()
+// The Home strip and the author directory use the same set of institution marks.
+const institutions = {}
 exports.thumbnail = file => {
   if (!thumbnails.has(file)) {
     const bounds = file.includes('/workcell/') ? '1120:820' : '450:196'
@@ -13,6 +15,11 @@ exports.thumbnail = file => {
       'scale='+bounds+':force_original_aspect_ratio=decrease:flags=lanczos',
       '-frames:v','1','-c:v','libwebp','-quality','86','-f','webp','pipe:1'])
     thumbnails.set(file,'data:image/webp;base64,'+bytes.toString('base64'))
+  }
+  if (file.includes('/institutions/')) {
+    const name = path.basename(file)
+    institutions[name] = thumbnails.get(file)
+    return 'institution:'+name
   }
   return thumbnails.get(file)
 }
@@ -66,7 +73,7 @@ function routeLinks() {
   })
 }
 
-function preview(pages,video) {
+function preview(pages,video,institutions) {
   let generation = 0
   let frame
   const status = document.getElementById('status')
@@ -82,6 +89,7 @@ function preview(pages,video) {
     document.title = html.match(/<title>(.*?)<\/title>/)[1]
     const query = params.toString().replaceAll('&','&amp;')
     html = html.replace('<html ',()=> '<html data-query="'+query+'" ')
+    html = html.replace(/src="institution:([\w.-]+)"/g,(_,file)=>'src="'+institutions[file]+'"')
     if (key === 'index') html = html.replace('embedded-intro.mp4','data:video/mp4;base64,'+video)
     const next = document.createElement('iframe')
     next.title = 'AISLE'
@@ -136,7 +144,7 @@ exports.write = (pages,input,encoded) => {
     '<style>body{margin:0;display:grid;place-items:center;height:100dvh;background:#faf8f2;color:#24221e}'+
     'iframe{width:100%;height:100%;border:0;position:fixed;inset:0}</style>'+
     '<body><div id="status" role="status">Loading AISLE…</div>'+
-    '<script>('+preview+')('+JSON.stringify(packed)+',"'+video.toString('base64')+'")</script></body></html>'
+    '<script>('+preview+')('+JSON.stringify(packed)+',"'+video.toString('base64')+'",'+JSON.stringify(institutions)+')</script></body></html>'
   const bytes = Buffer.byteLength(output)
   const name = 'AISLE-A-share.html'
   console.log(name,bytes)

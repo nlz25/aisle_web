@@ -25,6 +25,7 @@ const atelierViews = Object.freeze({
   pipetting: 'handler',
   pump: 'pump',
   arm: 'arm',
+  top: 'top',
   wrist: 'wrist',
   reader: 'reader',
   auto: null

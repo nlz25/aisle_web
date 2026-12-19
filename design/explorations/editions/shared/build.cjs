@@ -58,6 +58,8 @@ const heading='<h1 class="visually-hidden">Scientific tasks</h1>'
 const layout=icons+read('deck.html')+instrument+dialog
 // A has separate task and agent selectors in the workcell header.
 const layoutA=(icons+heading+instrument+dialog)
+ .replace('<div class="label">View <span id="viewName"></span></div>','<span class="visually-hidden" id="viewName" aria-live="polite"></span>')
+ .replace('<div id="odwrap">','<svg id="safety-map" viewBox="-90 -90 180 180" role="group" hidden></svg><div id="odwrap">')
  .replace(/<div class="panel">\s*<div id="comparison".*?\n<\/div>/,
    '<div class="panel wells"><div id="well-map" role="group" aria-label="96-well plate"></div></div>')
  .replace('Target ≤ 2','Target ≤ 1')
@@ -74,6 +76,7 @@ const css=atelier('style.css').split('\n').filter(s=>/^\*\{|^button,|^a,button|^
 const fonts=read('../../plates/frame.css').split('*{box-sizing')[0].split('\n').filter(s=>/family:(DM|Mono);/.test(s)).join('\n').replaceAll('../../../public/assets','assets')
 const mainCss=fonts+`\nmain#tasks{margin:0 auto;padding:0;max-width:none;width:100%;position:relative;isolation:isolate}\nbody.task-expanded {overflow:hidden}\nbody.task-expanded main#tasks{z-index:10000}`
 const images={bench:'assets/workcell/full.webp',arm:'assets/workcell/arm.webp'}
+const cameraShortcuts={top:'assets/workcell/top.png',wrist:'assets/workcell/wrist.png'}
 const cameras=edition=>({
  bench:'Bench',...(edition==='b'?{full:'Full lab'}:{}),
  pipetting:'Pipetting',arm:'Arm',reader:'Reader'
@@ -101,9 +104,10 @@ function workcell(edition,cardRuns){
  }
  return 'document.currentScript.viewerHTML='+json(html)+';\n'
 }
-const taskScript=(edition,cardRuns,markup,extraCSS='')=>`(()=>{\n'use strict'\nconst runs=JSON.parse(${json(JSON.stringify(cardRuns))}),images=${json(images)}
+const taskScript=(edition,cardRuns,markup,extraCSS='')=>`(()=>{\n'use strict'\nconst runs=JSON.parse(${json(JSON.stringify(cardRuns))}),images=${json(edition==='a'?{...images,...cameraShortcuts}:images)}
 const credits=${json(read('../../../../public/task-cards/replay/LICENSES.txt'))}
 const cardViews=${json(cameras(edition))}
+const thumbnailViews=${json(Object.keys(edition==='a'?cameraShortcuts:images))}
 const host=document.getElementById('tasks')
 if(document.body.classList.contains('edition-a'))host.classList.add('ivory')
 const root=host.attachShadow({mode:'open'})
@@ -114,6 +118,7 @@ ${read('replay.js')}
 ${edition==='a'?read('operation-log.js'):''}
 ${read('steps.js')}
 ${read('theatre.js')}
+${edition==='a'?read('arrival.js'):''}
 host.replaceChildren()
 host.removeAttribute('aria-busy')
 })()`

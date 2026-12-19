@@ -22,9 +22,23 @@ body.edition-a{
 .foot-meta{font-size:16px}
 .foot-meta small,.foot-meta .foot-mail{font-size:14px}
 
-/* Allow extra breathing room between the serifs at display sizes. */
-.edition-a .bf-head h1,.rs .rs-head h1{
+/* Keep the three section titles on the same baseline below the navigation. */
+.edition-a :is(#rankings,#network,#team){
+ --section-size:clamp(min(9.4vw,52px),min(6.46vw,10.1svh),102px);
+ padding-block-start:clamp(22px,3.8svh,58px)
+}
+@media(min-width:1100px) and (max-height:790px){
+ .edition-a :is(#rankings,#network,#team){
+  --section-size:58px;
+  padding-block-start:18px
+ }
+}
+.edition-a :is(#rankings,#network,#team) h1{
+ margin:0 0 0 -.035em;
+ font:400 var(--section-size)/1 var(--ea-roman);
  letter-spacing:-.032em;
+ color:var(--ea-black);
+ -webkit-font-smoothing:antialiased;
  text-wrap:balance
 }
 .ea-copy p,.bf-films .b-film span,.rs .rs-profile{letter-spacing:normal}
@@ -36,7 +50,7 @@ body.edition-a{
 }
 #cover .cover-action{font-size:clamp(16px,1.22vw,18px)}
 
-.edition-a #network .bf-metrics dt,#network .bf-film-info .b-meta,.bf-region{font-size:14px}
+#network .bf-film-info .b-meta,.bf-region{font-size:14px}
 .edition-a .bf-metrics dd,.rs .rs-table .rs-score{letter-spacing:-.018em}
 #network #region-filters button{font-size:16px}
 .bf-films .b-film small{font-size:13px}
@@ -60,7 +74,7 @@ body.edition-a{
 
 @media(max-width:800px){
  .ea-quick{font-size:15px}
- .edition-a #network .bf-metrics dt,.bf-region{font-size:13px}
+ .bf-region{font-size:13px}
 }
 @media(max-width:650px){
  .site-footer nav,.foot-meta{font-size:clamp(14px,3.8vw,16px)}
@@ -71,7 +85,6 @@ body.edition-a{
 @media(max-width:365px){
  .ea-quick,.site-footer nav{font-size:14px}
  .edition-a .foot-title{font-size:16px}
- .edition-a #network .bf-metrics dt{font-size:12px}
  #cover .cover-action{font-size:15px}
  #sample{font-size:13px}
 }
