@@ -140,7 +140,7 @@ exports.write = (pages,input,encoded) => {
   const output = '<!doctype html><html lang="en"><meta charset="utf-8">'+
     '<meta name="viewport" content="width=device-width,initial-scale=1">'+
     pages.index.match(/<title>.*?<\/title>/)[0]+pages.index.match(/<link rel="icon"[^>]*>/)[0]+
-    '<style>body{margin:0;display:grid;place-items:center;height:100dvh;background:#faf8f2;color:#24221e}'+
+    '<style>body{margin:0;display:grid;place-items:center;height:100dvh;background:#080b10;color:#eceae2}'+
     'iframe{width:100%;height:100%;border:0;position:fixed;inset:0}</style>'+
     '<body><div id="status" role="status">Loading AISLE…</div>'+
     '<script>('+preview+')('+JSON.stringify(packed)+',"'+video.toString('base64')+'",'+JSON.stringify(institutions)+')</script></body></html>'

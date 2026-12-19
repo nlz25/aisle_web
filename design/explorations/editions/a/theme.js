@@ -2,7 +2,6 @@
 (() => {
   'use strict'
   const root = document.documentElement
-  const media = matchMedia('(prefers-color-scheme: dark)')
   const key = 'aisle.edition-a.theme'
   const icon = document.querySelector('link[rel="icon"]')
   const ink = icon.getAttribute('href')
@@ -14,7 +13,7 @@
   function readPreference() {
     try { preference = choice(localStorage.getItem(key)) } catch {}
   }
-  const current = () => preference || (media.matches ? 'dark' : 'light')
+  const current = () => preference || 'dark'
   const button = document.createElement('button')
   button.type = 'button'
   button.className = 'ea-theme'
@@ -39,7 +38,6 @@
     try { localStorage.setItem(key, preference) } catch {}
     apply()
   }
-  media.addEventListener('change', () => { if (!preference) apply() })
   window.addEventListener('storage', e => {
     if (e.key !== key && e.key !== null) return
     preference = choice(e.newValue)
