@@ -109,7 +109,12 @@ const credits=${json(read('../../../../public/task-cards/replay/LICENSES.txt'))}
 const cardViews=${json(cameras(edition))}
 const thumbnailViews=${json(Object.keys(edition==='a'?cameraShortcuts:images))}
 const host=document.getElementById('tasks')
-if(document.body.classList.contains('edition-a'))host.classList.add('ivory')
+if(document.body.classList.contains('edition-a')){
+ host.classList.add('ivory')
+ const syncTheme=()=>host.classList.toggle('dark',document.documentElement.dataset.theme==='dark')
+ syncTheme()
+ window.addEventListener('aisle-themechange',syncTheme)
+}
 const root=host.attachShadow({mode:'open'})
 root.innerHTML=${json('<style>'+css+read('steps.css')+extraCSS+read('agent-menu.css')+'</style>'+markup)}
 ${read('agent-menu.js')}
@@ -125,11 +130,13 @@ host.removeAttribute('aria-busy')
 // All three navigation surfaces share the same ordered list of destinations.
 const outbound='<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg>'
 const footer=read('footer.html').trim().replaceAll('{{outbound}}',outbound)
-const invitation=read('invitation.html').trim().replace('{{outbound}}',outbound)
- .replace('{{slack}}',footer.match(/href="(https:\/\/join\.slack\.com\/[^"]+)"/)[1])
+const slack=footer.match(/href="(https:\/\/join\.slack\.com\/[^"]+)"/)[1]
+const invitation=read('invitation.html').trim().replace('{{outbound}}',outbound).replace('{{slack}}',slack)
+const proposal=read('proposal.html').trim().replace('{{slack}}',slack)
 for(const key of process.argv[2]==='a'?['a']:['a','b']){
- // A opens the proposal editor from Team. Keep contribute.html solely as an old-link redirect.
- const template=key==='a'?footer.replace(/^[ \t]*<a href="contribute\.html">Contribute<\/a>\n/m,''):footer
+ // A opens the editor in place. Keep contribute.html for old links.
+ const template=key==='a'?footer.replace('<a href="contribute.html">Contribute</a>',
+   '<button type="button" aria-haspopup="dialog" aria-controls="proposal">Contribute</button>'):footer
  for(const file of ['footer.css','cover.css'])fs.copyFileSync(file,'../'+key+'/'+file)
  for(const page of ['index','tasks','leaderboard','network','contribute','team']){
    if(key==='a' && page==='contribute')continue
@@ -141,7 +148,8 @@ for(const key of process.argv[2]==='a'?['a']:['a','b']){
    const links=markup.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1].trim()
    const source=page==='index' ? previous.replace(/<section id="contribute" class="invitation"[^>]*>[\s\S]*?<\/section>\s*/,'')
      .replace('</main>',()=>invitation.replace('{{wrap}}',key==='a'?'ea-wrap':'b-wrap')+'\n</main>') : previous
-   const html=source.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/,()=>markup)
+   const html=source.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>(?:\s*<dialog class="ea-ui" id="proposal"[^>]*>[\s\S]*?<\/dialog>)?/,
+       ()=>key==='a'?markup+'\n'+proposal:markup)
      .replace(/<header\b[^>]*>[\s\S]*?<\/header>/,header=>header.replace(
        /(<nav\b[^>]*>(?:<div class="b-wrap">)?\s*)<a href="index\.html"[\s\S]*?>Team<\/a>/g,
        (_,start)=>start+links))

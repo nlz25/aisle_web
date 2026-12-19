@@ -43,7 +43,7 @@ body.edition-a{
 }
 .ea-copy p,.bf-films .b-film span,.rs .rs-profile{letter-spacing:normal}
 .ea-copy p{font-size:max(17px,3.83cqi);line-height:1.4}
-.ea-copy p:first-of-type{color:var(--ea-black)}
+.ea-copy p:first-of-type{color:var(--ea-black);text-wrap:balance}
 .ea-copy p+p{margin-top:.66em}
 @container (min-width:450px){
  .ea-copy p+p{text-align:justify}

@@ -1,16 +1,12 @@
 /* Keep both role groups on a common grid with one column per person. */
 #team{--people-gap:clamp(28px,3vw,66px)}
-.team-intro,.people-heading,.people-heading h2{
+.people-heading,.people-heading h2{
  display:flex;align-items:center;gap:16px
 }
-.team-intro,.people-heading{justify-content:space-between;flex-wrap:wrap}
-#team .propose{
- font-size:clamp(17px,1.26vw,21px);gap:clamp(20px,2.2vw,40px);
- min-height:clamp(46px,5.6svh,54px);border-radius:12px
-}
 #team>section{margin-top:clamp(36px,3.35vw,70px)}
-#team .team-intro+section{margin-top:clamp(24px,2.6vw,52px)}
+#team h1+section{margin-top:clamp(24px,2.6vw,52px)}
 .people-heading{
+ justify-content:space-between;flex-wrap:wrap;
  border-bottom:1px solid var(--ea-rule);gap:4px 20px;
  min-height:44px;padding-bottom:10px;color:var(--ea-sub);
  font-size:clamp(16px,1.15vw,20px)
@@ -49,17 +45,7 @@
 .people-list small{
  color:var(--ea-sub);font-size:clamp(15px,1.13vw,21px);line-height:1.25;text-wrap:pretty
 }
-.people-institutions{
- --columns:11;display:flex;flex-wrap:wrap;justify-content:center;
- margin-top:clamp(25px,2.1vw,46px);row-gap:clamp(24px,2.2vw,52px)
-}
-.people-institutions li{
- display:grid;width:calc(100% / var(--columns));justify-items:center;gap:10px;align-content:start;
- font:400 clamp(14px,1.1vw,19px)/1.15 var(--ea-serif);color:#433e38
-}
-.people-institutions .partner-icon{width:clamp(68px,5.45vw,94px)}
 @media(max-width:1150px){
- .people-institutions{--columns:8}
  #team{--people-gap:22px}
  .people-list li>span{font-size:20px}
 }
@@ -68,14 +54,9 @@
  .core-roles{grid-template-columns:minmax(0,1fr)}
  .core-roles>div{grid-column:auto}
  .core-roles .people-list{grid-template-columns:repeat(3,minmax(0,1fr))}
- .people-institutions{--columns:6}
- #team .propose{gap:14px;font-size:16px}
 }
 @media(max-width:710px){
  .people-list{grid-template-columns:repeat(2,minmax(0,1fr))}
- .people-institutions{--columns:5}
- .team-intro{align-items:start;flex-direction:column}
- #team .propose{font-size:16px;gap:16px;min-height:44px;padding-inline:16px}
  .people-heading{min-height:38px;padding-bottom:8px}
  .people-heading h2{font-size:24px}
  .core-roles .people-list{grid-template-columns:minmax(0,1fr);row-gap:10px}
@@ -90,11 +71,4 @@
  .core-roles{margin-top:8px}
  .people-list li>span{font-size:clamp(18px,4.55vw,21px)}
  .people-list small,.people-heading{font-size:14px}
- .people-institutions{--columns:4}
- .people-institutions .partner-icon{width:clamp(50px,15vw,68px)}
- .people-institutions li{font-size:clamp(12px,3.05vw,14px)}
-}
-@media(max-width:370px){
- .people-institutions{--columns:3}
- .people-institutions li{font-size:14px}
 }

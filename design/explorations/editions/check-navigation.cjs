@@ -83,7 +83,7 @@ for(const ed of onlyA?['a']:['a','b']){
     const url=k=>bundled?'?page='+k:k+'.html'
     const name=bundled?file:ed
     const proposal=ed==='a'
-      ?pages.team.match(/<dialog\b[^>]*\bid="contribute"[^>]*>[\s\S]*?<\/dialog>/)?.[0]
+      ?pages.team.match(/<dialog\b[^>]*\bid="proposal"[^>]*>[\s\S]*?<\/dialog>/)?.[0]
       :pages.contribute.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0]
     checkContribution(proposal,name+' proposal')
     assert(targets(proposal).includes(url('tasks')),name+' proposal link to existing tasks')
@@ -91,8 +91,8 @@ for(const ed of onlyA?['a']:['a','b']){
       const legacy=pages.contribute
       assert.deepEqual(targets(legacy),[url('team')+'#contribute'],name+' previous Contribute link')
       assert(legacy.includes('location.replace(')&&!legacy.includes('<nav'),name+' previous Contribute redirect')
-      assert(proposal?.includes('id="letter"') && proposal.includes('id="copy-letter"'),name+' Team proposal editor')
-      assert(targets(pages.team).includes('#contribute'),name+' proposal from Team')
+      assert(proposal?.includes('id="letter"') && proposal.includes('id="copy-letter"'),name+' shared proposal editor')
+      assert(!pages.team.includes('Propose an experiment'),name+' retired Team call to action')
       const directory=pages.team.split('<dialog')[0].split('<section id="team"')[1]
       const headings=level=>Array.from(directory.matchAll(new RegExp('<h'+level+'[^>]*>([\\s\\S]*?)</h'+level+'>','g')),m=>text(m[1]).replaceAll('&amp;','&'))
       assert.deepEqual(headings(2),['Core Team','Scientific Leadership','Scientific Advisors','Task Contributors','Review & Feedback','Institutions'],name+' team sections')
@@ -133,6 +133,12 @@ for(const ed of onlyA?['a']:['a','b']){
     }
     for(const key of routes){
       const html=pages[key], context=`${name} / ${key}`
+      if(ed==='a'){
+        const head=html.split('</head>')[0]
+        const setup=head.indexOf(bundled?'aisle.edition-a.theme':'<script src="theme.js"></script>')
+        assert(setup>=0 && setup<head.indexOf(bundled?'<style>':'href="edition.css"'),context+' theme before styles')
+        if(bundled)assert(!head.includes('assets/brand/aisle-night.svg'),context+' embedded dark logo')
+      }
       assert(!production.test(html), context+' uses a production route')
       const links=targets(html)
       const footers=[...html.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/g)]
@@ -145,6 +151,16 @@ for(const ed of onlyA?['a']:['a','b']){
       assert.equal((footer.match(/aria-current="page"/g)||[]).length,1,context+' footer selection')
       assert(footer.includes(`href="${url(key)}" aria-current="page"`),context+' footer current route')
       const header=html.match(/<header\b[\s\S]*?<\/header>/)[0]
+      if(ed==='a'){
+        assert.equal((html.match(/<dialog\b[^>]*\bid="proposal"/g)||[]).length,1,context+' one proposal dialog')
+        assert(html.includes(proposal),context+' shared editor content')
+        assert(html.includes(bundled?'dialog.showModal()':'src="contribute.js"'),context+' proposal actions')
+        assert(html.includes(bundled?'#proposal::backdrop':'href="contribute.css"'),context+' proposal styles')
+        for(const block of [header,footer]){
+          const nav=block.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)[0]
+          assert.equal((nav.match(/<button[^>]*aria-haspopup="dialog" aria-controls="proposal">Contribute<\/button>/g)||[]).length,1,context+' Contribute control')
+        }
+      }
       assert(!/arxiv\.org|\bpaper\b/i.test(header),context+' unexpected header Paper action')
       // A moves its desktop links into the mobile menu. B renders a second set.
       const menus=header.split(/(?=<nav\b[^>]*\bid="b-menu")/)
@@ -190,6 +206,10 @@ for(const ed of onlyA?['a']:['a','b']){
       assert.equal(new Set(logos.filter(Boolean)).size,labels.length,name+' unique accessible names')
       const icons=html=>new Map([...html.matchAll(/<span class="partner-icon ([\w-]+)"><img src="([^"]+)"/g)].map(([,key,src])=>[key,src]))
       const homeIcons=icons(partners),teamIcons=icons(pages.team)
+      const teamStrip=pages.team.match(/<section id="institutions"[^>]*>[\s\S]*?<\/section>/)?.[0]
+      const stripLayout=section=>section.replace(/<ul\b[^>]*>[\s\S]*?<\/ul>/,'<ul></ul>').replaceAll('affiliations-title','af-inst-title')
+      assert(teamStrip && stripLayout(teamStrip)===stripLayout(partners),name+' Team uses the Home institution strip')
+      assert(pages.team.includes(bundled?'track.animate(':'src="partners.js"'),name+' Team institution scrolling')
       assert.deepEqual([...teamIcons.keys()],[...homeIcons.keys()].filter(key=>key!=='cambridge'),name+' 22 institutions on the paper')
       for(const [key,src] of teamIcons)assert(src===homeIcons.get(key),name+' Team matches Home logo for '+key)
     }else{
@@ -207,6 +227,7 @@ for(const ed of onlyA?['a']:['a','b']){
       assert(!/<br\b/i.test(headline),name+' unbroken Home title')
       assert(cover.includes('aria-label="AI Scientists\' Last Exam"'),name+' straight apostrophe in accessible title')
       assert(cover.includes('id="plate"')&&cover.includes('E7, F4 and G10'),name+' plate projections')
+      assert(pages.index.includes(bundled?'--plate-mesh:url(#mesh)':'href="sky.css"'),name+' dark cover palette')
     }
     const initials=[...headline.matchAll(/<(\w+)\b[^>]*class="[^"]*\baisle-initial\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)]
     assert.equal(initials.map(m=>text(m[2])).join(''),'AISLE',name+' highlighted initials')
@@ -307,6 +328,16 @@ for(const ed of onlyA?['a']:['a','b']){
       assert.deepEqual(Object.keys(cameras),['bench','pipetting','arm','reader'],name+' distinct camera views')
       const shortcuts=JSON.parse(replay.match(/^const thumbnailViews=(.+)$/m)[1])
       assert.deepEqual(shortcuts,['top','wrist'],name+' secondary camera views')
+      // The three renders share the page's background. Screenshots flatten
+      // the alpha channel and leave a light rectangle in the dark palette.
+      if(!bundled){
+        const sim=fs.readFileSync('a/assets/workcell/sim-overhead.webp')
+        assert(sim.includes(Buffer.from('ALPH')),name+' transparent overhead render')
+        for(const view of shortcuts){
+          const png=fs.readFileSync('a/'+posters[view])
+          assert.equal(png[25],6,name+' RGBA PNG for '+view)
+        }
+      }
       for(const side of ['sim','real']){
         const asset='assets/workcell/'+side+'-overhead.webp'
         const src=bundled?'data:image/webp;base64,'+fs.readFileSync('a/'+asset).toString('base64'):asset

@@ -9,7 +9,13 @@
  --field-line:var(--b-line);--field-red:var(--b-red);--field-sans:var(--b-sans);
  --field-display:var(--b-display);--field-mono:var(--b-mono);--field-serif:var(--b-serif);
 }
+html[data-theme="dark"] .edition-a #network{
+ --field-pin:var(--ea-signal);--field-halo:#301d12bd;
+ --field-screen:var(--field-bg);--field-play:var(--field-bg)
+}
 #network{
+ --field-pin:var(--field-red);--field-halo:#b739131e;
+ --field-screen:#161615;--field-play:white;
  min-height:calc(100svh - var(--site-header));padding-block:clamp(34px,4.6svh,70px);
  color:var(--field-ink);font:400 16px/1.4 var(--field-sans);
 }
@@ -21,8 +27,8 @@
 #network p.field-index{margin-bottom:16px;color:var(--field-muted);font:400 13px/1.5 var(--field-mono)}
 #network #region-filters{display:flex;flex-wrap:wrap}
 #network .b-inspector{min-width:0}
-#network .b-screen{position:relative;aspect-ratio:16/9;background:#161615;isolation:isolate;overflow:hidden}
-#network .b-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#161615}
+#network .b-screen{position:relative;aspect-ratio:16/9;background:var(--field-screen);isolation:isolate;overflow:hidden}
+#network .b-screen video{display:block;width:100%;height:100%;object-fit:contain;background:var(--field-screen)}
 #network .b-screen button{position:absolute;inset:0;margin:auto;display:grid;place-items:center;border-radius:50%;width:clamp(48px,5vw,60px);height:clamp(48px,5vw,60px);background:var(--field-bg);transition:transform .2s,color .2s}
 #network .b-screen button svg{width:20px;height:20px}
 #network .b-screen button:hover{transform:scale(1.04);color:var(--field-red)}
@@ -43,10 +49,10 @@
 .bf-globe canvas:active{cursor:grabbing}
 #network .bf-globe button{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%}
 .bf-globe button:before{display:block;content:"";width:8px;height:8px;border-radius:50%;background:var(--field-ink);box-shadow:0 0 0 2px var(--field-bg),0 0 0 3px var(--field-ink)}
-.bf-globe button:is(.b-showing,:hover):before{width:11px;height:11px;background:var(--field-red);box-shadow:0 0 0 2px var(--field-bg),0 0 0 3px var(--field-red),0 0 0 10px #b739131e,0 0 0 11px var(--field-red)}
+.bf-globe button:is(.b-showing,:hover):before{width:11px;height:11px;background:var(--field-pin);box-shadow:0 0 0 2px var(--field-bg),0 0 0 3px var(--field-pin),0 0 0 10px var(--field-halo),0 0 0 11px var(--field-pin)}
 .bf-region{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:14px;font:400 13px var(--field-mono)}
 .bf-region span{color:var(--field-muted)}
-.bf-region strong{font:inherit;color:var(--field-red)}
+.bf-region strong{font:inherit;color:var(--field-pin)}
 .bf-region strong:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;vertical-align:2px}
 #network #region-filters{border-bottom:1px solid var(--field-line);gap:0 clamp(14px,2.4vw,36px);margin-bottom:26px}
 #network #region-filters button{border-radius:0;border-bottom:2px solid transparent;padding:0;min-height:44px;font-size:15px;background:transparent;color:var(--field-muted);margin-bottom:-1px}
@@ -135,7 +141,7 @@
 .edition-a .bf-metrics dd{font-size:clamp(24px,2.05vw,38px)}
 .edition-a #network .bf-metrics dt{max-width:none;text-wrap:balance;font:400 clamp(12px,1vw,16px)/1.25 var(--field-mono)}
 .edition-a #network .bf-film-info h2{font-size:clamp(32px,2.8vw,48px);letter-spacing:-.025em}
-.edition-a #network .b-screen button{background:var(--field-red);color:white}
+.edition-a #network .b-screen button{background:var(--field-red);color:var(--field-play)}
 .edition-a #network .b-screen button:hover{background:var(--field-ink)}
 /* Stretch the two columns together. Keep the globe round and the video at 16:9. */
 @media(min-width:691px){

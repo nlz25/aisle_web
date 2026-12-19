@@ -11,13 +11,14 @@
 .site-footer{color:var(--ink);font:500 15px/1.35 var(--sans);padding-bottom:env(safe-area-inset-bottom)}
 main#tasks+.site-footer{margin-top:clamp(12px,1.1vw,18px)}
 .site-footer *{box-sizing:border-box}
-.site-footer a{
+.site-footer nav button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.site-footer :is(a,button){
  display:inline-flex;align-items:center;justify-content:center;gap:5px;
  min-height:44px;min-width:44px;white-space:nowrap;position:relative;
  color:inherit;text-decoration:none;transition:color .18s;touch-action:manipulation
 }
-.site-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.site-footer a:active{opacity:.65}
+.site-footer :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site-footer :is(a,button):active{opacity:.65}
 .foot-main,.foot-meta,.site-footer nav,.foot-resources{display:flex;align-items:center}
 .foot-main{justify-content:space-between;gap:12px 24px;padding-block:13px}
 .edition-a .foot-main{border-top:1px solid var(--ink)}
@@ -35,7 +36,7 @@ main#tasks+.site-footer{margin-top:clamp(12px,1.1vw,18px)}
 .foot-title{font:italic 400 22px/1.1 "Times New Roman",Times,serif}
 .edition-b .foot-title{font-size:20px}
 .site-footer nav{gap:clamp(20px,2.5vw,44px)}
-.site-footer nav a::after{
+.site-footer nav :is(a,button)::after{
  content:"";position:absolute;inset:auto 0 6px;height:1px;background:currentColor;
  transform:scaleX(0);transform-origin:left;transition:transform .18s
 }
@@ -56,8 +57,8 @@ main#tasks+.site-footer{margin-top:clamp(12px,1.1vw,18px)}
 .site-footer .foot-mail{padding-left:clamp(18px,2.2vw,36px)}
 .foot-mail::before{content:"";position:absolute;left:0;height:16px;width:1px;background:var(--line)}
 @media(hover:hover){
- .site-footer a:hover{color:var(--accent)}
- .site-footer nav a:not([aria-current]):hover::after{transform:scaleX(1)}
+ .site-footer :is(a,button):hover{color:var(--accent)}
+ .site-footer nav :is(a,button):not([aria-current]):hover::after{transform:scaleX(1)}
  .foot-resources a:hover svg{transform:translate(1px,-1px)}
  .foot-mail:hover{text-decoration:underline;text-underline-offset:4px}
 }
@@ -89,8 +90,8 @@ main#tasks+.site-footer{margin-top:clamp(12px,1.1vw,18px)}
 }
 @media(max-width:530px){
  .site-footer nav{display:grid;grid-template-columns:repeat(3,max-content);font-size:clamp(12px,3.6vw,15px)}
- .site-footer nav a{justify-self:start;justify-content:flex-start}
- .site-footer nav a:nth-child(3n){justify-self:end;justify-content:flex-end}
+ .site-footer nav :is(a,button){justify-self:start;justify-content:flex-start}
+ .site-footer nav :is(a,button):nth-child(3n){justify-self:end;justify-content:flex-end}
 }
 @media(max-width:365px){
  .foot-title{padding-left:9px;margin-left:3px}
@@ -98,6 +99,6 @@ main#tasks+.site-footer{margin-top:clamp(12px,1.1vw,18px)}
  .edition-b .foot-title{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){
- .site-footer a,.site-footer nav a::after,.foot-resources svg{transition:none}
+ .site-footer :is(a,button),.site-footer nav :is(a,button)::after,.foot-resources svg{transition:none}
  .foot-resources a:hover svg{transform:none}
 }

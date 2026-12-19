@@ -62,10 +62,7 @@ function routeLinks() {
     const href = e.target.closest('a')?.getAttribute('href')
     if (href?.startsWith('?page=')) {
       e.preventDefault()
-      parent.postMessage({aislePage:href.slice(1)},'*')
-    } else if (href === '#contribute') {
-      e.preventDefault()
-      document.getElementById('contribute').showModal()
+      parent.postMessage({aislePage:href.slice(1),aisleTheme:document.documentElement.dataset.theme},'*')
     } else if (href?.startsWith('#') && e.target.closest('.ea-skip')) {
       e.preventDefault()
       document.getElementById(href.slice(1))?.focus()
@@ -77,7 +74,7 @@ function preview(pages,video,institutions) {
   let generation = 0
   let frame
   const status = document.getElementById('status')
-  async function render(target) {
+  async function render(target,theme) {
     const current = ++generation
     const params = new URLSearchParams(target)
     const name = params.get('page')
@@ -88,7 +85,9 @@ function preview(pages,video,institutions) {
     if (current !== generation) return
     document.title = html.match(/<title>(.*?)<\/title>/)[1]
     const query = params.toString().replaceAll('&','&amp;')
-    html = html.replace('<html ',()=> '<html data-query="'+query+'" ')
+    // A sandboxed share may have no access to storage between page frames.
+    const palette = theme === 'dark' || theme === 'light' ? 'data-theme="'+theme+'" ' : ''
+    html = html.replace('<html ',()=> '<html '+palette+'data-query="'+query+'" ')
     html = html.replace(/src="institution:([\w.-]+)"/g,(_,file)=>'src="'+institutions[file]+'"')
     if (key === 'index') html = html.replace('embedded-intro.mp4','data:video/mp4;base64,'+video)
     const next = document.createElement('iframe')
@@ -97,8 +96,8 @@ function preview(pages,video,institutions) {
     ;(frame || status).replaceWith(next)
     frame = next
   }
-  function show(target) {
-    render(target).catch(error=>{
+  function show(target,theme) {
+    render(target,theme).catch(error=>{
       console.error(error)
       status.textContent = 'This preview needs a browser with gzip support. Please update your browser and reload.'
       if (frame) frame.replaceWith(status)
@@ -108,7 +107,7 @@ function preview(pages,video,institutions) {
     if (!frame || event.source !== frame.contentWindow) return
     const target = event.data?.aislePage
     if (typeof target !== 'string' || !/^page=(index|tasks|leaderboard|network|team)(&round=\d+)?$/.test(target)) return
-    show(target)
+    show(target,event.data.aisleTheme)
   })
   show(location.hash.slice(1))
 }
@@ -132,7 +131,7 @@ function encodeVideo(input) {
 exports.write = (pages,input,encoded) => {
   const packed = {}
   for (const [key,page] of Object.entries(pages)) {
-    if (key==='contribute') continue // A uses the dialog on Team.
+    if (key==='contribute') continue // The proposal dialog lives on every page.
     const html = page.replace('</body>',()=>'<script>('+routeLinks+')()</script></body>')
     for (const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/gi)) new (require('node:vm').Script)(script)
     packed[key] = gzipSync(html,{level:9}).toString('base64')

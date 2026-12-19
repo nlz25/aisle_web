@@ -35,18 +35,18 @@
     if(e.key==='Escape'&&links.classList.contains('open')){setMenu(false);toggle.focus()}
   })
   matchMedia('(min-width:801px)').addEventListener('change',()=>setMenu(false))
-  const email = find('.ea-email a')
-  const copy = find('[data-copy]')
-  if (copy) {
+  for (const group of all('.ea-email')) {
+    const email = group.querySelector('a')
+    const copy = group.querySelector('[data-copy]')
+    const status = group.querySelector('[role=status]')
+    if (!copy) continue
     let timer
     email.addEventListener('click', () => {
-      const status = find('.ea-email [role=status]')
       status.textContent = 'No email app? Use the copy icon.'
       clearTimeout(timer)
       timer = setTimeout(() => { status.textContent = '' }, 4200)
     })
     copy.addEventListener('click', async () => {
-      const status = find('.ea-email [role=status]')
       try {
         await navigator.clipboard.writeText(email.textContent)
         status.textContent = 'Copied'

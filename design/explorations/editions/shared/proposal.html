@@ -1,0 +1,25 @@
+<dialog class="ea-ui" id="proposal" aria-labelledby="proposal-title">
+  <div class="call-address">
+    <h2 id="proposal-title">Want to contribute a task?</h2>
+    <button type="button" id="close-proposal" aria-label="Close proposal" autofocus>
+      <svg class="ea-icon" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M3 3l14 14m0-14L3 17"/></svg>
+    </button>
+  </div>
+  <p class="call-intro">Join our Slack and message <strong>Xu Huang</strong> with your background and a rough idea. We'll help you shape it and guide you through the next steps.</p>
+  <div class="call-actions">
+    <a href="{{slack}}" class="ea-primary" target="_blank" rel="noopener noreferrer">Join Slack <svg class="ea-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="tasks.html">Explore existing tasks <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="call-editor">
+    <div class="call-greeting">
+      <p>Hi Xu,</p>
+      <button type="button" id="sample" aria-pressed="false" aria-controls="letter">See example</button>
+    </div>
+    <textarea id="letter" autocomplete="off" rows="5" aria-label="Experiment proposal" placeholder="What experiment would you ask an AI scientist to run?"></textarea>
+  </div>
+  <div class="call-tools">
+    <div class="ea-email"><a href="mailto:aisle.science@gmail.com">aisle.science@gmail.com</a><button type="button" data-copy aria-label="Copy email address" title="Copy email address"><svg class="ea-icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M15 5V3H3v13h2"/></svg></button><span role="status"></span></div>
+    <button id="copy-letter" type="button"><svg class="ea-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M15 5V3H3v13h2"/></svg>Copy message</button>
+  </div>
+  <p id="draft-guidance" role="status"></p>
+</dialog>

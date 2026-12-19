@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="960" viewBox="90 60 1070 870" fill="none" role="img" aria-labelledby="title">
+  <title id="title">AISLE orbital mark</title>
+  <style>
+    .orbit{transform-origin:634px 500px;animation:turn 32s linear infinite}
+    @keyframes turn{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.orbit{animation:none}}
+  </style>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="634" cy="500" r="390" stroke="#909090" stroke-width="13"/>
+    <circle cx="634" cy="500" r="300" stroke="#606060" stroke-width="11"/>
+    <g stroke="#ffffff" stroke-width="32">
+      <path d="M687 516C634 438 616 273 738 161"/>
+      <path d="M687 516C695 383 737 283 838 229"/>
+      <path d="M687 516C832 551 932 499 915 346"/>
+      <path d="M687 516C706 645 811 739 918 714"/>
+      <path d="M687 516C612 586 526 716 574 840"/>
+      <path d="M687 516C609 616 443 644 372 712"/>
+      <path d="M687 516C530 573 376 492 306 382"/>
+      <path d="M687 516C612 452 516 393 506 287"/>
+    </g>
+    <path d="M122 300L687 516L1138 87" stroke="#ffffff" stroke-width="15"/>
+    <g class="orbit">
+      <g id="arc">
+        <path d="M620.39 110.24 A390 390 0 0 1 980 320" stroke="#ffffff" stroke-width="20"/>
+        <circle cx="980" cy="320" r="31" fill="#ffffff"/>
+      </g>
+      <use href="#arc" transform="rotate(180 634 500)"/>
+    </g>
+  </g>
+</svg>

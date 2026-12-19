@@ -43,7 +43,7 @@
       ["wet", "multimodal", "pka", "spectrum"].includes(key);
     return unsupported ? "Multimodal not supported" : "In progress";
   };
-  const logo = model => `<img alt="" width="32" height="32" src="assets/logos/${model.logo}.webp">`;
+  const logo = model => `<img alt="" width="32" height="32" data-logo="${model.logo}" src="assets/logos/${model.logo}.webp">`;
   const arrow = `<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
 
   const scoreText = (model,key) => model.scores[key] == null

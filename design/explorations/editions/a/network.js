@@ -82,6 +82,8 @@
   for (let lat=-80; lat<=80; lat+=20) grid.push(Array.from({length:181},(_,n)=>point(n*2-180,lat)))
   const xyz=pins.map(pin=>point(+pin.dataset.lon,+pin.dataset.lat))
   let lon=0,lat=0, frame=0, active=''
+  // Repaint at the current orientation without reselecting a film.
+  window.addEventListener('aisle-themechange', paint)
   function paint(){
     const s=Math.sin(lon*radians), c=Math.cos(lon*radians)
     const a=Math.sin(lat*radians), b=Math.cos(lat*radians)
@@ -91,12 +93,13 @@
     }
     if(!ctx)return
     ctx.clearRect(0,0,720,720)
+    const dark=document.documentElement.dataset.theme==='dark' && document.body.classList.contains('edition-a')
     const wash=ctx.createRadialGradient(262,180,36,328,302,395)
-    wash.addColorStop(0,'#fdfbf6')
-    wash.addColorStop(.73,'#efeee7')
-    wash.addColorStop(1,'#cec9bf')
+    wash.addColorStop(0,dark?'#263b4a':'#fdfbf6')
+    wash.addColorStop(.73,dark?'#101d2a':'#efeee7')
+    wash.addColorStop(1,dark?'#080c12':'#cec9bf')
     ctx.fillStyle=wash
-    ctx.strokeStyle='#534738'
+    ctx.strokeStyle=dark?'#7898ac':'#534738'
     ctx.lineWidth=1.3
     ctx.beginPath();ctx.arc(360,360,315,0,2*Math.PI);ctx.fill();ctx.stroke()
     ctx.beginPath()
@@ -105,7 +108,7 @@
       ctx.moveTo(360+331*u,360+331*v)
       ctx.lineTo(360+r*u,360+r*v)
     }
-    ctx.strokeStyle='#8c867a';ctx.stroke()
+    ctx.strokeStyle=dark?'#688092':'#8c867a';ctx.stroke()
     ctx.beginPath()
     for(const curve of grid){
       let on=false
@@ -116,7 +119,7 @@
       }
     }
     ctx.lineWidth=1
-    ctx.strokeStyle='#6459435e'
+    ctx.strokeStyle=dark?'#95bfd24f':'#6459435e'
     ctx.stroke()
     ctx.beginPath()
     for(const p of land){
@@ -125,7 +128,14 @@
       const r=2.54*Math.sqrt(z)
       ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,2*Math.PI)
     }
-    ctx.fillStyle='#393631';ctx.fill()
+    if(dark){
+      const dots=ctx.createLinearGradient(165,100,520,640)
+      dots.addColorStop(0,'#f5f3e9')
+      dots.addColorStop(.6,'#b3ccdb')
+      dots.addColorStop(1,'#7495ad')
+      ctx.fillStyle=dots
+    }else ctx.fillStyle='#393631'
+    ctx.fill()
     for(const [i,pin] of pins.entries()){
       const [x,y,z]=project(xyz[i])
       pin.hidden=z<.08

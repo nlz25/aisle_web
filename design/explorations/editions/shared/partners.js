@@ -16,7 +16,7 @@
    if (reduced.matches) {
      motion?.cancel()
      motion = drag = null
-     track.querySelector('[aria-hidden]')?.remove()
+     track.querySelector(':scope > ul[aria-hidden="true"]')?.remove()
      viewport.classList.remove('is-rolling')
      return
    }

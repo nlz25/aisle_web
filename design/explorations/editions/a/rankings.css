@@ -10,6 +10,11 @@
  text-align:left;min-width:0;-webkit-font-smoothing:antialiased;container:rankboard / inline-size;
 }
 .edition-b .rs{--max:1280px}
+html[data-theme="dark"] .edition-a .rs{--line:var(--ea-rule)}
+html[data-theme="dark"] .edition-a .rs .rs-p2{background:var(--ea-signal)}
+html[data-theme="dark"] .edition-a .rs .rs-dialog::backdrop{background:rgb(0 3 9/.72)}
+html[data-theme="dark"] .edition-a .rs [data-logo="GPT"]{content:url(assets/logos/GPT-light.webp)}
+html[data-theme="dark"] .edition-a .rs :is([data-logo="GLM"],[data-logo="Kimi"]){filter:drop-shadow(0 0 1px #c2d5e28c)}
 #rankings.rs{margin:auto;width:min(calc(100% - 2 * var(--edge)),var(--max));min-height:calc(100svh - var(--site-header,72px));padding:clamp(22px,3.8svh,58px) 0 clamp(32px,6svh,86px)}
 .rs,.rs *,.rs *:before,.rs *:after{box-sizing:border-box}
 .rs :where(h1,h2,h3,ol,li,p){margin:0;padding:0}

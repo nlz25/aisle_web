@@ -38,6 +38,8 @@ for(const ed of (sharing?['a']:process.argv.length>2?process.argv.slice(2):['a',
      })
      .replace(/<script [^>]*src="([^"]+)"[^>]*><\/script>/g,(_,file)=>{
         let js=read(file)
+        // Resolve the theme before the first paint, as in the folder edition.
+        if(file==='theme.js')return '<script>'+js.replaceAll(/<\/script/gi,'<\\/script')+'</script>'
         if(sharing)js=js.replaceAll('new URLSearchParams(location.search)','new URLSearchParams(document.documentElement.dataset.query)')
         if(file==='rankings.js'){
           js='const embeddedLogos='+JSON.stringify(logos)+';\n'+js.replaceAll('assets/logos/${model.logo}.webp','${embeddedLogos[model.logo]}')

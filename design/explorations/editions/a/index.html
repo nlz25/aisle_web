@@ -6,13 +6,17 @@
 <meta name="theme-color" content="#faf8f2">
 <title>AISLE: AI Scientists' Last Exam</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand/aisle-ink.svg">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="edition.css">
 <script defer src="plate.js"></script>
 <script defer src="edition.js"></script>
 <link rel="stylesheet" href="cover.css">
+<link rel="stylesheet" href="sky.css">
 <link rel="stylesheet" href="partners.css">
 <link rel="stylesheet" href="institutions.css">
 <script defer src="partners.js"></script>
+<link rel="stylesheet" href="contribute.css">
+<script defer src="contribute.js"></script>
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="type.css">
 </head>
@@ -25,6 +29,7 @@
     <a href="leaderboard.html">Leaderboard</a>
     <a href="tasks.html">Tasks</a>
     <a href="network.html">Research network</a>
+    <button type="button" aria-haspopup="dialog" aria-controls="proposal">Contribute</button>
     <a href="team.html">Team</a>
 </nav>
     <div class="ea-external">
@@ -38,8 +43,8 @@
  <div class="ea-composition">
   <div class="ea-copy">
    <h1 id="headline" aria-label="AI Scientists' Last Exam"><span class="aisle-initial">AI</span> <span class="aisle-initial">S</span>cientists<span class="aisle-apostrophe">'</span> <span class="aisle-initial">L</span>ast <span class="aisle-initial">E</span>xam</h1>
-   <p>How well does AI's scientific reasoning transfer from simulation to the physical world?</p>
-   <p>AI agents run experiments on real instruments across a global network of automated labs. AISLE measures how they use live data to decide which results to trust and what to test next.</p>
+   <p>We've taught AI what we know. Can it discover what we don't?</p>
+   <p>AISLE takes AI agents from simulation into laboratories around the world. They run experiments on real instruments and use each new measurement to decide what to test next.</p>
    <div class="ea-actions">
     <button class="cover-action" type="button" id="hero-watch-btn" data-intro aria-haspopup="dialog"><svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.4v13.2L15.4 9z"/></svg>Watch video</button>
     <a class="cover-action" href="https://arxiv.org/abs/2612.09490" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 1.5h7L15 6v10.5H3.5zM10.5 1.5V6H15M6.5 9.5H12m-5.5 3H11"/></svg>arXiv</a>
@@ -53,6 +58,11 @@
 <section id="institutions" aria-labelledby="af-inst-title">
  <div class="ea-wrap">
   <h2 id="af-inst-title">Institutions</h2>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+   <filter id="bears-gold" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 .91  0 0 0 0 .745  0 0 0 0 .314  1.27 0 0 0 -.12"/>
+   </filter>
+  </svg>
   <div class="partners-window" tabindex="0" role="region" aria-labelledby="af-inst-title">
    <div class="partners-track">
     <ul>
@@ -190,6 +200,7 @@
     <a href="leaderboard.html">Leaderboard</a>
     <a href="tasks.html">Tasks</a>
     <a href="network.html">Research network</a>
+    <button type="button" aria-haspopup="dialog" aria-controls="proposal">Contribute</button>
     <a href="team.html">Team</a>
    </nav>
   </div>
@@ -204,5 +215,30 @@
   </div>
  </div>
 </footer>
+<dialog class="ea-ui" id="proposal" aria-labelledby="proposal-title">
+  <div class="call-address">
+    <h2 id="proposal-title">Want to contribute a task?</h2>
+    <button type="button" id="close-proposal" aria-label="Close proposal" autofocus>
+      <svg class="ea-icon" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M3 3l14 14m0-14L3 17"/></svg>
+    </button>
+  </div>
+  <p class="call-intro">Join our Slack and message <strong>Xu Huang</strong> with your background and a rough idea. We'll help you shape it and guide you through the next steps.</p>
+  <div class="call-actions">
+    <a href="https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRrTJ5ULf~qSuoJeCpNw" class="ea-primary" target="_blank" rel="noopener noreferrer">Join Slack <svg class="ea-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="tasks.html">Explore existing tasks <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="call-editor">
+    <div class="call-greeting">
+      <p>Hi Xu,</p>
+      <button type="button" id="sample" aria-pressed="false" aria-controls="letter">See example</button>
+    </div>
+    <textarea id="letter" autocomplete="off" rows="5" aria-label="Experiment proposal" placeholder="What experiment would you ask an AI scientist to run?"></textarea>
+  </div>
+  <div class="call-tools">
+    <div class="ea-email"><a href="mailto:aisle.science@gmail.com">aisle.science@gmail.com</a><button type="button" data-copy aria-label="Copy email address" title="Copy email address"><svg class="ea-icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M15 5V3H3v13h2"/></svg></button><span role="status"></span></div>
+    <button id="copy-letter" type="button"><svg class="ea-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M15 5V3H3v13h2"/></svg>Copy message</button>
+  </div>
+  <p id="draft-guidance" role="status"></p>
+</dialog>
 </body>
 </html>

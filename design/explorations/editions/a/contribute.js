@@ -5,8 +5,9 @@
   const sample = document.querySelector('#sample')
   const feedback = document.querySelector('#draft-guidance')
   const copy = document.querySelector('#copy-letter')
-  const dialog = document.querySelector('#contribute')
-  const trigger = document.querySelector('.propose')
+  const dialog = document.querySelector('#proposal')
+  const triggers = document.querySelectorAll('nav button[aria-controls="proposal"]')
+  let opener = triggers[0]
   const example = 'I study materials for batteries. Could an AI scientist find a coating that slows capacity loss?\n\nI\'d like to give it ten trials to choose which coatings to test, then compare its best result with an uncoated cell.'
   let draft = letter.value
   function edit() {
@@ -45,11 +46,14 @@
   }
   edit()
 
-  function syncDialog() {
-    if (location.hash === '#contribute') {
-      if (!dialog.open) dialog.showModal()
-    } else if (dialog.open) dialog.close()
+  function openProposal(button) {
+    opener = button
+    dialog.showModal()
+    dialog.scrollTop = 0
   }
+  for (const button of triggers) button.addEventListener('click', () => openProposal(button))
+  // Keep the replay's arrow and Escape shortcuts out of the editor.
+  dialog.addEventListener('keydown', event => event.stopPropagation())
   document.querySelector('#close-proposal').onclick = () => dialog.close()
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return
@@ -58,9 +62,18 @@
         event.clientY < box.top || event.clientY > box.bottom) dialog.close()
   })
   dialog.addEventListener('close', () => {
-    if (location.hash === '#contribute') history.replaceState(null,'',location.pathname + location.search)
-    trigger.focus({preventScroll:true})
+    if (legacyLink()) history.replaceState(history.state,'',location.pathname + location.search)
+    const target = opener.getClientRects().length ? opener : document.querySelector('.ea-quick button[aria-controls="ea-menu"]')
+    target?.focus({preventScroll:true})
   })
-  window.addEventListener('hashchange', syncDialog)
-  syncDialog()
+  // Old Team links opened the editor. Home uses the same hash for its invitation.
+  function legacyLink() {
+    return document.body.classList.contains('ea-directory') && location.hash === '#contribute'
+  }
+  function syncLegacyLink() {
+    if (legacyLink()) openProposal(triggers[0])
+    else if (dialog.open) dialog.close()
+  }
+  window.addEventListener('hashchange', syncLegacyLink)
+  syncLegacyLink()
 })()
