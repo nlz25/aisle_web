@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="202 68 864 864" fill="none">
+  <title>AISLE</title>
+  <!-- The night mark, framed for a square tab and backed for light browser chrome. -->
+  <circle cx="634" cy="500" r="432" fill="#090a0b"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="634" cy="500" r="390" stroke="#909090" stroke-width="28"/>
+    <circle cx="634" cy="500" r="300" stroke="#606060" stroke-width="22"/>
+    <g stroke="#fff" stroke-width="50">
+      <path d="M687 516C634 438 616 273 738 161"/>
+      <path d="M687 516C695 383 737 283 838 229"/>
+      <path d="M687 516C832 551 932 499 915 346"/>
+      <path d="M687 516C706 645 811 739 918 714"/>
+      <path d="M687 516C612 586 526 716 574 840"/>
+      <path d="M687 516C609 616 443 644 372 712"/>
+      <path d="M687 516C530 573 376 492 306 382"/>
+      <path d="M687 516C612 452 516 393 506 287"/>
+    </g>
+    <path d="M262 354L687 516L952 264" stroke="#fff" stroke-width="33"/>
+    <g id="arc">
+      <path d="M620.39 110.24 A390 390 0 0 1 980 320" stroke="#fff" stroke-width="34"/>
+      <circle cx="980" cy="320" r="40" fill="#fff"/>
+    </g>
+    <use href="#arc" transform="rotate(180 634 500)"/>
+  </g>
+</svg>
