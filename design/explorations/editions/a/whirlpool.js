@@ -197,6 +197,24 @@
    reveal(keys[e.key])
   })
  }
+ // Preserve the single line when Times is unavailable. Allow wrapping at large text sizes.
+ const headline=by('headline')
+ let lastWidth
+ function fitHeadline(){
+  headline.style.removeProperty('--headline-scale')
+  headline.style.whiteSpace='nowrap'
+  const available=headline.clientWidth, needed=headline.scrollWidth
+  headline.style.removeProperty('white-space')
+  if(available && needed>available){
+   headline.style.setProperty('--headline-scale',Math.max(.76,(available-2)/needed))
+  }
+ }
+ new ResizeObserver(([entry])=>{
+  if(entry.contentRect.width===lastWidth)return
+  lastWidth=entry.contentRect.width
+  fitHeadline()
+ }).observe(headline.parentElement)
+ document.fonts.ready.then(fitHeadline)
  initNight()
 
  const box=by('scan-window'), zoom=by('scan-zoom')

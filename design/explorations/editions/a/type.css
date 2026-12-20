@@ -68,23 +68,27 @@ body.edition-a{
 }
 @container rankboard (max-width:755px){
  .rs .rs-table thead,.rs .rs-key{font-size:14px}
+ .edition-a .rs .rs-table tr{grid-template-columns:48px minmax(0,1fr) 82px}
  .rs .rs-profile{font-size:16px}
  .rs .rs-filters{letter-spacing:normal}
 }
 
 @media(max-width:800px){
- .ea-quick{font-size:15px}
  .bf-region{font-size:13px}
 }
 @media(max-width:650px){
- .site-footer nav,.foot-meta{font-size:clamp(14px,3.8vw,16px)}
+ .site-footer .foot-brand{max-width:100%}
+ .edition-a .foot-title{font-size:clamp(15px,7vw - 7.5px,20px);white-space:normal;text-wrap:balance}
+ .site-footer nav,.foot-meta{font-size:clamp(13px,3.8vw,16px)}
  .foot-meta small,.foot-meta .foot-mail{font-size:13px}
  #network #region-filters button{font-size:15px}
  .ea-kicker{font-size:12px}
 }
+/* Leave room between all six links before the footer switches to two rows. */
+@media(min-width:531px) and (max-width:600px){
+ .site-footer nav{font-size:2.65vw}
+}
 @media(max-width:365px){
- .ea-quick,.site-footer nav{font-size:14px}
- .edition-a .foot-title{font-size:16px}
  #cover .cover-action{font-size:15px}
  #sample{font-size:13px}
 }

@@ -34,19 +34,21 @@ html:has(#proposal[open]){overflow:hidden}
  .call-address h2{align-self:center;font-size:clamp(24px,6.45vw,31px)}
  .call-intro{margin-top:8px;font-size:16px}
  .call-editor{margin:18px 0 6px;padding-top:6px}
- .call-tools,.call-actions{font-size:15px}
  .call-actions{margin-top:16px;gap:18px}
+ .call-tools,.call-actions{font-size:15px;flex-wrap:wrap;row-gap:0}
  .call-actions .ea-primary{gap:10px;min-height:44px;padding-inline:13px}
+}
+@media(max-width:440px){
+ #copy-letter .ea-icon{display:none}
 }
 @media(max-width:390px){
  #proposal{padding:16px 16px 22px}
  .call-address{gap:4px}
  .call-actions,.call-tools,#proposal .ea-email{font-size:14px}
  .call-actions .ea-primary{padding-inline:10px;gap:6px}
- #copy-letter .ea-icon{display:none}
 }
 @media(max-width:349px){
- .call-actions,.call-tools{gap:6px}
+ .call-actions,.call-tools{column-gap:6px}
  #proposal .ea-email{font-size:13px}
  .call-address h2{font-size:21px}
 }

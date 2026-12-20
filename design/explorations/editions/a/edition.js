@@ -2,7 +2,7 @@
   'use strict'
   const find = s => document.querySelector(s)
   const all = s => Array.from(document.querySelectorAll(s))
-  // Keep the two primary destinations within one tap on narrow displays.
+  // The mobile toggle opens the same navigation used on desktop.
   const header=find('.ea-top')
   const nav=header.querySelector('nav')
   const links=document.createElement('div')
@@ -14,8 +14,7 @@
   toggle.type='button'
   toggle.setAttribute('aria-controls',links.id)
   toggle.innerHTML='<span aria-hidden="true"></span>'
-  quick.append(nav.querySelector('a[href="tasks.html"]').cloneNode(true),
-               nav.querySelector('a[href="leaderboard.html"]').cloneNode(true),toggle)
+  quick.append(toggle)
   links.append(nav,header.querySelector('.ea-external'))
   header.append(quick,links)
   function setMenu(open){
