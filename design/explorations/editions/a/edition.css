@@ -335,18 +335,18 @@ body.edition-a{margin:0;background:var(--ea-page)}
 #plate .projection{pointer-events:none}
 
 :root[data-theme="dark"]{
- color-scheme:dark;
+ color-scheme:dark;accent-color:var(--ea-red);
  --ea-page:#080b10;--ea-black:#eceae2;--ea-sub:#a1acb7;
- --ea-red:#a7cbe2;--ea-rule:#2b3742;--ea-silver:#18232f;--ea-signal:#f1a475
+ --ea-red:#d3b584;--ea-rule:#2b3742;--ea-silver:#18232f;--ea-signal:#f1a475
 }
 [data-theme="dark"] body.edition-a{color:var(--ea-black)}
-[data-theme="dark"] ::selection{color:#08111a;background:#bedaeb}
+[data-theme="dark"] ::selection{color:var(--ea-page);background:var(--ea-red)}
 [data-theme="dark"] :is(.ea-header,.ea-links){border-bottom-color:var(--ea-rule)}
 [data-theme="dark"] :is(.ea-brand,.foot-brand) img{content:url(assets/brand/aisle-night.svg)}
 [data-theme="dark"] .ea-skip{color:var(--ea-page)}
 [data-theme="dark"] .ea-external img{filter:invert(1)}
 [data-theme="dark"] .ea-ui .ea-primary{color:#0a131c}
-[data-theme="dark"] .ea-ui .ea-primary:hover{background:#dceaf1}
+[data-theme="dark"] .ea-ui .ea-primary:hover{background:color-mix(in srgb,var(--ea-red) 55%,white)}
 [data-theme="dark"] .partners-track li{color:#c6d0d8}
 [data-theme="dark"] .partner-icon{
  background:linear-gradient(148deg,#f3f5f5,#d3dce2);

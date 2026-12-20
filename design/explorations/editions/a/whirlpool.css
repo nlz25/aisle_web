@@ -2,7 +2,7 @@
 [data-theme=light] :is(#dust,.sky-frame){display:none}
 :root[data-theme=dark]{
  --ea-page:#070809;--ea-black:#eeeae0;--ea-sub:#b7b9ba;--ea-silver:#17232b;
- --ea-red:#adc5d3;--ea-rule:#253036;--ea-signal:#b3cad9;
+ --ea-rule:#253036;
  --sky-ink:#eeeae0;--sky-mid:#adc1ca;
 }
 [data-theme=dark] #main{overflow:clip}
@@ -11,7 +11,7 @@
  isolation:isolate
 }
 [data-theme=dark] #cover .cover-action{color:#111317}
-[data-theme=dark] .edition-a #cover .cover-action:active{background:#c5d1d7}
+[data-theme=dark] .edition-a #cover .cover-action:active{background:var(--ea-red)}
 [data-theme=dark] .ea-top nav a[aria-current]::after{height:1px}
 [data-theme=dark] #cover::before{display:none}
 #dust{position:absolute;inset:0 auto 0 calc(50% - 50vw);width:100vw;z-index:-1;pointer-events:none;opacity:.88;mask-image:linear-gradient(92deg,#0003,#0003 33%,black 72%)}
