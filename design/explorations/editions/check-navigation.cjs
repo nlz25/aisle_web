@@ -100,7 +100,7 @@ for(const ed of onlyA?['a']:['a','b']){
       const groups=[...directory.matchAll(/<ul class="people-list"[^>]*>([\s\S]*?)<\/ul>/g)]
         .map(([,list])=>Array.from(list.matchAll(/<li><span>([^<]+)<\/span><small[^>]*>([^<]+)<\/small><\/li>/g),m=>m.slice(1)))
       const names=group=>group.map(([person])=>person)
-      assert.deepEqual(names(groups[0]),['Gan Zhang','Hubert He','Xu Huang','Yue Chen','Sen Yang'],name+' research and engineering')
+      assert.deepEqual(names(groups[0]),['Gan Zhang','Xu Huang','Hubert He','Yue Chen','Sen Yang'],name+' research and engineering')
       assert.deepEqual(names(groups[1]),['Xu Huang','Hubert He'],name+' program management')
       assert.equal(groups.length,6,name+' role and contributor lists')
       const advisors=names(groups[3]),contributors=names(groups[4]),feedback=names(groups[5])

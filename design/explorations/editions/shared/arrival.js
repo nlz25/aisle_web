@@ -2,7 +2,7 @@
 // The wipe never seeks the replay or changes the user's camera.
 function showLabIntro(){
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- const direct=['variant','task','model','round','camera','replay','review','view','q']
+ const direct=['variant','task','model','round','camera','replay','review','view','q','steps']
  const photo=host.querySelector('.page-start img')
  if(!photo||motion.matches||direct.some(key=>params.has(key)))return
 
@@ -22,15 +22,29 @@ function showLabIntro(){
 
  const listeners=new AbortController()
  const options={capture:true,passive:true,signal:listeners.signal}
- let fallback,deadline=setTimeout(finish,3500)
- function finish(){
+ let synced=false,finished=false
+ let fallback,deadline=setTimeout(cancel,3500)
+ function cancel(){
    clearTimeout(fallback)
    clearTimeout(deadline)
    listeners.abort()
    intro.remove()
  }
+ // The wipe can finish before the 3D player confirms the initial run.
+ // Keep listening for user input until both are ready, then start just once.
+ function startIfReady(){
+   if(!finished||!synced||document.hidden)return
+   cancel()
+   if(ready&&!failed&&!playing&&!motion.matches)play()
+ }
+ function finishWipe(){
+   clearTimeout(deadline)
+   intro.remove()
+   finished=true
+   startIfReady()
+ }
  function skipOnInput(doc){
-   for(const type of ['pointerdown','keydown','wheel','click'])doc?.addEventListener(type,finish,options)
+   for(const type of ['pointerdown','keydown','wheel','click'])doc?.addEventListener(type,cancel,options)
  }
  skipOnInput(document)
  // Let WebGL finish its first heavy draw before moving the divider. The
@@ -41,21 +55,26 @@ function showLabIntro(){
      if(event.source!==viewer?.contentWindow)return
      const m=event.data
      if(m?.type==='aisle-ready')skipOnInput(viewer.contentDocument)
-     if(m?.type==='aisle-error')finish()
-     if(m?.type==='aisle-state'&&m.task===run.task&&m.model===run.model)resolve()
+     if(m?.type==='aisle-error')cancel()
+     if(m?.type==='aisle-state'&&m.task===run.task&&m.model===run.model){
+       synced=true
+       resolve()
+       startIfReady()
+     }
    },options)
  })
- window.addEventListener('pagehide',finish,options)
- motion.addEventListener('change',finish,options)
+ window.addEventListener('pagehide',cancel,options)
+ document.addEventListener('visibilitychange',startIfReady,options)
+ motion.addEventListener('change',cancel,options)
  intro.addEventListener('animationend',event=>{
-   if(event.target===intro)finish()
+   if(event.target===intro)finishWipe()
  },options)
  Promise.all([sim.decode(),photo.decode(),firstFrame]).then(()=>{
    if(!intro.isConnected)return
    clearTimeout(fallback)
    clearTimeout(deadline)
-   deadline=setTimeout(finish,4000)
+   deadline=setTimeout(finishWipe,4000)
    intro.classList.add('playing')
- },finish)
+ },cancel)
 }
 showLabIntro()
