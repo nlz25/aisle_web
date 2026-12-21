@@ -23,11 +23,11 @@
  white-space:normal;text-wrap:balance
 }
 #cover .ea-copy p{
- text-align:justify;text-align-last:start;text-wrap:pretty;
+ text-align:justify;text-align-last:start;text-wrap:pretty;letter-spacing:-.005em;
  hyphens:auto;hyphenate-limit-chars:8 4 4
 }
-[data-theme=dark] #cover p:first-of-type{margin-top:clamp(23px,4svh,48px);color:var(--ea-black);font-size:max(18px,3.87cqi)}
-[data-theme=dark] #cover p+p{color:var(--ea-sub);font-size:max(17px,3.42cqi);letter-spacing:-.005em;line-height:1.48}
+[data-theme=dark] #cover p:first-of-type{margin-top:clamp(23px,4svh,48px);color:var(--ea-black);font-size:max(18px,3.75cqi);line-height:1.35}
+[data-theme=dark] #cover p+p{color:var(--ea-sub);font-size:max(17px,3.42cqi);line-height:1.48}
 [data-theme=dark] #cover .ea-actions{justify-self:start;margin-top:clamp(28px,5svh,52px);width:min(100%,324px)}
 #sky-art,#scene{display:block;position:relative;overflow:visible;width:100%;height:100%;padding:0;margin:0;border:0;background:none;touch-action:pan-y}
 .sky-frame{
@@ -101,7 +101,7 @@
  #dust{mask-image:linear-gradient(black,#000b 35%,#0003 66%)}
 }
 @media(max-width:480px){
- #cover .ea-copy p+p{letter-spacing:-.015em}
+ #cover .ea-copy p{letter-spacing:-.015em}
  [data-theme=dark] .edition-a #cover{--action-height:46px}
  [data-theme=dark] #cover .ea-actions{width:100%}
  #choices button{font-size:15px}
