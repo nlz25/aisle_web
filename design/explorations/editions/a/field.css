@@ -10,14 +10,14 @@
 .team-heading{position:relative}
 .team-blackhole{
  position:absolute;right:calc(50% - 50vw);top:-18px;transform:translateX(25%);
- width:min(49%,5 * var(--section-size) + 84px);
+ width:min(62%,6.2 * var(--section-size) + 108px);
  height:calc(100% + var(--heading-gap) + 54px);
  object-fit:cover;object-position:50% 42%;pointer-events:none;
  mix-blend-mode:screen;filter:contrast(1.12);
- mask-image:radial-gradient(ellipse 50% 50%,#000 35%,#000b 60%,transparent)
+ mask-image:radial-gradient(ellipse 50% 50%,#000 41%,#000c 68%,transparent)
 }
 @media(max-width:620px){
- .team-blackhole{top:-12px;width:56%;height:calc(100% + 42px)}
+ .team-blackhole{top:-12px;width:69%;height:calc(100% + 42px)}
 }
 .people-heading{
  justify-content:space-between;flex-wrap:wrap;
