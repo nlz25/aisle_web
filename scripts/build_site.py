@@ -1,4 +1,4 @@
-"""Build the English static site into dist/ (Python 3.12+, standard library)."""
+"""Build the English static site into dist/ with Python 3.12+ and Node 22+."""
 
 import argparse
 import hashlib
@@ -6,25 +6,26 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from sitegen.context import DIST, PUBLIC
+from sitegen.context import DIST, PUBLIC, esc
 from sitegen.components.layout import shell
 from sitegen.components.hand import HAND_ATLAS
-from sitegen.components.experiment_board import leaderboard_explorer
-from sitegen.pages.home import home
-from sitegen.pages.leaderboard import leaderboard
-from sitegen.pages.tasks import tasks
-from sitegen.pages.contribute import contribute, contributor, contribute_admin, workspace_moved
+from sitegen.pages.contribute import contributor, contribute_admin, workspace_moved
 
+EDITION = ROOT / "design/explorations/editions/a"
+SITE = "https://aisle.science/"
 DESCRIPTION = "AISLE (AI Scientists' Last Exam) benchmarks AI scientists through real wet-lab experiments and simulations. Explore tasks, scores and the leaderboard."
 PAGE_DESCRIPTIONS = {
+    "index.html": DESCRIPTION,
     "leaderboard.html": "Compare AI scientists on AISLE's wet- and dry-experiment leaderboards, covering optimization, safety, robustness and multimodal reasoning.",
     "tasks.html": "Replay AISLE laboratory experiments and explore how AI agents use measurements to plan their next steps.",
-    "contribute.html": "Join AISLE on Slack to share your idea and work with our team to develop a scientific task.",
+    "network.html": "Explore AISLE's global research network and watch experiments in automated laboratories.",
+    "team.html": "Meet the researchers behind AISLE and propose a new experiment for AI scientists.",
 }
 WORKSPACE_OUTPUT = ROOT / "services/contribute/.wrangler/workspace"
 
@@ -49,7 +50,12 @@ def asset_version():
     ] + sorted(
         (PUBLIC / "assets/globe/base").glob("*.webp")
     )
-    return hashlib.sha256(b"".join(p.read_bytes() for p in sources)).hexdigest()[:12]
+    sources += sorted(p for p in EDITION.iterdir() if p.suffix in {".css", ".js"} or p.name in PAGE_DESCRIPTIONS)
+    sources += [EDITION / "contribute.html", ROOT / "scripts/prepare_replay.cjs"]
+    digest = hashlib.sha256()
+    for source in sources:
+        digest.update(source.read_bytes())
+    return digest.hexdigest()[:12]
 
 
 def write_site_assets(target, version, *, workspace_only=False):
@@ -95,7 +101,7 @@ def build_worker_assets(origin, version):
         target = WORKSPACE_OUTPUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(PUBLIC / path, target)
-    site_prefix = "https://aisle.science/"
+    site_prefix = SITE
     for filename, title, content in (
         ("contributor.html", "Contributor workspace", contributor(site_prefix)),
         ("contribute-admin.html", "Contribution review", contribute_admin()),
@@ -107,38 +113,44 @@ def build_worker_assets(origin, version):
     print(f"Built two contribution workspace pages into {WORKSPACE_OUTPUT}.")
 
 
-def publish_aisle_pages(dist, workspace_prefix):
-    """Replace the generated brochure pages with the current AISLE screens."""
-    source = ROOT / "design/aisle/screens/site"
-    names = {
-        "Home.html": "index.html",
-        "Leaderboard.html": "leaderboard.html",
-        "Tasks.html": "tasks.html",
-        "Contribute.html": "contribute.html",
+def public_url(name):
+    return SITE if name == "index.html" else SITE + name
+
+
+def publish_aisle_pages(dist):
+    """Publish only the A edition routes and their browser assets."""
+    shutil.copytree(EDITION / "assets", dist / "assets", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*"))
+    shutil.copy2(EDITION / "LICENSES.txt", dist / "LICENSES.txt")
+    for pattern in ("*.css", "*.js"):
+        for path in EDITION.glob(pattern):
+            shutil.copy2(path, dist / path.name)
+    subprocess.run(["node", ROOT / "scripts/prepare_replay.cjs", dist], check=True)
+
+    # Version the final bytes, including the optimized replay, across all pages.
+    versions = {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+        for p in dist.iterdir() if p.suffix in {".css", ".js"}
     }
-    for folder in (ROOT / "public/assets/aisle", dist / "assets/aisle"):
-        folder.mkdir(parents=True, exist_ok=True)
-        for image in (ROOT / "design/aisle/images").glob("bf3_*.jpg"):
-            shutil.copy2(image, folder / image.name)
-    for src_name, dest_name in names.items():
-        text = (source / src_name).read_text(encoding="utf-8")
-        # The standalone design previews have fallback content. Publish live score tables.
-        if "<!-- ranking:start -->" in text:
-            before, rest = text.split("<!-- ranking:start -->")
-            _, after = rest.split("<!-- ranking:end -->")
-            text = before + leaderboard_explorer() + after
-            text = re.sub(r"<!-- preview:start -->.*?<!-- preview:end -->", "", text, flags=re.S)
-            text = text.replace("</body>", '<script type="module" src="assets/js/research.js"></script>\n</body>')
-        text = text.replace('href="contributor.html', f'href="{workspace_prefix}contributor.html')
-        text = text.replace("../../dist/assets/", "assets/")
-        text = text.replace("../../images/", "assets/aisle/")
-        text = text.replace("../../task-cards/", "task-cards/")
-        text = text.replace('href="Home.html#', 'href="index.html#')
-        text = text.replace('href="Home.html"', 'href="index.html"')
-        text = text.replace('href="Leaderboard.html"', 'href="leaderboard.html"')
-        text = text.replace('href="Tasks.html"', 'href="tasks.html"')
-        text = text.replace('href="Contribute.html"', 'href="contribute.html"')
-        (dist / dest_name).write_text(text, encoding="utf-8")
+    for name, description in PAGE_DESCRIPTIONS.items():
+        text = (EDITION / name).read_text(encoding="utf-8")
+        head = f'<link rel="canonical" href="{public_url(name)}">'
+        if '<meta name="description"' not in text:
+            head += f'\n<meta name="description" content="{esc(description)}">'
+        text = text.replace('<img src="assets/institutions/', '<img loading="lazy" fetchpriority="low" src="assets/institutions/')
+        if name == "tasks.html":
+            head += '\n<link rel="preload" as="script" fetchpriority="low" href="workcell.js">'
+        text = text.replace("</head>", head + "\n</head>")
+        text = re.sub(
+            r'((?:src|href)=")([a-z-]+\.(?:js|css))"',
+            lambda match: f'{match[1]}{match[2]}?v={versions[match[2]]}"',
+            text,
+        )
+        (dist / name).write_text(text, encoding="utf-8")
+
+    # The old standalone URL opens the same proposal dialog as the navigation.
+    redirect = (EDITION / "contribute.html").read_text(encoding="utf-8")
+    redirect = redirect.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    (dist / "contribute.html").write_text(redirect, encoding="utf-8")
 
 
 def main():
@@ -163,30 +175,27 @@ def main():
     )
     write_site_assets(DIST, version)
     workspace_prefix = origin + "/" if origin else ""
-    pages = [
-        ("index.html", "AI Scientists' Last Exam", home),
-        ("leaderboard.html", "Experimental results", leaderboard),
-        ("tasks.html", "Tasks", tasks),
-        ("contribute.html", "Contribute a task", contribute),
+    workspaces = [
         ("contributor.html", "Contributor workspace", contributor),
         ("contribute-admin.html", "Contribution review", contribute_admin),
     ]
-    for filename, title, render in pages:
-        if origin and filename in {"contributor.html", "contribute-admin.html"}:
+    for filename, title, render in workspaces:
+        if origin:
             content = workspace_moved(workspace_prefix + filename)
         else:
             content = render()
         (DIST / filename).write_text(
-            shell(filename, title, PAGE_DESCRIPTIONS.get(filename, DESCRIPTION), content, version), encoding="utf-8"
+            shell(filename, title, DESCRIPTION, content, version), encoding="utf-8"
         )
-    publish_aisle_pages(DIST, workspace_prefix)
-    public_urls = ["https://aisle.science/", "https://aisle.science/leaderboard.html", "https://aisle.science/tasks.html", "https://aisle.science/contribute.html"]
+    publish_aisle_pages(DIST)
+    public_urls = [public_url(name) for name in PAGE_DESCRIPTIONS]
+    page_count = len(public_urls) + len(workspaces) + 1  # contribute.html redirect
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in public_urls) + '</urlset>\n')
     (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://aisle.science/sitemap.xml\n")
     (DIST / "build.json").write_text(
-        json.dumps({"asset_version": version, "pages": len(pages)}) + "\n"
+        json.dumps({"asset_version": version, "pages": page_count}) + "\n"
     )
-    print(f"Built {len(pages)} English pages into {DIST}; assets {version}.")
+    print(f"Built {page_count} English pages into {DIST}; assets {version}.")
 
 
 if __name__ == "__main__":

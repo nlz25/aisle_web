@@ -2,6 +2,20 @@
   'use strict'
   const find = s => document.querySelector(s)
   const all = s => Array.from(document.querySelectorAll(s))
+  // Preserve bookmarks from the old single-page homepage.
+  if (document.body.classList.contains('ea-index')) {
+    const destinations = new Map([
+      ['#team', 'team.html'], ['#network', 'network.html'],
+      ['#results', 'leaderboard.html'], ['#experiments', 'tasks.html'],
+      ['#join', '#contribute']
+    ])
+    function followBookmark() {
+      const target = destinations.get(location.hash)
+      if (target) location.replace(target)
+    }
+    window.addEventListener('hashchange', followBookmark)
+    followBookmark()
+  }
   // The mobile toggle opens the same navigation used on desktop.
   const header=find('.ea-top')
   const nav=header.querySelector('nav')

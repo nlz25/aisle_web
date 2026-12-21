@@ -2,11 +2,15 @@
 
 ## Build boundary
 
-The [site builder](../scripts/build_site.py) copies static assets from `public/`
-into a clean `dist/` and renders pages using `src/sitegen/`. Its final
-`publish_aisle_pages` step uses the [site templates](../design/aisle/screens/site/)
-for Home, Leaderboard, Tasks and Contribute. The public Home and Contribute
-pages direct visitors to [Slack](https://aisle.science/index.html#join).
+The [site builder](../scripts/build_site.py) copies static assets and existing task cards from `public/`
+into a clean `dist/`, then publishes the five [edition A pages](../design/explorations/editions/a/)
+and their assets. The edition's introduction video takes precedence over the older file with the same name.
+The build versions CSS and JavaScript by content and writes the five canonical URLs to the sitemap.
+Old homepage section links resolve to the appropriate pages. `contribute.html` opens the Team proposal dialog.
+
+The [replay preparation step](../scripts/prepare_replay.cjs) checks that the viewer and the task card
+contain the same measurements for all runs. It removes the duplicate measurements from the production viewer.
+Only Tasks preloads the viewer. The standalone source files remain self-contained.
 
 The contributor and administrator workspaces have separate routes. See
 [workspace maintenance](contribute.md#for-workspace-maintainers) for the Worker,
@@ -21,7 +25,11 @@ asset version includes only the current atlas.
 
 GitHub Actions validates each pull request. A successful build on `main` uploads only `dist/` to Pages. Source, originals, local tools and documentation are excluded. The earlier root-level generated pages and `/zh/` pages have been removed.
 
-## Browser lifecycle
+## Archived entrance and globe
+
+The following lifecycle and rendering notes describe the earlier portal kept in `src/`. The current public homepage uses the M51 comparison in `whirlpool.js`.
+
+### Browser lifecycle
 
 - `navigation.js`: mobile menu and page visibility state on every page.
 - `main.js`: chooses the appropriate enhancements and defers expensive work. The Earth starts independently of hand image downloads. The static hand and joint rig share one preloaded 182 KiB image. The static image paints without waiting for scripts, decoding callbacks or an entrance animation; articulation reuses its decoded pixels. A responsive Earth poster remains visible until WebGL has presented its first frame.
@@ -41,7 +49,7 @@ The research section starts hidden; lazy images are not requested during entranc
 
 Unavailable WebGL, failed initialization and context loss also show the current-scene poster. Context restoration reveals the live globe only after another complete draw. The same posters appear without JavaScript. Earlier artwork remains in `design/originals/`, outside deployment, and the default centred blue sphere is never exposed.
 
-## Performance choices
+### Performance choices
 
 - WebP delivery copies preserve the supplied/generated artwork; originals stay in `design/originals/`.
 - Locally served WOFF2 replaces TTF. The header logo and favicon are sized for their rendered uses.

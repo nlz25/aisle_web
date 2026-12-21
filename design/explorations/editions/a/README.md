@@ -2,7 +2,7 @@
 
 Open [index.html](index.html) directly, or serve this directory as a static site.
 Keep the assets folder beside the pages for the introduction, research films and interactive replay.
-This preview is independent of the production build.
+The production build publishes these pages from `main` to [aisle.science](https://aisle.science/). Run `make check` from the repository root to test the production output before pushing.
 
 ## M51 cover
 

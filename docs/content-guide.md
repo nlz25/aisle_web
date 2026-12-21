@@ -2,22 +2,19 @@
 
 ## Source of truth
 
+The [edition A directory](../design/explorations/editions/a/) contains the public pages and their browser assets.
+
 | Content | Edit |
 | --- | --- |
-| Homepage and its Slack invitation (`#join`) | [Home.html](../design/aisle/screens/site/Home.html) |
-| Public Contribute page | [Contribute.html](../design/aisle/screens/site/Contribute.html) |
-| Public leaderboard and task catalogue | [Leaderboard.html](../design/aisle/screens/site/Leaderboard.html) and [Tasks.html](../design/aisle/screens/site/Tasks.html) |
+| Home, M51 comparison and Slack invitation | `index.html`, `whirlpool.js`, `whirlpool.css` |
+| Public contribution dialog | `contribute.js`, `contribute.css` and the proposal markup on each page |
+| Leaderboard | `leaderboard.html`, `rankings.js`, `data/experiment-scores.json`, `data/results.json` |
+| Lab replay | `tasks.html` and the [shared replay sources](../design/explorations/editions/shared/) |
+| Research network and films | `network.html`, `network.js`, `data/network.json` |
+| Team and institutions | `team.html`, `field.css`, `institutions.css` and the homepage strip |
 | Contributor and administrator workspaces | [Workspace templates](../src/sitegen/pages/contribute.py) and [shared layout](../src/sitegen/components/layout.py) |
-| Entrance markup | `src/sitegen/components/portal.py` |
-| Results/chart markup | `src/sitegen/components/results.py` |
-| Study scores and model names | `data/results.json` |
-| Countries, institutions, film metadata | `data/network.json` |
-| Institution credits | `data/institutions.json` |
-| Base components and dark theme | `src/styles/base.css`, `src/styles/theme.css` |
-| Entrance presentation | `src/styles/portal.css` |
-| Browser interactions | `src/scripts/` |
 
-The site is English only. Keep the original study scores and task claims intact. Seven models share three categories; five have full coverage. Unmeasured results stay N/A. The network's institution counts are independent of benchmark coverage.
+The site is English only. The published leaderboard snapshot must match the score records. Five of the nine models have complete wet scores. All nine have dry scores.
 
 ## Task invitations
 
@@ -30,15 +27,10 @@ same invitation. For submission instructions, refer to the
 
 ## Typography
 
-Use **DM Sans** for all headings, body copy, navigation, controls and data. Use its
-local 400, 500, 600 and 700 weights. Section headings share
-`--section-heading-size` in `src/styles/base.css`.
+The public pages share Times New Roman and heading sizes through `type.css`.
+The separate workspaces retain the fonts from `public/assets/fonts/`.
 
-Reserve **Source Serif 4** for the entrance quotation, attribution and
-"Nature as the Verifier" tagline. The locally hosted Latin variable font supports
-weights 200–900 and optical sizes 8–60, so the quotation's bold emphasis uses a
-real font weight. Both families use the SIL Open Font License; licenses are
-included in `public/assets/fonts/`.
+### Earlier entrance fonts
 
 Source Serif 4 comes from [Adobe's open-source family](https://github.com/adobe-fonts/source-serif),
 delivered as the [Google Fonts v15 Latin WOFF2](https://fonts.gstatic.com/s/sourceserif4/v15/vEFI2_tTDB4M7-auWDN0ahZJW1gb8tc.woff2).

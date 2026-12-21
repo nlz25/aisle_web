@@ -4,7 +4,7 @@
 
 ## Develop
 
-Requires Python **3.12+**. Node 22+ is used for JavaScript syntax checks. The website has no client framework; its optional entrance globe uses a locally bundled Globe.gl / Three.js runtime.
+The production build uses Python **3.12+** and Node **22+**. It publishes [edition A](design/explorations/editions/a/) from `main` and prepares the 3D replay without an npm install.
 
 ```sh
 make check     # build, validate links/data/media, check JavaScript
@@ -13,7 +13,7 @@ make serve     # serve dist/ at http://127.0.0.1:4173
 
 If your default Python is older, use `make check PYTHON=/path/to/python3.12` (and the same for `make serve`).
 
-`make serve` connects the optional entrance counter to a separate local Worker. See [Portal click counter](docs/counter.md) for startup instructions. Local preview clicks do not affect the production total.
+The archived entrance uses an optional counter on a separate local Worker. See [Portal click counter](docs/counter.md) for startup instructions. Local preview clicks do not affect the production total.
 
 The checked-in globe bundle needs no npm install for ordinary builds or deployment.
 To regenerate it after changing dependencies:
@@ -52,7 +52,7 @@ docs/               # architecture, content and media provenance
 dist/               # generated output; ignored by Git
 ```
 
-Edit the [public page templates](design/aisle/screens/site/), `src/`, `public/` or `data/` as appropriate. The build regenerates `dist/` from these sources. Only `dist/` is deployed to GitHub Pages.
+Edit the [public pages](design/explorations/editions/a/), [contribution workspaces](src/sitegen/pages/contribute.py), `public/` or `data/` as appropriate. The build regenerates `dist/` from these sources. Only `dist/` is deployed to GitHub Pages.
 
 Keep only current browser assets in `public/`. Optional asset tools use explicit
 recipes in `scripts/optimize_assets.py`; archived originals are not regenerated

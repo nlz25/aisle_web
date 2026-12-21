@@ -17,7 +17,7 @@ def header(page, site_prefix="", version=""):
         ("leaderboard.html", "Leaderboard"),
         ("tasks.html", "Tasks"),
         ("contribute.html", "Contribute"),
-        ("#team" if page == "index.html" else "index.html#team", "Team"),
+        ("team.html", "Team"),
     ]
     nav = "".join(
         f'<a href="{site_prefix}{url}"{chr(32) + "aria-current=page" if url == page else ""}>{label}</a>'

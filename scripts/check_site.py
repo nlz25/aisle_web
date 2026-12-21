@@ -1,9 +1,10 @@
 """Check static links, interactive bindings and scientific score invariants."""
 
-import json
 import gzip
+import hashlib
+import json
 import re
-import subprocess
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -11,6 +12,15 @@ from urllib.parse import unquote, urlsplit
 REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "dist"
 errors = []
+SITE = "https://aisle.science/"
+# IDs and scripts needed to mount each public page, independent of cache keys.
+SURFACES = {
+    "index.html": ("sky-art", "whirlpool.js"),
+    "leaderboard.html": ("rankings", "rankings.js"),
+    "tasks.html": ("tasks", "instrument.js"),
+    "network.html": ("network", "network.js"),
+    "team.html": ("team", "team.js"),
+}
 
 
 class Page(HTMLParser):
@@ -24,14 +34,23 @@ class Page(HTMLParser):
             [],
         )
         self.films = []
+        self.scripts = set()
+        self.canonical = []
+        self.noindex = False
         self.html_lang = None
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, values):
         a = dict(values)
-        if "film-card" in a.get("class", "").split():
-            video = a.get("data-video", "").partition("?")[0]
-            self.films.append((a.get("data-topic"), a.get("data-desc"), video))
+        if "data-film" in a:
+            video = urlsplit(a.get("data-src", "")).path
+            self.films.append((a["data-film"], a["data-region"], a["data-name"], a["data-description"], video))
+        if tag == "script" and a.get("src"):
+            self.scripts.add(urlsplit(a["src"]).path)
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical.append(a["href"])
+        if tag == "meta" and a.get("name") == "robots" and "noindex" in a.get("content", ""):
+            self.noindex = True
         if tag == "html":
             self.html_lang = a.get("lang")
         if "id" in a:
@@ -43,6 +62,7 @@ class Page(HTMLParser):
             "src",
             "poster",
             "data-src",
+            "data-hd",
             "data-replay",
             "data-texture",
             "data-texture-hd",
@@ -65,12 +85,11 @@ class Page(HTMLParser):
             errors.append(f"{self.path}: image missing alt")
 
 
-pages = {p.resolve(): Page(p) for p in list(ROOT.glob("*.html"))}
-tracked = set(
-    subprocess.check_output(["git", "ls-files"], cwd=REPO, text=True).splitlines()
-)
+pages = {p.resolve(): Page(p) for p in ROOT.glob("*.html")}
 data = json.loads((REPO / "data/results.json").read_text())
 models = {m["id"]: m for m in data["models"]}
+public_urls = set()
+proposal_js = (ROOT / "contribute.js").read_text()
 
 for path, page in pages.items():
     if page.html_lang not in {"en"}:
@@ -79,21 +98,20 @@ for path, page in pages.items():
         u = urlsplit(ref)
         if u.scheme or u.netloc:
             continue
-        target = (path.parent / unquote(u.path)).resolve() if u.path else path
+        target = (path.parent / unquote(u.path).lstrip("/")).resolve() if u.path else path
         if target.is_dir():
             target /= "index.html"
-        relative = (
-            str(target.relative_to(ROOT))
-            if target.is_relative_to(ROOT)
-            else str(target)
-        )
-        if not target.exists() and relative not in tracked:
+        if not target.is_relative_to(ROOT) or not target.is_file():
             errors.append(f"{path.name}: missing resource {ref}")
         if (
             u.fragment
             and target in pages
             and unquote(u.fragment) not in pages[target].ids
         ):
+            # The legacy contribution URL opens a dialog via the hash handler.
+            if (target.name == "team.html" and u.fragment == "contribute"
+                    and "#contribute" in proposal_js and "proposal" in pages[target].ids):
+                continue
             errors.append(f"{path.name}: missing anchor {ref}")
         if ".csv" in ref.lower():
             errors.append(f"{path.name}: CSV link is outside requested scope")
@@ -103,28 +121,65 @@ for path, page in pages.items():
     for model_id, cohort in page.profiles:
         if model_id not in models or models[model_id].get(cohort) is None:
             errors.append(f"{path.name}: invalid model profile {model_id}/{cohort}")
-    if path.name in {"index.html", "leaderboard.html"} and path.read_text().count("data-ranking-panel ") != 7:
-        errors.append(f"{path}: expected 7 wet/dry category views")
+    if path.name in SURFACES:
+        mount, script = SURFACES[path.name]
+        if not {mount, "proposal"} <= page.ids or not {script, "contribute.js", "edition.js"} <= page.scripts:
+            errors.append(f"{path.name}: missing page or contribution dialog bindings")
+        if not SURFACES.keys() <= set(page.refs) or "proposal" not in page.controls:
+            errors.append(f"{path.name}: incomplete main navigation")
+        canonical = SITE if path.name == "index.html" else SITE + path.name
+        public_urls.add(canonical)
+        if page.canonical != [canonical] or page.noindex:
+            errors.append(f"{path.name}: missing canonical URL or unexpected noindex")
 
-# Keep task numbers stable when other entries are archived.
-catalogue = (ROOT / "tasks.html").read_text()
-homepage = (ROOT / "index.html").read_text()
-active_tasks = ["lab-replay"]
-if re.findall(r'<article [^>]*data-task="([^"]+)"', catalogue) != active_tasks:
-    errors.append("Expected only Task 01 in the public catalogue")
-for surface in (homepage, catalogue):
-    if re.findall(r"\bTASK [0-9]{2}\b", surface) != ["TASK 01"] or "zinc-electrolyte" in surface:
-        errors.append("Only Task 01 should appear on the homepage and Tasks page")
+if {node.text for node in ET.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")} != public_urls:
+    errors.append("Sitemap must list the five public AISLE pages")
+if (ROOT / "CNAME").read_text().strip() != urlsplit(SITE).hostname:
+    errors.append("Unexpected Pages domain")
+# The legacy site and edition A have different films at the same path.
+intro = "assets/experiments/aisle-intro.mp4"
+with (ROOT / intro).open("rb") as film:
+    version = hashlib.file_digest(film, "sha256").hexdigest()[:12]
+if f"{intro}?v={version}" not in pages[ROOT / "index.html"].refs:
+    errors.append("Homepage video does not match the published version")
+redirect = pages[ROOT / "contribute.html"]
+if not redirect.noindex or "team.html#contribute" not in redirect.refs:
+    errors.append("Expected contribute.html to lead to the Team proposal dialog")
+
+# The current Lab 01 catalogue is embedded in the interactive Tasks script.
+instrument = (ROOT / "instrument.js").read_text()
+encoded, _ = json.JSONDecoder().raw_decode(instrument.split("const runs=JSON.parse(", 1)[1])
+runs = json.loads(encoded)
+tasks = {
+    "color_matching", "color_matching_spectrum", "color_matching_drift",
+    "color_matching_safety", "ph_color_matching", "pka_estimation",
+}
+if {r["task"] for r in runs} != tasks or len(runs) != 50:
+    errors.append("Lab 01 must contain all six tasks and 50 replays")
+if len({(r["task"], r["model"]) for r in runs}) != len(runs) or not all(r["rounds"] for r in runs):
+    errors.append("Duplicate or empty task replay")
+viewer = "workcell.js?v=" + hashlib.sha256((ROOT / "workcell.js").read_bytes()).hexdigest()[:12]
+if viewer not in instrument or viewer not in pages[ROOT / "tasks.html"].refs:
+    errors.append("Task replay and preload must reference the published 3D viewer")
+if any("zinc-electrolyte" in path.read_text() for path in pages) or "zinc-electrolyte" in instrument:
+    errors.append("Archived zinc task must stay out of the public catalogue")
+detail = (ROOT / "task-cards/lab-replay.html").read_text()
+if "Task 01 · Experiment replay" not in detail or not (ROOT / "task-cards/replay/aisle-embed.html").is_file():
+    errors.append("Missing Task 01 detail or its legacy 3D replay")
 for path in ROOT.rglob("*.html"):
     if "benchflow" in path.read_text().lower():
         errors.append(f"Design reference in published HTML: {path}")
-for task in active_tasks:
-    detail = (ROOT / "task-cards" / (task + ".html")).read_text()
-    if "Task 01 · Experiment replay" not in detail:
-        errors.append("Expected Task 01 on the experiment replay detail page")
-    title = re.search(r"<h1[^>]*>([^<]+)</h1>", detail)
-    if not title or any(title.group(1) not in surface for surface in (homepage, catalogue)):
-        errors.append(f"Task title missing or inconsistent: {task}")
+
+# A renders the two modes and five categories dynamically from the score snapshot.
+rankings = (ROOT / "rankings.js").read_text()
+table = rankings.split("const models =", 1)[1].split(";", 1)[0]
+rows = json.loads(re.sub(r",\s*\]", "]", table))
+scores = json.loads((REPO / "data/experiment-scores.json").read_text())["models"]
+if [row["id"] for row in rows] != list(models) or {row["id"]: row["scores"] for row in rows} != scores:
+    errors.append("Published leaderboard differs from model or experiment score records")
+for row in rows:
+    if not (ROOT / "assets/logos" / (row["logo"] + ".webp")).is_file():
+        errors.append(f"Missing leaderboard logo for {row['id']}")
 
 if len(models) != 9:
     errors.append("Current cohort must have nine models")
@@ -147,10 +202,10 @@ if len(institutions) != len(network["institutions"]):
 if len(countries) != len(network["countries"]):
     errors.append("Duplicate network country id")
 expected_films = [
-    (item["topic"], item["description"], f'assets/experiments/{item["video"]}.mp4')
+    (item["video"], item["country"], item["topic"], item["description"], f'assets/experiments/{item["video"]}.mp4')
     for item in institutions.values() if item.get("video")
 ]
-if sorted(pages[(ROOT / "index.html").resolve()].films) != sorted(expected_films):
+if sorted(pages[ROOT / "network.html"].films) != sorted(expected_films):
     errors.append("Published film catalogue differs from the research network records")
 members = []
 for country in countries.values():
@@ -182,6 +237,7 @@ for item in institutions.values():
 
 for path in [
     *ROOT.glob("*.html"),
+    *ROOT.glob("*.js"),
     *(ROOT / "assets/js").glob("*.js"),
     REPO / "data/network.json",
 ]:
@@ -190,13 +246,11 @@ for path in [
         errors.append(f"{path}: internal source detail in public page")
 
 # Validate the new deployment boundary and references in compiled CSS / modules.
-expected_pages = {
-    "index.html", "leaderboard.html", "tasks.html", "contribute.html",
-    "contributor.html", "contribute-admin.html",
-}
+expected_pages = set(SURFACES) | {"contribute.html", "contributor.html", "contribute-admin.html"}
 if {path.name for path in pages} != expected_pages or (ROOT / "zh").exists():
-    errors.append("Expected six English pages, including the contribution workspaces")
-for path in [*(ROOT / "assets/css").glob("*.css"), *(ROOT / "assets/js").glob("*.js")]:
+    errors.append("Expected five public pages, contribution redirect and both workspaces")
+for path in [*ROOT.glob("*.css"), *ROOT.glob("*.js"),
+             *(ROOT / "assets/css").glob("*.css"), *(ROOT / "assets/js").glob("*.js")]:
     content = path.read_text()
     refs = (
         re.findall(r"url\(([^)]+)\)", content)
@@ -205,7 +259,7 @@ for path in [*(ROOT / "assets/css").glob("*.css"), *(ROOT / "assets/js").glob("*
     )
     for ref in refs:
         ref = ref.strip("'\" ")
-        if ref.startswith("data:") or urlsplit(ref).scheme:
+        if ref.startswith("#") or urlsplit(ref).scheme:
             continue
         if not (path.parent / urlsplit(ref).path).is_file():
             errors.append(f"{path}: missing asset {ref}")

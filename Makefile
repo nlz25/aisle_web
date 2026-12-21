@@ -6,7 +6,7 @@ build:
 check: build
 	$(PYTHON) scripts/check_site.py
 	$(PYTHON) scripts/test_experiment_scores.py
-	@for file in src/scripts/*.js; do node --check "$$file"; done
+	@set -e; for file in src/scripts/*.js dist/*.js; do node --check "$$file"; done
 	node --test scripts/globe-quality.test.mjs scripts/portal-loading.test.mjs
 serve: export AISLE_COUNTER_ENDPOINT ?= http://127.0.0.1:8787/count
 serve: build
