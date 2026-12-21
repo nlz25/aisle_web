@@ -5,12 +5,16 @@ const {gzipSync,gunzipSync} = require('node:zlib')
 const {createHash} = require('node:crypto')
 const path = require('node:path')
 
+// Keep the eight-second loop and its still frame within the single-file budget.
+exports.teamLoop = file => execFileSync('ffmpeg', ['-loglevel','error','-i',file,'-an',
+  '-vf','fps=16,scale=384:-2:flags=lanczos','-c:v','libx264','-crf','30','-preset','slow',
+  '-movflags','frag_keyframe+empty_moov','-f','mp4','pipe:1'])
+
 const thumbnails = new Map()
 // The Home strip and the author directory use the same set of institution marks.
 const institutions = {}
-exports.thumbnail = file => {
+exports.thumbnail = (file, bounds = file.includes('/workcell/') ? '1120:820' : '450:196') => {
   if (!thumbnails.has(file)) {
-    const bounds = file.includes('/workcell/') ? '1120:820' : '450:196'
     const bytes = execFileSync('ffmpeg', ['-loglevel','error','-i',file,'-vf',
       'scale='+bounds+':force_original_aspect_ratio=decrease:flags=lanczos',
       '-frames:v','1','-c:v','libwebp','-quality','86','-f','webp','pipe:1'])

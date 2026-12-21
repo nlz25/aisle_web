@@ -1,10 +1,24 @@
 /* Keep both role groups on a common grid with one column per person. */
-#team{--people-gap:clamp(28px,3vw,66px)}
+#team{--people-gap:clamp(28px,3vw,66px);--heading-gap:clamp(24px,2.6vw,52px)}
 .people-heading,.people-heading h2{
  display:flex;align-items:center;gap:16px
 }
 #team>section{margin-top:clamp(36px,3.35vw,70px)}
-#team h1+section{margin-top:clamp(24px,2.6vw,52px)}
+#team .team-heading+section{margin-top:var(--heading-gap)}
+/* Let the faint outer disk bleed to the viewport edge, beyond the roster grid. */
+.ea-directory main{overflow-x:clip}
+.team-heading{position:relative}
+.team-blackhole{
+ position:absolute;right:calc(50% - 50vw);top:-18px;transform:translateX(25%);
+ width:min(49%,5 * var(--section-size) + 84px);
+ height:calc(100% + var(--heading-gap) + 54px);
+ object-fit:cover;object-position:50% 42%;pointer-events:none;
+ mix-blend-mode:screen;filter:contrast(1.12);
+ mask-image:radial-gradient(ellipse 50% 50%,#000 35%,#000b 60%,transparent)
+}
+@media(max-width:620px){
+ .team-blackhole{top:-12px;width:56%;height:calc(100% + 42px)}
+}
 .people-heading{
  justify-content:space-between;flex-wrap:wrap;
  border-bottom:1px solid var(--ea-rule);gap:4px 20px;

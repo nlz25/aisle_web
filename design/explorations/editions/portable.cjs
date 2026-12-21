@@ -12,9 +12,15 @@ for(const ed of (sharing?['a']:process.argv.length>2?process.argv.slice(2):['a',
   function inline(file){
     const [name,hash]=file.split('#')
     if(name.split('?')[0]===intro)return 'embedded-intro.mp4'
+    if(name==='assets/astronomy/luminet-1978.mp4'){
+      const clip=path.join(ed,name)
+      const bytes=sharing?share.teamLoop(clip):fs.readFileSync(clip)
+      return 'data:video/mp4;base64,'+bytes.toString('base64')
+    }
     if(name.endsWith('.mp4'))return 'https://aisle.science/'+name
     // The 10 MiB share embeds the screen JPEG and loads the 4K file from ESA.
     if(sharing && name==='assets/astronomy/hubble-4000.jpg')return 'https://cdn.esahubble.org/archives/images/publicationjpg/heic0506a.jpg'
+    if(sharing && name==='assets/astronomy/luminet-1978.webp')return share.thumbnail(path.join(ed,name),'384:196')
     if(sharing && /^assets\/(institutions|workcell)\//.test(name))return share.thumbnail(path.join(ed,name))
     const type=mime[path.extname(name)]
     if(!type)throw new Error(`Unrecognized asset ${name}`)

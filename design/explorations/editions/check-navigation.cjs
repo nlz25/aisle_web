@@ -127,7 +127,16 @@ for(const ed of onlyA?['a']:['a','b']){
       for(const person of ['Yue Chen','Sen Yang'])assert.equal(members.get(person),'GreenDynamics',name+' affiliation for '+person)
       assert.equal(members.get('Alán Aspuru-Guzik').split(' · ').length,5,name+' all five Aspuru-Guzik affiliations')
     }
-    for(const page of [pages.team,pages.contribute]){
+    // Only the decorative heading loop belongs here. Research films stay on Network.
+    let directory=pages.team
+    if(ed==='a'){
+      const loop=directory.match(/<video class="team-blackhole"[^>]*>\s*<source src="([^"]+)"[^>]*>\s*<\/video>/)
+      assert(loop && loop[0].includes('autoplay muted loop playsinline') && loop[0].includes('prefers-reduced-motion: no-preference'),name+' Team motion preference')
+      const clip='assets/astronomy/luminet-1978.mp4'
+      assert(bundled?loop[1]==='data:video/mp4;base64,'+fs.readFileSync(ed+'/'+clip).toString('base64'):loop[1]===clip,name+' Team heading animation')
+      directory=directory.replace(loop[0],'')
+    }
+    for(const page of [directory,pages.contribute]){
       assert(!/<(?:video|iframe)\b|data-(?:lab-)?film\b|\.mp4\b/i.test(page),name+' unexpected Team or Contribute film')
       assert(!targets(page).some(t=>/[?&]film=/.test(t)),name+' unexpected Team or Contribute film link')
     }

@@ -15,6 +15,14 @@ The [1280 × 888 screen JPEG](https://cdn.esahubble.org/archives/images/screen/h
 Keep the files in `assets/astronomy` unchanged. The crop and tonal adjustments apply only to the cover.
 Edition A uses the dark palette throughout.
 
+## Team illustration
+
+The Team heading uses an eight-second motion study based on
+[Jean-Pierre Luminet's 1978 black hole drawing](https://blogs.futura-sciences.com/e-luminet/2018/03/07/45-years-black-hole-imaging-1-early-work-1972-1988/).
+The [animation](assets/astronomy/luminet-1978.mp4) moves the drawing's ink dots along projected orbits at an illustrative speed.
+The MP4 is a web encode of `luminet-dark.mp4`. The matching WebP remains visible when reduced motion is preferred or autoplay is unavailable.
+The catalogue records the artwork and animation for local study only. Public reuse permission is unconfirmed.
+
 ## Rebuild and verify
 
 Run these commands from the repository root with Node.js 22.
