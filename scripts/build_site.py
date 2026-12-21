@@ -19,7 +19,7 @@ from sitegen.pages.contribute import contributor, contribute_admin, workspace_mo
 
 EDITION = ROOT / "design/explorations/editions/a"
 SITE = "https://aisle.science/"
-DESCRIPTION = "AISLE (AI Scientists' Last Exam) benchmarks AI scientists through real wet-lab experiments and simulations. Explore tasks, scores and the leaderboard."
+DESCRIPTION = "We introduce AI Scientists' Last Exam (AISLE), a benchmark that takes AI agents beyond the digital world and into the physical world of scientific experimentation."
 PAGE_DESCRIPTIONS = {
     "index.html": DESCRIPTION,
     "leaderboard.html": "Compare AI scientists on AISLE's wet- and dry-experiment leaderboards, covering optimization, safety, robustness and multimodal reasoning.",
