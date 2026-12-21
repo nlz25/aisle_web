@@ -153,20 +153,23 @@ html[data-theme="dark"] .edition-a #network{
  .edition-a #network .bf-film-info h2{margin-block:auto;padding-block:12px}
 }
 @media(min-width:971px){
+ /* Fill the first screen without spreading the rows too far apart in tall windows. */
+ .edition-a #network{min-height:min(100svh - var(--site-header),34vw + 380px,1040px)}
+ .edition-a #network .bf-stage{
+  align-content:stretch;grid-template-columns:max(292px,31.5%) minmax(0,1fr);
+  column-gap:2.6%;padding-bottom:clamp(16px,2.4svh,24px)
+ }
  .edition-a .bf-atlas .bf-region{
   min-height:44px;margin-bottom:20px;font-size:16px;border-bottom:1px solid var(--field-line)
  }
  .edition-a .bf-library{display:flex;flex-direction:column;min-width:0}
  .edition-a .bf-shelf{flex:1 0 auto}
  .edition-a .bf-films{padding-bottom:12px;border-bottom:1px solid var(--field-line)}
+ .edition-a .bf-films .b-film{grid-template-columns:minmax(44px,24%) 1fr;align-content:center}
  .edition-a .bf-films:not(:has([hidden])) .b-film{flex-grow:1}
 }
 @media(min-width:1151px){
- .edition-a .bf-stage{grid-template-columns:29.5% minmax(0,1fr);column-gap:4%}
- .edition-a .bf-shelf{grid-template-columns:minmax(0,1fr) minmax(0,1.76fr)}
-}
-@media(min-width:971px) and (max-width:1150px){
- .edition-a .bf-stage{grid-template-columns:max(292px,31.5%) minmax(0,1fr)}
+ .edition-a .bf-shelf{grid-template-columns:minmax(0,1fr) minmax(0,1.76fr);gap:clamp(22px,2.1vw,38px)}
 }
 @media(min-width:691px) and (max-width:970px){
  .edition-a .bf-stage{grid-template-columns:minmax(292px,.68fr) minmax(0,1fr)}
