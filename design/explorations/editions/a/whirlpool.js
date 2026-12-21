@@ -2,10 +2,7 @@
 ;(() => {
  const by=id=>document.getElementById(id)
  const host=by('sky-art'), source=by('sources')
- const sheet=by('manuscript-source').dataset.src
- const choices=Array.from(by('choices').querySelectorAll('button'))
- const hubbleSource=by('hubble-source')
- const hubble=hubbleSource.dataset.src
+ const sheet=by('scan').getAttribute('src')
 
  function initNight(){
   let rand=2718
@@ -96,7 +93,7 @@
     </mask>
    </defs>
    <g class="full-photo" transform="${transform}" mask="url(#m51-sky)">
-    <image href="${hubble}" width="800" height="600"/>
+    <image href="${scene.dataset.src}" width="800" height="600"/>
    </g>
    </svg>
   </span>
@@ -111,11 +108,9 @@
   // Keep the screen-size photograph visible until the publication JPEG is decoded.
   const highRes=new Image()
   highRes.onload=()=>{
-   hubbleSource.dataset.src=highRes.src
    scene.querySelector('.full-photo image').setAttribute('href',highRes.src)
-   if(hubbleSource.hasAttribute('aria-current'))by('scan').src=highRes.src
   }
-  highRes.src=hubbleSource.dataset.hd
+  highRes.src=scene.dataset.hd
   initComparison(scene)
  }
 
@@ -228,22 +223,10 @@
   box.scrollTop=(box.scrollHeight-box.clientHeight)*y
  }
  zoom.onclick=e=>zoomScan(!box.classList.contains('enlarged'),e)
- const scan=by('scan'), credit=by('credit')
- choices.forEach(button=>{
-  button.onclick=()=>{
-   zoomScan(false)
-   scan.src=button.dataset.src
-   scan.alt=by('source-name').textContent+' · '+button.textContent
-   credit.textContent=button.dataset.credit+' ↗'
-   credit.href=button.dataset.url
-   by('choices').querySelector('[aria-current]')?.removeAttribute('aria-current')
-   button.setAttribute('aria-current','true')
-  }
- })
  function showOriginal(){
   if(source.open)return
-  by('manuscript-source').click()
   source.showModal()
+  zoomScan(false)
  }
  by('source-open').onclick=showOriginal
  by('source-close').onclick=()=>source.close()

@@ -57,34 +57,27 @@
 .m51-grip{opacity:0;transition:opacity .18s ease}
 #sky-art:is(:hover,:focus-visible) .m51-grip{opacity:.88}
 
-/* Original sheet and image credits. */
+/* Original manuscript. */
 #source-open{
  position:absolute;left:max(73%,calc(var(--split,0%) + 14px));right:3.75%;top:59%;min-width:0;height:34%;
  cursor:zoom-in
 }
 #source-open[hidden]{display:none}
 #source-open:hover{outline:1px solid #eeeae04d;outline-offset:2px}
-#sources{background:var(--ea-page);color:var(--ea-black);border:1px solid var(--ea-rule);width:min(1060px,93vw);padding:clamp(18px,3vw,40px);margin:auto;max-height:90svh}
+#sources{
+ --inset:clamp(14px,2.5vmin,26px);
+ --scan-width:min(800px,calc((94svh - 62px - 2 * var(--inset)) * 4 / 3));
+ width:min(94vw,calc(var(--scan-width) + 2 * var(--inset) + 2px));max-height:94svh;
+ margin:auto;padding:var(--inset);background:var(--ea-page);color:var(--ea-black);border:1px solid var(--ea-rule)
+}
 #sources::backdrop{background:#030405b8;backdrop-filter:blur(8px)}
-#sources header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-#sources h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;line-height:1;font-weight:400}
-#sources .source-row{display:grid;grid-template-columns:minmax(0,1.7fr) 1fr;gap:clamp(20px,3vw,44px);align-items:center}
-#scan-window{width:100%;min-width:0;height:55svh;overflow:auto;overscroll-behavior:contain}
-#scan-zoom{position:relative;width:100%;height:100%;cursor:zoom-in;touch-action:pan-x pan-y pinch-zoom}
+#sources header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:clamp(8px,1.6vmin,16px)}
+#sources h2{margin:0;font-size:clamp(21px,min(6vw,5svh),36px);letter-spacing:-.04em;line-height:1.1;font-weight:400}
+#source-close{flex:none;margin-right:-10px}
+#scan-window{width:100%;aspect-ratio:4/3;overflow:auto;overscroll-behavior:contain}
+#scan-zoom{display:block;width:100%;height:100%;cursor:zoom-in;touch-action:pan-x pan-y pinch-zoom}
 .enlarged #scan-zoom{width:240%;height:240%;cursor:zoom-out}
-#scan{width:100%;height:100%;object-fit:contain}
-#sources .source-row aside a{min-height:32px}
-
-#sources aside{min-width:0}
-#choices{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--ea-sub)}
-#choices button{position:relative;font-size:16px;min-width:0}
-#choices button::after{content:"";position:absolute;bottom:6px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transition:transform .26s}
-#choices button[aria-current]{color:var(--ea-black)}
-#choices button[aria-current]::after{transform:scaleX(1)}
-#background{font:normal clamp(18px,1.6vw,22px)/1.4 var(--ea-roman);margin:16px 0}
-#story,#credit{display:block;line-height:1.4;font-size:16px;color:var(--ea-red);overflow-wrap:anywhere}
-#credit{margin-top:28px;padding-top:16px;border-top:1px solid var(--ea-rule);font-size:14px;color:var(--ea-sub)}
-#sources a:hover{text-decoration:underline}
+#scan{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:800px),(max-aspect-ratio:9/11){
  [data-theme=dark] #cover .ea-composition{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;row-gap:clamp(12px,2.7svh,40px);padding-block:10px 24px}
  [data-theme=dark] #cover .ea-copy{width:min(100%,600px);margin:auto}
@@ -93,18 +86,12 @@
  [data-theme=dark] #cover .ea-actions{margin-top:22px}
  .sky-frame{grid-row:1;justify-self:center;width:min(100%,655px);height:clamp(164px,min(75vw,42svh),530px)}
  .sky-sheet{left:0}
- #sources .source-row{grid-template-columns:1fr;gap:14px}
- #sources header{margin-bottom:12px}
- #scan-window{height:auto;aspect-ratio:4/3;max-height:36svh}
- #choices{gap:12px}
- #credit{margin-top:14px;padding-top:12px}
  #dust{mask-image:linear-gradient(black,#000b 35%,#0003 66%)}
 }
 @media(max-width:480px){
  #cover .ea-copy p{letter-spacing:-.015em}
  [data-theme=dark] .edition-a #cover{--action-height:46px}
  [data-theme=dark] #cover .ea-actions{width:100%}
- #choices button{font-size:15px}
 }
 @media(max-height:690px) and (max-width:500px){
  .sky-frame{height:31svh}
@@ -117,4 +104,4 @@
  #scene{animation:enter-sky .4s ease both}
  @keyframes enter-sky{from{opacity:0}to{opacity:1}}
 }
-@media(prefers-reduced-motion:reduce){#source-open,#sources *::after{transition:none}}
+@media(prefers-reduced-motion:reduce){#source-open{transition:none}}

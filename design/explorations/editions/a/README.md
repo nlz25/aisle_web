@@ -10,7 +10,8 @@ The dark homepage uses the [1845 drawing](https://www.lindahall.org/about/news/s
 The [2005 Hubble photograph](https://esahubble.org/images/heic0506a/) by NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA) appears from the left up to the fold in the manuscript.
 Drag the divider or use the arrow keys to compare the two views. Home and End reveal either image. The cover aligns the two nuclei by rotation, translation and uniform scaling. The source viewer retains the original framing and orientation.
 
-Click the handwritten note at the lower right to open [the source viewer](index.html#original) for the full scans, credits and a separate [Armagh reproduction](https://armagh.space/notable_figure/william-parsons-3rd-earl-of-rosse).
+Click the handwritten note at the lower right to open [the original manuscript](index.html#original). Click the scan to zoom in or fit it to the viewer.
+See [the archival study, figure 2](https://www.research-collection.ethz.ch/server/api/core/bitstreams/881a3116-ba1b-46a0-8997-d3631c7f03d6/content#page=10) for further context.
 The [1280 × 888 screen JPEG](https://cdn.esahubble.org/archives/images/screen/heic0506a.jpg) appears while the [4000 × 2776 publication JPEG](https://cdn.esahubble.org/archives/images/publicationjpg/heic0506a.jpg) loads. Both are included locally and in the offline preview. The smaller Orca share loads the publication JPEG from ESA.
 Keep the files in `assets/astronomy` unchanged. The crop and tonal adjustments apply only to the cover.
 Edition A uses the dark palette throughout.

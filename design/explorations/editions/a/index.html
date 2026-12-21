@@ -64,7 +64,7 @@
   <div class="sky-frame">
    <div class="sky-sheet">
     <div id="sky-art" role="slider" tabindex="0" aria-label="M51, Hubble photograph on the left and 1845 manuscript on the right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-     <span id="scene" aria-hidden="true"></span>
+     <span id="scene" aria-hidden="true" data-src="assets/astronomy/hubble.jpg" data-hd="assets/astronomy/hubble-4000.jpg"></span>
     </div>
     <button id="source-open" type="button" aria-haspopup="dialog" aria-controls="sources" aria-label="View the original M51 manuscript, 1845" title="M51 · Manuscript, 1845"></button>
    </div>
@@ -261,14 +261,11 @@
 <dialog class="ea-ui" id="sources" aria-labelledby="source-name">
  <header><h2 id="source-name">The Whirlpool Galaxy</h2>
  <button type="button" aria-label="Close" id="source-close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 5 14 14M5 19 19 5"/></svg></button></header>
- <div class="source-row"><div id="scan-window"><button type="button" id="scan-zoom" aria-pressed="false" aria-label="Enlarge source image"><img id="scan" alt=""></button></div><aside><div id="choices" role="group" aria-label="Source images">
-   <button type="button" id="manuscript-source" data-src="assets/astronomy/paper.jpg" data-credit="Attributed to William Parsons, 3rd Earl of Rosse · April 1845 · Birr Castle Archives, L-binder, p. 561 · Image via Linda Hall Library" data-url="https://www.lindahall.org/about/news/scientist-of-the-day/william-parsons/">Manuscript</button>
-   <button type="button" id="hubble-source" data-credit="NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA) · 2005" data-url="https://esahubble.org/images/heic0506a/" data-src="assets/astronomy/hubble.jpg" data-hd="assets/astronomy/hubble-4000.jpg">Hubble</button>
-   <button type="button" data-credit="Armagh Observatory and Planetarium · Reproduction of M51 · Edition unverified" data-url="https://armagh.space/notable_figure/william-parsons-3rd-earl-of-rosse" data-src="assets/astronomy/m51.jpg">Reproduction</button>
-  </div>
- <p id="background">This sketch circulated at the Cambridge meeting in June 1845. The note at lower right records observations on several nights. The cover aligns the two galaxy centres approximately with the 2005 Hubble image.</p>
- <a id="story" href="https://www.research-collection.ethz.ch/server/api/core/bitstreams/881a3116-ba1b-46a0-8997-d3631c7f03d6/content#page=10" target="_blank" rel="noopener noreferrer">Archival study · Fig. 2 ↗</a>
- <a id="credit" target="_blank" rel="noopener"></a></aside></div>
+ <div id="scan-window">
+  <button type="button" id="scan-zoom" aria-pressed="false" aria-label="Enlarge source image">
+   <img id="scan" src="assets/astronomy/paper.jpg" width="800" height="600" alt="1845 manuscript showing the spiral arms of M51 and handwritten observations">
+  </button>
+ </div>
 </dialog>
 <!-- /M51 -->
 </body>
