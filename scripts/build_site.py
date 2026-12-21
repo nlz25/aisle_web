@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from sitegen.context import DIST, PUBLIC, esc
-from sitegen.components.layout import shell
+from sitegen.components.layout import shell, site_icons
 from sitegen.components.hand import HAND_ATLAS
 from sitegen.pages.contribute import contributor, contribute_admin, workspace_moved
 
@@ -47,6 +47,9 @@ def asset_version():
         PUBLIC / "assets/brand/aisle-orbital.svg",
         PUBLIC / "assets/brand/aisle-orbital-static.svg",
         PUBLIC / "assets/brand/slack.svg",
+        PUBLIC / "favicon.png",
+        PUBLIC / "apple-touch-icon.png",
+        EDITION / "assets/brand/aisle-night-icon.svg",
     ] + sorted(
         (PUBLIC / "assets/globe/base").glob("*.webp")
     )
@@ -92,7 +95,7 @@ def build_worker_assets(origin, version):
         shutil.rmtree(WORKSPACE_OUTPUT)
     write_site_assets(WORKSPACE_OUTPUT, version, workspace_only=True)
     for path in (
-        "favicon.png", "apple-touch-icon.png", "assets/brand/aisle-orbital.svg",
+        "favicon.ico", "favicon.png", "apple-touch-icon.png", "assets/brand/aisle-orbital.svg",
         "assets/brand/aisle-favicon.png", "assets/brand/slack.svg",
         "assets/fonts/dm-sans-500.woff2",
         "assets/fonts/source-serif-4-latin-variable.woff2", "assets/fonts/dancing-script.woff2",
@@ -101,6 +104,7 @@ def build_worker_assets(origin, version):
         target = WORKSPACE_OUTPUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(PUBLIC / path, target)
+    shutil.copy2(EDITION / "assets/brand/aisle-night-icon.svg", WORKSPACE_OUTPUT / "assets/brand")
     site_prefix = SITE
     for filename, title, content in (
         ("contributor.html", "Contributor workspace", contributor(site_prefix)),
@@ -117,7 +121,7 @@ def public_url(name):
     return SITE if name == "index.html" else SITE + name
 
 
-def publish_aisle_pages(dist):
+def publish_aisle_pages(dist, version):
     """Publish only the A edition routes and their browser assets."""
     shutil.copytree(EDITION / "assets", dist / "assets", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*"))
     shutil.copy2(EDITION / "LICENSES.txt", dist / "LICENSES.txt")
@@ -131,8 +135,18 @@ def publish_aisle_pages(dist):
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()[:12]
         for p in dist.iterdir() if p.suffix in {".css", ".js"}
     }
-    for name, description in PAGE_DESCRIPTIONS.items():
+
+    def read_page(name):
+        # Standalone edition previews only have the SVG. Published pages also
+        # have the root PNG and touch icons, with versioned URLs for caches.
         text = (EDITION / name).read_text(encoding="utf-8")
+        return text.replace(
+            '<link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand/aisle-night-icon.svg">',
+            site_icons(version),
+        )
+
+    for name, description in PAGE_DESCRIPTIONS.items():
+        text = read_page(name)
         head = f'<link rel="canonical" href="{public_url(name)}">'
         if '<meta name="description"' not in text:
             head += f'\n<meta name="description" content="{esc(description)}">'
@@ -148,7 +162,7 @@ def publish_aisle_pages(dist):
         (dist / name).write_text(text, encoding="utf-8")
 
     # The old standalone URL opens the same proposal dialog as the navigation.
-    redirect = (EDITION / "contribute.html").read_text(encoding="utf-8")
+    redirect = read_page("contribute.html")
     redirect = redirect.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
     (dist / "contribute.html").write_text(redirect, encoding="utf-8")
 
@@ -187,7 +201,7 @@ def main():
         (DIST / filename).write_text(
             shell(filename, title, DESCRIPTION, content, version), encoding="utf-8"
         )
-    publish_aisle_pages(DIST)
+    publish_aisle_pages(DIST, version)
     public_urls = [public_url(name) for name in PAGE_DESCRIPTIONS]
     page_count = len(public_urls) + len(workspaces) + 1  # contribute.html redirect
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in public_urls) + '</urlset>\n')

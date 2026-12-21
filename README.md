@@ -41,6 +41,7 @@ src/
 public/             # files copied into the deployed website
   assets/           # optimized artwork, fonts, logos, map, films
   CNAME             # aisle.science
+  favicon.ico
   favicon.png
   apple-touch-icon.png
 data/               # study scores and research-network metadata
@@ -58,6 +59,10 @@ Keep only current browser assets in `public/`. Optional asset tools use explicit
 recipes in `scripts/optimize_assets.py`; archived originals are not regenerated
 into the website. Map intermediates and standalone hand-part SVG previews live
 in `design/generated/`. See [editing content](docs/content-guide.md) for regeneration.
+
+After changing [the tab logo](design/explorations/editions/a/assets/brand/aisle-night-icon.svg),
+run `node scripts/render_icons.cjs` with `@resvg/resvg-js@2.6.2` and `png-to-ico@2.1.8`
+installed. Commit the generated PNG and ICO files with the SVG.
 
 ## Contribute
 

@@ -11,6 +11,12 @@ SLACK_URL = "https://join.slack.com/t/teamaisle/shared_invite/zt-4jflu8jwl-3ENRr
 CONTRIBUTE_PAGES = {"contribute.html", "contributor.html", "contribute-admin.html"}
 
 
+def site_icons(version):
+    return f'''<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v={version}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand/aisle-night-icon.svg?v={version}">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v={version}">'''
+
+
 def header(page, site_prefix="", version=""):
     items = [
         ("index.html", "Home"),
@@ -94,8 +100,7 @@ def shell(page, title, description, body, version, *, site_prefix="", origin="ht
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{url}">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/png" href="assets/brand/aisle-favicon.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  {site_icons(version)}
   <link rel="canonical" href="{url}">
   {preload}
   <link rel="stylesheet" href="assets/css/site.css?v={version}">

@@ -34,6 +34,7 @@ class Page(HTMLParser):
             [],
         )
         self.films = []
+        self.icons = set()
         self.scripts = set()
         self.canonical = []
         self.noindex = False
@@ -49,6 +50,8 @@ class Page(HTMLParser):
             self.scripts.add(urlsplit(a["src"]).path)
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical.append(a["href"])
+        if tag == "link" and a.get("rel") in {"icon", "apple-touch-icon"}:
+            self.icons.add((a["rel"], urlsplit(a["href"]).path))
         if tag == "meta" and a.get("name") == "robots" and "noindex" in a.get("content", ""):
             self.noindex = True
         if tag == "html":
@@ -91,7 +94,18 @@ models = {m["id"]: m for m in data["models"]}
 public_urls = set()
 proposal_js = (ROOT / "contribute.js").read_text()
 
+expected_icons = {
+    ("icon", "favicon.png"),
+    ("icon", "assets/brand/aisle-night-icon.svg"),
+    ("apple-touch-icon", "apple-touch-icon.png"),
+}
+ico = ROOT / "favicon.ico"
+if not ico.is_file() or not ico.read_bytes().startswith(b"\x00\x00\x01\x00"):
+    errors.append("Missing or invalid default favicon.ico")
+
 for path, page in pages.items():
+    if page.icons != expected_icons:
+        errors.append(f"{path.name}: inconsistent browser or touch icons")
     if page.html_lang not in {"en"}:
         errors.append(f"{path}: invalid language")
     for ref in page.refs:

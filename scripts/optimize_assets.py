@@ -94,12 +94,6 @@ def main():
     mask_target = TARGET / "globe/earth-land-mask.webp"
     build_land_mask(SOURCE / "globe/earth-detail-hd.jpg", mask_target)
     after += mask_target.stat().st_size
-    image = Image.open(ROOT / "design/originals/favicon.png")
-    icon = image.copy()
-    icon.thumbnail((64, 64))
-    icon.save(ROOT / "public/favicon.png", optimize=True)
-    image.thumbnail((180, 180))
-    image.save(ROOT / "public/apple-touch-icon.png", optimize=True)
     after += build_earth_base_maps(SOURCE / "globe", TARGET / "globe/base")
     print(f"Regenerated asset bytes (delivery and authoring): {before:,} → {after:,}")
 
