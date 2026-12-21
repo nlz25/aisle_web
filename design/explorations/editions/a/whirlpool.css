@@ -65,19 +65,21 @@
 #source-open[hidden]{display:none}
 #source-open:hover{outline:1px solid #eeeae04d;outline-offset:2px}
 #sources{
- --inset:clamp(14px,2.5vmin,26px);
- --scan-width:min(800px,calc((94svh - 62px - 2 * var(--inset)) * 4 / 3));
- width:min(94vw,calc(var(--scan-width) + 2 * var(--inset) + 2px));max-height:94svh;
+ --inset:clamp(12px,2.25vmin,22px);
+ /* Exclude the scan's black top and bottom bars from the rounded viewport. */
+ --scan-ratio:calc(800 / 572);
+ --scan-width:min(640px,calc((86svh - 52px - 2 * var(--inset)) * var(--scan-ratio)));
+ width:min(86vw,calc(var(--scan-width) + 2 * var(--inset) + 2px));max-height:90svh;
  margin:auto;padding:var(--inset);background:var(--ea-page);color:var(--ea-black);border:1px solid var(--ea-rule)
 }
 #sources::backdrop{background:#030405b8;backdrop-filter:blur(8px)}
-#sources header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:clamp(8px,1.6vmin,16px)}
-#sources h2{margin:0;font-size:clamp(21px,min(6vw,5svh),36px);letter-spacing:-.04em;line-height:1.1;font-weight:400}
-#source-close{flex:none;margin-right:-10px}
-#scan-window{width:100%;aspect-ratio:4/3;overflow:auto;overscroll-behavior:contain}
+#sources header{position:relative;display:grid;place-items:center;min-height:36px;padding-inline:34px;margin-bottom:clamp(8px,1.5vmin,14px)}
+#sources h2{margin:0;text-align:center;font-size:clamp(19px,min(5.8vw,5svh),30px);letter-spacing:-.04em;line-height:1.1;font-weight:400}
+#source-close{position:absolute;right:-10px}
+#scan-window{width:100%;aspect-ratio:var(--scan-ratio);border-radius:clamp(8px,1.45vmin,12px);overflow:auto;overscroll-behavior:contain}
 #scan-zoom{display:block;width:100%;height:100%;cursor:zoom-in;touch-action:pan-x pan-y pinch-zoom}
 .enlarged #scan-zoom{width:240%;height:240%;cursor:zoom-out}
-#scan{display:block;width:100%;height:100%;object-fit:contain}
+#scan{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:800px),(max-aspect-ratio:9/11){
  [data-theme=dark] #cover .ea-composition{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;row-gap:clamp(12px,2.7svh,40px);padding-block:10px 24px}
  [data-theme=dark] #cover .ea-copy{width:min(100%,600px);margin:auto}
