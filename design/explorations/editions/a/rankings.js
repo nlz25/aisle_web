@@ -69,7 +69,8 @@
     }
     return groups.map(group=>group.map(([n,shape,label],i)=>{
       const y=(i-(group.length-1)/2)*10;
-      return `<i class="rs-mark rs-${shape}" style="left:${n}%;top:calc(50% + ${y}px)" title="${label} · ${n.toFixed(2)}"></i>`;
+      return `<button type="button" class="rs-point" aria-label="${label} · ${n.toFixed(2)}" aria-pressed="false"
+        style="left:${n}%;top:calc(50% + ${y}px);--lift:${i*10}px;--drop:${(group.length-1-i)*10}px"><i class="rs-mark rs-${shape}"></i></button>`;
     }).join("")).join("");
   }
   function range(numbers){
@@ -80,7 +81,7 @@
   }
   function strip(model,key){
     const details=pairs(key);
-    return `<div class="rs-strip" aria-hidden="true">
+    return `<div class="rs-strip">
         ${range(details.map(k=>model.scores[k]))}
         ${marks([...details.map((k,i)=>[model.scores[k],"p"+i,labels[k]]),[model.scores[key],"main","Score"]],4.5)}
       </div>`;
@@ -111,6 +112,49 @@
       <div class="rs-live" role="status" aria-live="polite"></div>
       <dialog class="rs-dialog" aria-labelledby="rs-profile-title"></dialog>`;
     const dialog=el(".rs-dialog");
+    // One immediate preview. Leaving another point restores the pinned score.
+    const tip=document.createElement("span");
+    tip.className="rs-tip";
+    tip.setAttribute("aria-hidden","true");
+    let pinned=null;
+    function showScore(point){
+      if(!point)return tip.remove();
+      if(tip.parentElement===point)return;
+      tip.textContent=point.getAttribute("aria-label");
+      tip.style.marginLeft="0";
+      point.append(tip);
+      const {left,width}=tip.getBoundingClientRect();
+      // In stacked rows the space between the category and its value is free.
+      const key=point.closest("tr")?.querySelector(".rs-key");
+      const stacked=key?.offsetWidth;
+      const start=stacked?key.getBoundingClientRect().right+6:8;
+      const end=stacked?point.parentElement.getBoundingClientRect().right-40:document.documentElement.clientWidth-8;
+      tip.style.marginLeft=`${Math.max(8,Math.min(Math.max(start,left),end-width))-left}px`;
+    }
+    function pinScore(point){
+      pinned?.setAttribute("aria-pressed","false");
+      pinned=point;
+      pinned?.setAttribute("aria-pressed","true");
+      showScore(pinned);
+    }
+    function bindPoint(point){
+      point.addEventListener("pointerenter",event=>{
+        if(event.pointerType!=="touch")showScore(point);
+      });
+      point.addEventListener("pointerleave",event=>{
+        if(event.pointerType!=="touch")showScore(pinned);
+      });
+      point.addEventListener("focus",()=>showScore(point));
+      point.addEventListener("blur",()=>showScore(pinned));
+      point.addEventListener("click",()=>pinScore(pinned===point?null:point));
+    }
+    document.addEventListener("click",event=>{
+      if(!event.target.closest(".rs-point"))pinScore(null);
+    });
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape")pinScore(null);
+    });
+    window.addEventListener("resize",()=>pinScore(null));
     const pressed=(k,active)=>`<button type="button" data-choice="${k}" aria-pressed="${active===k}">${labels[k]}</button>`;
     function heading(field,label,shape=""){
       const active=order===field;
@@ -158,6 +202,7 @@
     }
 
     function render(){
+      pinScore(null);
       const key=category==="overall"?mode:category;
       const ranking=sorted(key);
       const n=count(key);
@@ -193,6 +238,7 @@
         <tbody>${rows.map(row).join("")}</tbody>
       </table>`;
       if(laboratory)el(".rs-compare").innerHTML=comparison(key);
+      root.querySelectorAll(".rs-point").forEach(bindPoint);
       el("div.rs-live").textContent=`${labels[mode]}, ${labels[category]}. ${n} of ${models.length} models ranked.`+
         (laboratory?` Comparing ${selection[0].name} and ${selection[1].name}.`:"");
     }
